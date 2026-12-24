@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Med&amp;Co — Bilingual Healthcare Guidance</title>
+  <!-- Google Fonts: Playfair Display (Serif), DM Sans (UI), Hind Siliguri (Bangla) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#141210',
+            ink: '#1C1915',
+            stonewarm: '#433E37',
+            ivory: '#F4F0E8',
+            amberc: '#C86D3B',
+            amberdark: '#B85D30',
+            sage: '#4A614D',
+            oxblood: '#8E352E',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Hind Siliguri"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', '"Hind Siliguri"', 'sans-serif'],
+            bn: ['"Hind Siliguri"', '"DM Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* ================================================================
+       EXACT LOCAL IMAGE PATHS (place these beside index.html):
+       - images/login-capsules.jpg  -> Full-bleed left login photograph
+       - images/bg-home-cases.jpg   -> Fixed blurred BG (Home & Cases)
+       - images/bg-about-guide.jpg  -> Fixed blurred BG (About & Guide)
+       ================================================================ */
+
+    :root {
+      --espresso: #141210;
+      --ink: #1C1915;
+      --stone-warm: #433E37;
+      --amber: #C86D3B;
+      --amber-light-ui: #B85D30;
+      --amber-light-hover: #9E4D24;
+      --sage: #4A614D;
+      --oxblood: #8E352E;
+      --hairline-light: rgba(28, 25, 21, 0.14);
+      --hairline-box: rgba(28, 25, 21, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'DM Sans', 'Hind Siliguri', sans-serif;
+      color: var(--ink);
+      background-color: #F6F2EA;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    html[lang="bn"] body {
+      font-family: 'Hind Siliguri', 'DM Sans', sans-serif;
+      line-height: 1.65;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', 'Hind Siliguri', Georgia, serif;
+    }
+
+    html[lang="bn"] .font-editorial {
+      font-family: 'Hind Siliguri', 'Playfair Display', serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* ---------------- LOGIN SCREEN (EXACT DARK SPLIT) ---------------- */
+    #login-view {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 50% 50%;
+    margin: 0;
+    padding: 0;
+    background: #0D1D1E;
+    color: #F0F6F5;
+  }
+
+    @media (max-width: 900px) {
+      #login-view {
+        grid-template-columns: 1fr;
+        grid-template-rows: 38vh 1fr;
+      }
+    }
+
+    .login-photo-pane {
+      position: relative;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      /* Subtle warm amber & teal photographic fallback if local file missing */
+      background:
+        radial-gradient(ellipse 68% 58% at 30% 44%, rgba(200, 109, 59, 0.42) 0%, transparent 72%),
+        radial-gradient(ellipse 64% 54% at 72% 66%, rgba(16, 128, 120, 0.36) 0%, transparent 70%),
+        linear-gradient(135deg, #281B14 0%, #161311 54%, #102624 100%);
+    }
+
+    /* Faint soft seam vignette only on the far right edge */
+    .login-photo-pane::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 84%, rgba(13, 29, 30, 0.34) 100%);
+    }
+
+    #login-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      animation: kenBurnsLogin 24s ease-in-out infinite alternate;
+      will-change: transform;
+      transition: opacity 0.35s ease;
+    }
+
+    @keyframes kenBurnsLogin {
+      0% { transform: scale(1.0) translate(0%, 0%); }
+      100% { transform: scale(1.07) translate(-1.2%, -0.8%); }
+    }
+
+    .login-form-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.5rem clamp(2rem, 5vw, 4.5rem);
+      min-width: 0;
+      background:
+        radial-gradient(ellipse 75% 65% at 88% 12%, rgba(34, 122, 118, 0.38) 0%, transparent 65%),
+        #0D1D1E;
+    }
+
+    @media (max-width: 900px) {
+      .login-form-pane {
+        padding: 1.75rem 1.5rem;
+      }
+    }
+
+    .login-underline-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(218, 236, 234, 0.24);
+  border-radius: 0;
+  padding: 0.65rem 0;
+  width: 100%;
+  color: #F0F6F5;
+  font-size: 0.96rem;
+  transition: border-color 0.25s ease;
+}
+
+.login-underline-input:focus {
+  outline: none;
+  border-bottom-color: #3BA69E;
+}
+
+.login-underline-input::placeholder {
+  color: rgba(152, 178, 175, 0.56);
+}
+
+    .login-underline-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(244, 240, 232, 0.24);
+      border-radius: 0;
+      padding: 0.65rem 0;
+      width: 100%;
+      color: #F4F0E8;
+      font-size: 0.96rem;
+      transition: border-color 0.25s ease;
+    }
+
+    .login-underline-input:focus {
+      outline: none;
+      border-bottom-color: #C86D3B;
+    }
+
+    .login-underline-input::placeholder {
+      color: rgba(169, 162, 151, 0.56);
+    }
+
+    /* ---------------- FIXED BLURRED PHOTO BACKGROUNDS (POST-LOGIN) ---------------- */
+    .fixed-bg-photo {
+      position: fixed;
+      inset: -24px;
+      z-index: 0;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(9px) brightness(1.06) saturate(0.95);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .fixed-bg-photo.active {
+      opacity: 1;
+    }
+
+    /* Home, My Case, and Sample Case fixed blurred background */
+    #bg-home-cases {
+      background-image:
+        url('images/bg-home-cases.jpg'),
+        radial-gradient(ellipse 42% 36% at 32% 24%, rgba(196, 114, 42, 0.48) 0%, transparent 70%),
+        radial-gradient(circle at 68% 62%, rgba(20, 128, 122, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 52% 48%, rgba(185, 58, 52, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 76% 32%, rgba(212, 162, 58, 0.26) 0%, transparent 42%),
+        linear-gradient(160deg, #FBF8F3 0%, #EFE9DF 52%, #E8E2D8 100%);
+    }
+
+    /* About (all 3 tabs) and Guide Agent fixed blurred background */
+    #bg-about-guide {
+      background-image:
+        url('images/bg-about-guide.jpg'),
+        radial-gradient(ellipse 46% 38% at 24% 34%, rgba(176, 62, 56, 0.24) 0%, transparent 64%),
+        radial-gradient(circle at 72% 28%, rgba(206, 148, 54, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 56% 74%, rgba(92, 152, 122, 0.22) 0%, transparent 48%),
+        linear-gradient(150deg, #F6F0E6 0%, #E7D9C6 52%, #DCCBB6 100%);
+    }
+
+    /* Fixed milky translucent frosted glass veil */
+    #bg-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      transition: background 0.6s ease;
+      background: linear-gradient(180deg, rgba(250, 247, 241, 0.56) 0%, rgba(247, 243, 236, 0.44) 48%, rgba(248, 244, 237, 0.58) 100%);
+    }
+
+    #bg-veil.veil-about {
+      background: linear-gradient(180deg, rgba(250, 246, 239, 0.72) 0%, rgba(246, 241, 233, 0.64) 48%, rgba(248, 244, 237, 0.74) 100%);
+    }
+
+    /* Subtle frosted glass containers only where interaction needs containment */
+    .glass-action-box {
+      background: rgba(255, 253, 248, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(28, 25, 21, 0.24);
+      border-radius: 12px;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .glass-action-box:hover,
+    .glass-action-box:focus-within {
+      background: rgba(255, 253, 248, 0.46);
+      border-color: rgba(184, 93, 48, 0.58);
+    }
+
+    .glass-sheet {
+      background: rgba(255, 253, 248, 0.46);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(28, 25, 21, 0.14);
+    }
+
+    .glass-header-dark {
+      background: rgba(24, 21, 18, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .glass-popover-light {
+      background: rgba(252, 249, 243, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(28, 25, 21, 0.16);
+    }
+
+    .hr-ink {
+      border-color: var(--hairline-light);
+    }
+
+    /* Dropdown menus */
+    .nav-dropdown {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .nav-dropdown.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .nav-active-bar::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 22px;
+      height: 2px;
+      background-color: #C86D3B;
+    }
+
+    @keyframes fadeUpSoft {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      animation: fadeUpSoft 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Print styling */
+    @media print {
+      header, footer, #bg-home-cases, #bg-about-guide, #bg-veil, #floating-guide-btn, #guide-drawer, #case-history-aside, #case-composer-wrap, .no-print {
+        display: none !important;
+      }
+      body, html {
+        background: #ffffff !important;
+        color: #1C1915 !important;
+      }
+      .glass-sheet {
+        background: transparent !important;
+        border: none !important;
+        backdrop-filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast feedback (no alert/confirm) -->
+  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[150] hidden px-5 py-2.5 rounded-full bg-ink text-ivory text-xs font-medium shadow-xl"></div>
+
+  <!-- Hidden file inputs for optional Preview Local Images modal -->
+  <input type="file" id="picker-login-img" accept="image/*" class="hidden" />
+  <input type="file" id="picker-home-bg" accept="image/*" class="hidden" />
+  <input type="file" id="picker-about-bg" accept="image/*" class="hidden" />
+
+  <!-- ================================================================
+       VIEW 1: PIXEL-FAITHFUL DARK SPLIT LOGIN SCREEN
+       ================================================================ -->
+  <section id="login-view" aria-label="Sign in to Med&Co">
+    <!-- Left 50%: ZERO padding, ZERO radius, ZERO text, ZERO buttons -->
+    <div class="login-photo-pane">
+      <!-- ====== EXACT LOGIN PHOTO PATH: images/login-capsules.jpg ====== -->
+      <img
+        id="login-photo"
+        src="images/login-capsules.jpg"
+        alt="Hands pouring capsules from an amber glass bottle"
+        onerror="this.style.opacity='0'"
+      />
+    </div>
+
+    <!-- Right 50%: Deep smoked charcoal-espresso with warm amber glow -->
+    <div class="login-form-pane">
+      <!-- Top row: Wordmark + EN | বাংলা -->
+      <div class="flex items-center justify-between">
+        <span class="font-editorial text-[1.6rem] tracking-tight text-ivory">
+          Med&amp;Co<span class="text-[#3BA69E]">.</span>
+        </span>
+        <div class="flex items-center gap-2.5 text-xs tracking-wide" role="group" aria-label="Language switch">
+          <button type="button" data-lang-btn="en" class="transition-colors">EN</button>
+          <span class="text-[#7A9492]/50">|</span>
+          <button type="button" data-lang-btn="bn" class="transition-colors">বাংলা</button>
+        </div>
+      </div>
+
+      <!-- Vertically centered form -->
+      <div class="w-full max-w-[440px] mx-auto my-12 animate-fade-up">
+        <h1 class="font-editorial text-[2.35rem] sm:text-[2.65rem] leading-[1.14] font-medium text-ivory" data-i18n="loginHeading">
+          Welcome to Med&amp;Co
+        </h1>
+        <p class="mt-3 text-[15px] text-[#98B2AF] leading-relaxed" data-i18n="loginSubtitle">
+          Thoughtful guidance for symptoms, medicines, and everyday care.
+        </p>
+
+        <form id="login-form" class="mt-9 space-y-6">
+          <div>
+            <label for="login-email" class="block text-xs text-[#98B2AF] mb-1" data-i18n="labelEmailPhone">Email or phone</label>
+            <input id="login-email" type="text" required placeholder="name@example.com" class="login-underline-input" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="login-password" class="block text-xs text-[#98B2AF]" data-i18n="labelPassword">Password</label>
+              <button type="button" id="btn-forgot" class="text-xs text-[#98B2AF] hover:text-[#3BA69E] transition-colors" data-i18n="forgotLink">Forgot?</button>
+            </div>
+            <input id="login-password" type="password" required placeholder="••••••••" class="login-underline-input" />
+            <p id="forgot-note" class="hidden mt-2 text-xs text-[#3BA69E]/90" data-i18n="forgotDemoNote">Demo mode: enter any email or phone and password to sign in locally.</p>
+          </div>
+
+          <div class="pt-2 space-y-4">
+            <button type="submit" class="w-full py-3 rounded-[8px] bg-[#C86D3B] hover:bg-[#D87A46] text-[#19120D] text-sm font-bold tracking-wide transition-colors" data-i18n="btnSignIn">
+              Sign in
+            </button>
+            <div>
+              <button type="button" id="btn-guest-enter" class="bg-transparent text-sm text-white hover:text-[#3BA69E] transition-colors" data-i18n="btnContinueGuest">                Continue without login →
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Quiet bottom note -->
+      <p class="text-[11.5px] text-[#5F7A78] text-center" data-i18n="loginDisclaimer">
+        For informational guidance only — not a substitute for a licensed doctor.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       VIEW 2: POST-LOGIN LIGHT FROSTED GLASS APPLICATION SHELL
+       ================================================================ -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+
+    <!-- Fixed Motionless Blurred Photo Backgrounds + Milky Frosted Glass Veil -->
+    <div id="bg-home-cases" class="fixed-bg-photo active" aria-hidden="true"></div>
+    <div id="bg-about-guide" class="fixed-bg-photo" aria-hidden="true"></div>
+    <div id="bg-veil" aria-hidden="true"></div>
+
+    <!-- Sticky Two-Row Smoked Charcoal-Espresso Header -->
+    <header class="sticky top-0 z-40 glass-header-dark text-ivory border-b border-ivory/10">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <!-- Row 1: Brand + User Chip + EN | বাংলা -->
+        <div class="h-16 flex items-center justify-between gap-4 border-b border-ivory/10">
+          <button type="button" id="brand-home-btn" class="text-left group">
+            <span class="font-editorial text-[1.5rem] leading-none tracking-tight text-ivory block">
+              Med&amp;Co<span class="text-amberc">.</span>
+            </span>
+            <span class="text-[10.5px] text-ivory/60 tracking-wide block mt-0.5" data-i18n="brandSubtitle">AI Healthcare Guidance</span>
+          </button>
+
+          <div class="flex items-center gap-3 sm:gap-5">
+            <div class="flex items-center gap-2 text-xs">
+              <span id="header-user-chip" class="px-2.5 py-1 rounded-full bg-ivory/10 text-ivory/90 font-medium">Guest</span>
+              <button type="button" id="header-auth-btn" class="text-ivory/75 hover:text-amberc transition-colors text-xs" data-i18n="btnSignOut">Sign out</button>
+            </div>
+            <div class="flex items-center gap-1 rounded-full border border-ivory/20 px-2.5 py-1 text-xs" role="group" aria-label="Language switch">
+              <button type="button" data-lang-btn="en" class="transition-colors px-1">EN</button>
+              <span class="text-ivory/30">|</span>
+              <button type="button" data-lang-btn="bn" class="transition-colors px-1">বাংলা</button>
+            </div>
+            <!-- Mobile Hamburger -->
+            <button type="button" id="btn-mobile-menu" class="md:hidden p-1.5 text-ivory/85 hover:text-amberc" aria-label="Menu">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: Option Bar (Desktop) -->
+        <nav class="hidden md:flex items-center gap-8 h-11 text-[13.5px]" aria-label="Main navigation">
+          <button type="button" data-nav="home" class="nav-link relative h-full flex items-center text-ivory/75 hover:text-ivory transition-colors" data-i18n="navHome">Home</button>
+
+          <!-- Cases Dropdown -->
+          <div class="relative h-full flex items-center">
+            <button type="button" id="dd-cases-btn" class="nav-link relative h-full flex items-center gap-1 text-ivory/75 hover:text-ivory transition-colors">
+              <span data-i18n="navCases">Cases</span>
+              <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </button>
+            <div id="dd-cases-menu" class="nav-dropdown absolute top-full left-0 mt-1 w-48 rounded-xl bg-[#1A1714] border border-ivory/15 shadow-2xl py-1.5 z-50">
+              <button type="button" data-nav="my-case" class="w-full text-left px-4 py-2 text-xs text-ivory/85 hover:bg-ivory/10 hover:text-amberc transition-colors" data-i18n="navMyCase">My Case</button>
+              <button type="button" data-nav="sample-case" class="w-full text-left px-4 py-2 text-xs text-ivory/85 hover:bg-ivory/10 hover:text-amberc transition-colors" data-i18n="navSampleCase">Sample Case</button>
+            </div>
+          </div>
+
+          <!-- About Dropdown (3 Options) -->
+          <div class="relative h-full flex items-center">
+            <button type="button" id="dd-about-btn" class="nav-link relative h-full flex items-center gap-1 text-ivory/75 hover:text-ivory transition-colors">
+              <span data-i18n="navAbout">About</span>
+              <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </button>
+            <div id="dd-about-menu" class="nav-dropdown absolute top-full left-0 mt-1 w-56 rounded-xl bg-[#1A1714] border border-ivory/15 shadow-2xl py-1.5 z-50">
+              <button type="button" data-nav="about-medco" class="w-full text-left px-4 py-2 text-xs text-ivory/85 hover:bg-ivory/10 hover:text-amberc transition-colors" data-i18n="navAboutMedco">About Med&amp;Co</button>
+              <button type="button" data-nav="impact" class="w-full text-left px-4 py-2 text-xs text-ivory/85 hover:bg-ivory/10 hover:text-amberc transition-colors" data-i18n="navImpact">Impact</button>
+              <button type="button" data-nav="methodology" class="w-full text-left px-4 py-2 text-xs text-ivory/85 hover:bg-ivory/10 hover:text-amberc transition-colors" data-i18n="navMethodology">Clinical Methodology &amp; Safety</button>
+            </div>
+          </div>
+
+          <button type="button" data-nav="guide-agent" class="nav-link relative h-full flex items-center text-ivory/75 hover:text-ivory transition-colors ml-auto" data-i18n="navGuide">Guide Agent</button>
+        </nav>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden py-3 border-t border-ivory/10 space-y-1 text-sm">
+          <button type="button" data-nav="home" class="block w-full text-left py-2 text-ivory/90" data-i18n="navHome">Home</button>
+          <button type="button" data-nav="my-case" class="block w-full text-left py-2 text-ivory/80 pl-3" data-i18n="navMyCase">My Case</button>
+          <button type="button" data-nav="sample-case" class="block w-full text-left py-2 text-ivory/80 pl-3" data-i18n="navSampleCase">Sample Case</button>
+          <button type="button" data-nav="about-medco" class="block w-full text-left py-2 text-ivory/80 pl-3" data-i18n="navAboutMedco">About Med&amp;Co</button>
+          <button type="button" data-nav="impact" class="block w-full text-left py-2 text-ivory/80 pl-3" data-i18n="navImpact">Impact</button>
+          <button type="button" data-nav="methodology" class="block w-full text-left py-2 text-ivory/80 pl-3" data-i18n="navMethodology">Clinical Methodology &amp; Safety</button>
+          <button type="button" data-nav="guide-agent" class="block w-full text-left py-2 text-amberc" data-i18n="navGuide">Guide Agent</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrolling Editorial Content directly over the Frosted Glass Veil (z-index: 2) -->
+    <main class="relative z-[2] flex-1 w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-20">
+
+      <!-- ==================== PAGE: HOME ==================== -->
+      <section id="view-home" class="app-view animate-fade-up">
+        <div class="max-w-3xl">
+          <h1 class="font-editorial text-[2.35rem] sm:text-[3.3rem] font-semibold leading-[1.12] text-ink" data-i18n="homeHeadline">
+            Understand your symptoms before choosing care
+          </h1>
+          <p class="mt-5 text-[15.5px] sm:text-[17px] text-stonewarm max-w-[640px] leading-relaxed" data-i18n="homeDesc">
+            Describe what you are feeling or share a prescription, lab report, or note. Med&amp;Co asks focused questions first, reviews established clinical guidelines, explains whether medicines are needed with approximate prices, and offers food and exercise guidance.
+          </p>
+        </div>
+
+        <!-- Two Side-by-Side Transparent Frosted-Glass Hairline Action Boxes -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5 max-w-[820px]">
+          <!-- Box 1: Share your problem -->
+          <div class="glass-action-box p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg border border-amberdark/35 bg-amberdark/10 flex items-center justify-center shrink-0 text-amberdark mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h2 class="font-semibold text-[16px] text-ink" data-i18n="homeBox1Title">Share your problem</h2>
+                <textarea
+                  id="home-problem-input"
+                  rows="2"
+                  class="mt-2 w-full bg-transparent text-sm text-ink placeholder:text-stonewarm/75 focus:outline-none resize-none leading-relaxed"
+                  data-i18n-placeholder="homeBox1Placeholder"
+                  placeholder="Type your symptoms, duration, in English or বাংলা..."
+                ></textarea>
+              </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-ink/10 flex justify-end">
+              <button type="button" id="btn-home-continue" class="text-xs font-semibold text-amberdark hover:text-ink transition-colors" data-i18n="homeContinueBtn">
+                Continue to My Case →
+              </button>
+            </div>
+          </div>
+
+          <!-- Box 2: Share a document -->
+          <div id="home-drop-zone" class="glass-action-box p-5 sm:p-6 flex flex-col justify-between cursor-pointer">
+            <label for="home-doc-input" class="cursor-pointer flex items-start gap-3.5 flex-1">
+              <div class="w-9 h-9 rounded-lg border border-sage/35 bg-sage/10 flex items-center justify-center shrink-0 text-sage mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <h2 class="font-semibold text-[16px] text-ink" data-i18n="homeBox2Title">Share a document</h2>
+                <p id="home-doc-status" class="mt-1.5 text-sm text-stonewarm leading-relaxed" data-i18n="homeBox2Sub">
+                  Photo or PDF of a prescription, test report, or note
+                </p>
+              </div>
+            </label>
+            <input type="file" id="home-doc-input" accept="image/*,.pdf,.txt,.doc,.docx" class="hidden" />
+            <div class="mt-3 pt-3 border-t border-ink/10 flex justify-end">
+              <span class="text-xs font-semibold text-sage" data-i18n="homeUploadAction">Click or drop file →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Open Borderless 3-Column Featured Sample Cases -->
+        <div class="mt-16 pt-10 border-t hr-ink">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-8">
+            <div>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink" data-i18n="trySampleTitle">Try a sample case</h2>
+              <p class="text-sm text-stonewarm mt-1" data-i18n="trySampleSub">Everyday examples showing the full question-and-answer flow in one click.</p>
+            </div>
+            <button type="button" data-nav="sample-case" class="text-xs font-semibold text-amberdark hover:text-ink transition-colors" data-i18n="viewAllSamples">
+              View all 10 sample cases →
+            </button>
+          </div>
+          <div id="home-featured-samples" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: CASES (My Case & Sample Case) ==================== -->
+      <section id="view-cases" class="app-view hidden animate-fade-up">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b hr-ink">
+          <div class="flex items-center gap-7 text-sm">
+            <button type="button" data-cases-tab="my-case" class="cases-tab-btn pb-2 transition-colors" data-i18n="navMyCase">My Case</button>
+            <button type="button" data-cases-tab="sample-case" class="cases-tab-btn pb-2 transition-colors" data-i18n="navSampleCase">Sample Case</button>
+          </div>
+          <button type="button" id="btn-new-case" class="px-3.5 py-1.5 rounded-full bg-amberdark hover:bg-[#9E4D24] text-ivory text-xs font-semibold transition-colors" data-i18n="btnNewCase">+ New Case</button>
+        </div>
+
+        <!-- SUB-VIEW: MY CASE -->
+        <div id="subview-my-case" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-7">
+          <!-- Left Sidebar: Case History -->
+          <aside id="case-history-aside" class="lg:col-span-4 lg:max-w-[280px] lg:border-r hr-ink lg:pr-6">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-[11px] uppercase tracking-[0.16em] text-stonewarm font-semibold" data-i18n="caseHistory">Case History</h2>
+              <span id="case-count" class="text-xs text-stonewarm">0</span>
+            </div>
+            <div id="case-list" class="divide-y hr-ink max-h-[260px] lg:max-h-[560px] overflow-y-auto"></div>
+          </aside>
+
+          <!-- Right Main Consultation Thread -->
+          <div class="lg:col-span-8 flex flex-col glass-sheet rounded-2xl p-5 sm:p-7 min-h-[520px]">
+            <div class="pb-4 border-b hr-ink flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 id="active-case-title" class="font-editorial text-2xl font-semibold text-ink">New Consultation</h1>
+                <div class="flex items-center gap-3 mt-1 text-xs text-stonewarm">
+                  <span id="active-case-status" class="px-2 py-0.5 rounded-full bg-ink/10 text-ink font-medium"></span>
+                  <span id="active-case-date"></span>
+                </div>
+              </div>
+              <button type="button" id="btn-print-case" class="hidden px-3 py-1.5 rounded-lg border border-ink/20 text-xs font-medium text-ink hover:bg-ink/5 transition-colors no-print" data-i18n="btnPrintBrief">Print brief</button>
+            </div>
+
+            <!-- Thread -->
+            <div id="case-thread" class="flex-1 py-6 space-y-6 overflow-y-auto max-h-[540px] pr-1"></div>
+
+            <!-- Quick Reply Chips (Contextual) -->
+            <div id="case-quick-chips" class="hidden flex-wrap gap-2 pb-3 no-print"></div>
+
+            <!-- Composer -->
+            <div id="case-composer-wrap" class="pt-4 border-t hr-ink no-print">
+              <div id="composer-att-bar" class="hidden mb-2.5 flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-sage/10 border border-sage/25 text-xs text-ink">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img id="composer-att-thumb" class="hidden w-7 h-7 rounded object-cover" alt="" />
+                  <span id="composer-att-name" class="truncate font-medium"></span>
+                </div>
+                <button type="button" id="composer-att-remove" class="text-stonewarm hover:text-oxblood font-bold">✕</button>
+              </div>
+
+              <form id="case-composer-form" class="space-y-3">
+                <textarea
+                  id="case-composer-input"
+                  rows="2"
+                  class="w-full bg-white/55 border border-ink/20 focus:border-amberdark rounded-xl px-4 py-2.5 text-sm text-ink placeholder:text-stonewarm/70 focus:outline-none resize-none"
+                  data-i18n-placeholder="composerPlaceholder"
+                  placeholder="Describe your symptoms, answer the questions, or ask a follow-up..."
+                ></textarea>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-4">
+                    <label for="case-doc-input" class="cursor-pointer inline-flex items-center gap-1.5 text-xs font-medium text-stonewarm hover:text-ink transition-colors">
+                      <svg class="w-4 h-4 text-amberdark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                      <span data-i18n="attachDoc">Attach file</span>
+                    </label>
+                    <input type="file" id="case-doc-input" accept="image/*,.pdf,.txt,.doc,.docx" class="hidden" />
+                    <button type="button" id="btn-generate-now" class="hidden text-xs font-semibold text-amberdark underline underline-offset-4 hover:text-ink" data-i18n="btnGenerateNow">Generate guidance brief now</button>
+                  </div>
+                  <button type="submit" class="px-5 py-2 rounded-full bg-amberdark hover:bg-[#9E4D24] text-ivory text-xs font-semibold transition-colors" data-i18n="btnSend">Send</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW: SAMPLE CASE (10) -->
+        <div id="subview-sample-case" class="hidden mt-8">
+          <div id="sample-index-view">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b hr-ink">
+              <div>
+                <h1 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink" data-i18n="sampleTitle">10 Sample Cases</h1>
+                <p class="text-sm text-stonewarm mt-1.5" data-i18n="sampleSub">Complete bilingual histories: initial complaint, clarifying questions, answers, and guidance brief.</p>
+              </div>
+              <input id="sample-search" type="text" class="bg-transparent border-b border-ink/25 focus:border-amberdark py-1.5 text-sm text-ink placeholder:text-stonewarm/70 focus:outline-none w-full sm:w-56" data-i18n-placeholder="sampleSearchPlaceholder" placeholder="Search cases..." />
+            </div>
+
+            <div class="flex flex-wrap gap-5 py-4 border-b hr-ink text-xs font-semibold">
+              <button type="button" data-sample-filter="all" class="sample-filter-btn text-ink border-b-2 border-amberdark pb-1" data-i18n="filterAll">All (10)</button>
+              <button type="button" data-sample-filter="nomed" class="sample-filter-btn text-stonewarm hover:text-ink pb-1" data-i18n="filterNoMed">No Medicine First</button>
+              <button type="button" data-sample-filter="otc" class="sample-filter-btn text-stonewarm hover:text-ink pb-1" data-i18n="filterOTC">OTC Guidance</button>
+              <button type="button" data-sample-filter="doctor" class="sample-filter-btn text-stonewarm hover:text-ink pb-1" data-i18n="filterDoctor">See Doctor</button>
+            </div>
+
+            <div id="sample-list" class="divide-y hr-ink"></div>
+          </div>
+
+          <div id="sample-detail-view" class="hidden animate-fade-up">
+            <div class="flex items-center justify-between mb-6 no-print">
+              <button type="button" id="btn-back-samples" class="text-xs font-semibold text-amberdark hover:text-ink transition-colors" data-i18n="backToSamples">← Back to all 10 cases</button>
+              <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg border border-ink/20 text-xs font-medium text-ink hover:bg-ink/5" data-i18n="btnPrintBrief">Print brief</button>
+            </div>
+            <div id="sample-detail-content" class="glass-sheet rounded-2xl p-6 sm:p-9"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: ABOUT (3 Options) ==================== -->
+      <section id="view-about" class="app-view hidden animate-fade-up">
+        <div class="flex flex-wrap items-center gap-7 pb-3 border-b hr-ink text-sm">
+          <button type="button" data-about-tab="about-medco" class="about-tab-btn pb-2 transition-colors" data-i18n="navAboutMedco">About Med&amp;Co</button>
+          <button type="button" data-about-tab="impact" class="about-tab-btn pb-2 transition-colors" data-i18n="navImpact">Impact</button>
+          <button type="button" data-about-tab="methodology" class="about-tab-btn pb-2 transition-colors" data-i18n="navMethodology">Clinical Methodology &amp; Safety</button>
+        </div>
+
+        <!-- 1. About Med&Co -->
+        <div id="subview-about-medco" class="mt-10 animate-fade-up">
+          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-ink max-w-3xl leading-[1.12]" data-i18n="aboutTitle">Why Med&amp;Co exists</h1>
+          <div class="mt-8 pt-8 border-t hr-ink grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+            <div class="md:col-span-4">
+              <p class="font-editorial text-xl italic text-amberdark leading-relaxed" data-i18n="aboutQuote">
+                “Calm, structured clarity before you ever reach for an unnecessary pill.”
+              </p>
+            </div>
+            <div class="md:col-span-8 space-y-5 text-[15.5px] text-ink/90 leading-relaxed">
+              <p data-i18n="aboutP1"></p>
+              <p data-i18n="aboutP2"></p>
+              <p data-i18n="aboutP3"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Impact -->
+        <div id="subview-impact" class="hidden mt-10 animate-fade-up">
+          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-ink" data-i18n="impactTitle">Impact &amp; Community Benefit</h1>
+          <p class="text-sm text-stonewarm mt-2 font-medium" data-i18n="impactDisclaimer">Illustrative pilot &amp; demonstration figures</p>
+
+          <div class="mt-10 border-y hr-ink grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x hr-ink">
+            <div class="py-8 pr-4">
+              <p class="font-editorial text-4xl sm:text-5xl font-semibold text-ink"><span class="count-up" data-target="18400">0</span>+</p>
+              <p class="text-xs font-semibold text-amberdark mt-2 uppercase tracking-wide" data-i18n="stat1">Guidance briefs generated</p>
+            </div>
+            <div class="py-8 lg:px-6">
+              <p class="font-editorial text-4xl sm:text-5xl font-semibold text-ink"><span class="count-up" data-target="41">0</span>%</p>
+              <p class="text-xs font-semibold text-sage mt-2 uppercase tracking-wide" data-i18n="stat2">Self-care / no medicine first</p>
+            </div>
+            <div class="py-8 pr-4 lg:px-6">
+              <p class="font-editorial text-4xl sm:text-5xl font-semibold text-ink"><span class="count-up" data-target="62">0</span>%</p>
+              <p class="text-xs font-semibold text-amberdark mt-2 uppercase tracking-wide" data-i18n="stat3">Completed in Bangla</p>
+            </div>
+            <div class="py-8 lg:pl-6">
+              <p class="font-editorial text-4xl sm:text-5xl font-semibold text-ink"><span class="count-up" data-target="94">0</span>%</p>
+              <p class="text-xs font-semibold text-sage mt-2 uppercase tracking-wide" data-i18n="stat4">Clearer doctor questions</p>
+            </div>
+          </div>
+
+          <!-- Hairline Horizontal Benefit Bars -->
+          <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div class="space-y-5">
+              <h2 class="font-editorial text-xl font-semibold text-ink" data-i18n="benefitBreakdown">Primary benefit categories</h2>
+              <div>
+                <div class="flex justify-between text-xs font-medium text-ink mb-1.5"><span data-i18n="bar1">Avoiding unnecessary antibiotics</span><span>44%</span></div>
+                <div class="h-1.5 w-full bg-ink/10 rounded-full overflow-hidden"><div class="h-full bg-sage rounded-full" style="width:44%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-medium text-ink mb-1.5"><span data-i18n="bar2">Understanding medicine prices</span><span>31%</span></div>
+                <div class="h-1.5 w-full bg-ink/10 rounded-full overflow-hidden"><div class="h-full bg-amberdark rounded-full" style="width:31%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-medium text-ink mb-1.5"><span data-i18n="bar3">Recognizing red flags early</span><span>25%</span></div>
+                <div class="h-1.5 w-full bg-ink/10 rounded-full overflow-hidden"><div class="h-full bg-oxblood rounded-full" style="width:25%"></div></div>
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <h2 class="font-editorial text-xl font-semibold text-ink" data-i18n="storiesTitle">Illustrative user reflections</h2>
+              <div class="border-l-2 border-amberdark pl-4">
+                <p class="text-sm text-ink/90 italic" data-i18n="story1"></p>
+                <p class="text-xs text-stonewarm mt-1" data-i18n="story1By"></p>
+              </div>
+              <div class="border-l-2 border-sage pl-4">
+                <p class="text-sm text-ink/90 italic" data-i18n="story2"></p>
+                <p class="text-xs text-stonewarm mt-1" data-i18n="story2By"></p>
+              </div>
+              <div class="border-l-2 border-oxblood pl-4">
+                <p class="text-sm text-ink/90 italic" data-i18n="story3"></p>
+                <p class="text-xs text-stonewarm mt-1" data-i18n="story3By"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Clinical Methodology & Safety -->
+        <div id="subview-methodology" class="hidden mt-10 animate-fade-up">
+          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-ink" data-i18n="methTitle">Clinical Methodology &amp; Safety</h1>
+          <div class="mt-8 divide-y hr-ink">
+            <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4">
+              <h2 class="md:col-span-4 font-editorial text-lg font-semibold text-ink" data-i18n="meth1T">Guideline Consensus</h2>
+              <p class="md:col-span-8 text-sm sm:text-[15px] text-stonewarm leading-relaxed" data-i18n="meth1D"></p>
+            </div>
+            <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4">
+              <h2 class="md:col-span-4 font-editorial text-lg font-semibold text-ink" data-i18n="meth2T">Pricing References</h2>
+              <p class="md:col-span-8 text-sm sm:text-[15px] text-stonewarm leading-relaxed" data-i18n="meth2D"></p>
+            </div>
+            <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4">
+              <h2 class="md:col-span-4 font-editorial text-lg font-semibold text-ink" data-i18n="meth3T">Client-Side Privacy</h2>
+              <p class="md:col-span-8 text-sm sm:text-[15px] text-stonewarm leading-relaxed" data-i18n="meth3D"></p>
+            </div>
+            <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4">
+              <h2 class="md:col-span-4 font-editorial text-lg font-semibold text-oxblood" data-i18n="meth4T">Non-Diagnostic Boundary</h2>
+              <p class="md:col-span-8 text-sm sm:text-[15px] text-stonewarm leading-relaxed" data-i18n="meth4D"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: GUIDE AGENT ==================== -->
+      <section id="view-guide-agent" class="app-view hidden animate-fade-up">
+        <div class="max-w-2xl mx-auto">
+          <h1 class="font-editorial text-4xl font-semibold text-ink" data-i18n="guideTitle">Guide Agent</h1>
+          <p class="text-sm text-stonewarm mt-2" data-i18n="guideSub">Short, 1–2 sentence help directing you around Med&amp;Co. For medical symptoms, please open My Case.</p>
+
+          <div class="mt-6 flex flex-wrap gap-2 pb-5 border-b hr-ink">
+            <button type="button" data-guide-q="start" class="px-3 py-1.5 rounded-full glass-action-box text-xs font-medium text-ink" data-i18n="gqStart">How do I start?</button>
+            <button type="button" data-guide-q="upload" class="px-3 py-1.5 rounded-full glass-action-box text-xs font-medium text-ink" data-i18n="gqUpload">How to upload prescription?</button>
+            <button type="button" data-guide-q="sample" class="px-3 py-1.5 rounded-full glass-action-box text-xs font-medium text-ink" data-i18n="gqSample">Where are sample cases?</button>
+            <button type="button" data-guide-q="bangla" class="px-3 py-1.5 rounded-full glass-action-box text-xs font-medium text-ink" data-i18n="gqBangla">Can I use Bangla?</button>
+            <button type="button" data-guide-q="impact" class="px-3 py-1.5 rounded-full glass-action-box text-xs font-medium text-ink" data-i18n="gqImpact">Where is Impact?</button>
+            <button type="button" data-guide-q="login" class="px-3 py-1.5 rounded-full glass-action-box text-xs font-medium text-ink" data-i18n="gqLogin">Is login required?</button>
+          </div>
+
+          <div id="guide-page-thread" class="py-7 space-y-4 min-h-[220px] max-h-[400px] overflow-y-auto"></div>
+
+          <form id="guide-page-form" class="pt-4 border-t hr-ink flex items-center gap-3">
+            <input id="guide-page-input" type="text" class="flex-1 bg-white/55 border border-ink/20 focus:border-amberdark rounded-full px-4 py-2.5 text-sm text-ink focus:outline-none" data-i18n-placeholder="guidePlaceholder" placeholder="Ask how to use Med&Co..." />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-amberdark hover:bg-[#9E4D24] text-ivory text-xs font-semibold shrink-0" data-i18n="btnSend">Send</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Minimal Footer -->
+    <footer class="relative z-[2] border-t hr-ink mt-auto">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stonewarm">
+        <p data-i18n="footerDisclaimer">Informational guidance only — not a substitute for a licensed doctor or emergency care.</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="button" data-nav="about-medco" class="hover:text-ink transition-colors" data-i18n="navAbout">About</button>
+          <button type="button" data-nav="impact" class="hover:text-ink transition-colors" data-i18n="navImpact">Impact</button>
+          <button type="button" data-nav="methodology" class="hover:text-ink transition-colors" data-i18n="navMethodologyShort">Methodology</button>
+          <button type="button" data-nav="sample-case" class="hover:text-ink transition-colors" data-i18n="navSampleCase">Sample Cases</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Discreet Floating Frosted Pill for Guide Agent -->
+  <button
+    type="button"
+    id="floating-guide-btn"
+    class="hidden fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full glass-popover-light text-ink text-xs font-semibold shadow-lg hover:border-amberdark transition-all flex items-center gap-2 no-print"
+  >
+    <span class="w-2 h-2 rounded-full bg-amberdark"></span>
+    <span data-i18n="navGuide">Guide Agent</span>
+  </button>
+
+  <!-- Compact Translucent Glass Guide Drawer -->
+  <div id="guide-drawer" class="hidden fixed bottom-16 right-5 z-50 w-[90vw] max-w-[350px] rounded-2xl glass-popover-light shadow-2xl overflow-hidden animate-fade-up no-print">
+    <div class="px-4 py-3 border-b hr-ink flex items-center justify-between">
+      <span class="font-editorial font-semibold text-base text-ink" data-i18n="navGuide">Guide Agent</span>
+      <button type="button" id="btn-close-guide-drawer" class="text-stonewarm hover:text-ink text-sm">✕</button>
+    </div>
+    <div id="guide-drawer-thread" class="px-4 py-3 space-y-3 max-h-[240px] overflow-y-auto text-xs"></div>
+    <form id="guide-drawer-form" class="px-4 pb-3 pt-2 border-t hr-ink flex items-center gap-2">
+      <input id="guide-drawer-input" type="text" class="flex-1 bg-white/60 border border-ink/20 rounded-full px-3 py-1.5 text-xs text-ink focus:outline-none" data-i18n-placeholder="guidePlaceholder" placeholder="Ask how to use Med&Co..." />
+      <button type="submit" class="px-3.5 py-1.5 rounded-full bg-amberdark text-ivory text-xs font-semibold" data-i18n="btnSend">Send</button>
+    </form>
+  </div>
+
+  <!-- Optional "Preview local images" Modal (Post-login footer ONLY) -->
+  <div id="preview-images-modal" class="hidden fixed inset-0 z-[120] flex items-center justify-center p-5 bg-ink/40 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl glass-popover-light p-6 shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between pb-3 border-b hr-ink">
+        <h2 class="font-editorial text-xl font-semibold text-ink" data-i18n="previewLocalImages">Preview local images</h2>
+        <button type="button" id="btn-close-preview-modal" class="text-stonewarm hover:text-ink">✕</button>
+      </div>
+      <p class="text-xs text-stonewarm mt-3 leading-relaxed" data-i18n="previewModalNote">
+        When viewing inside a cloud sandbox without your local images/ folder, pick files temporarily in memory to preview them here.
+      </p>
+      <div class="mt-5 divide-y hr-ink text-sm">
+        <div class="py-3 flex items-center justify-between gap-3">
+          <span class="text-ink font-medium">images/login-capsules.jpg</span>
+          <button type="button" onclick="document.getElementById('picker-login-img').click()" class="text-xs text-amberdark font-semibold hover:underline" data-i18n="chooseFile">Choose file</button>
+        </div>
+        <div class="py-3 flex items-center justify-between gap-3">
+          <span class="text-ink font-medium">images/bg-home-cases.jpg</span>
+          <button type="button" onclick="document.getElementById('picker-home-bg').click()" class="text-xs text-amberdark font-semibold hover:underline" data-i18n="chooseFile">Choose file</button>
+        </div>
+        <div class="py-3 flex items-center justify-between gap-3">
+          <span class="text-ink font-medium">images/bg-about-guide.jpg</span>
+          <button type="button" onclick="document.getElementById('picker-about-bg').click()" class="text-xs text-amberdark font-semibold hover:underline" data-i18n="chooseFile">Choose file</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       APPLICATION SCRIPT
+       ================================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      const I18N = {
+        en: {
+          loginHeading: 'Welcome to Med&Co',
+          loginSubtitle: 'Thoughtful guidance for symptoms, medicines, and everyday care.',
+          labelEmailPhone: 'Email or phone',
+          labelPassword: 'Password',
+          forgotLink: 'Forgot?',
+          forgotDemoNote: 'Demo mode: enter any email or phone and password to sign in locally.',
+          btnSignIn: 'Sign in',
+          btnContinueGuest: 'Continue without login →',
+          loginDisclaimer: 'For informational guidance only — not a substitute for a licensed doctor.',
+          brandSubtitle: 'AI Healthcare Guidance',
+          btnSignOut: 'Sign out',
+          navHome: 'Home',
+          navCases: 'Cases',
+          navMyCase: 'My Case',
+          navSampleCase: 'Sample Case',
+          navAbout: 'About',
+          navAboutMedco: 'About Med&Co',
+          navImpact: 'Impact',
+          navMethodology: 'Clinical Methodology & Safety',
+          navMethodologyShort: 'Methodology',
+          navGuide: 'Guide Agent',
+          homeHeadline: 'Understand your symptoms before choosing care',
+          homeDesc: 'Describe what you are feeling or share a prescription, lab report, or note. Med&Co asks focused questions first, reviews established clinical guidelines, explains whether medicines are needed with approximate prices, and offers food and exercise guidance.',
+          homeBox1Title: 'Share your problem',
+          homeBox1Placeholder: 'Type your symptoms, duration, in English or বাংলা...',
+          homeContinueBtn: 'Continue to My Case →',
+          homeBox2Title: 'Share a document',
+          homeBox2Sub: 'Photo or PDF of a prescription, test report, or note',
+          homeUploadAction: 'Click or drop file →',
+          trySampleTitle: 'Try a sample case',
+          trySampleSub: 'Everyday examples showing the full question-and-answer flow in one click.',
+          viewAllSamples: 'View all 10 sample cases →',
+          illustrativeNote: 'Illustrative case',
+          runSample: 'Run this sample →',
+          caseHistory: 'Case History',
+          btnNewCase: '+ New Case',
+          btnPrintBrief: 'Print brief',
+          composerPlaceholder: 'Describe your symptoms, answer the questions, or ask a follow-up...',
+          attachDoc: 'Attach file',
+          btnGenerateNow: 'Generate guidance brief now',
+          btnSend: 'Send',
+          sampleTitle: '10 Sample Cases',
+          sampleSub: 'Complete bilingual histories: initial complaint, clarifying questions, answers, and guidance brief.',
+          sampleSearchPlaceholder: 'Search cases...',
+          filterAll: 'All (10)',
+          filterNoMed: 'No Medicine First',
+          filterOTC: 'OTC Guidance',
+          filterDoctor: 'See Doctor',
+          backToSamples: '← Back to all 10 cases',
+          aboutTitle: 'Why Med&Co exists',
+          aboutQuote: '“Calm, structured clarity before you ever reach for an unnecessary pill.”',
+          aboutP1: 'When someone feels unwell late at night or far from a clinic, rushing to search engines often triggers fear or random medicine names without context. Med&Co offers a calm, structured first step built for everyday households.',
+          aboutP2: 'Just as important as explaining when an over-the-counter option may help is clearly stating when NO medicine is needed—helping families avoid unnecessary antibiotics and focus on hydration, nutrition, and rest.',
+          aboutP3: 'With complete English and Bangla (বাংলা) support across every consultation, sample case, and guide, reliable health understanding feels natural and accessible.',
+          impactTitle: 'Impact & Community Benefit',
+          impactDisclaimer: 'Illustrative pilot & demonstration figures',
+          stat1: 'Guidance briefs generated',
+          stat2: 'Self-care / no medicine first',
+          stat3: 'Completed in Bangla',
+          stat4: 'Clearer doctor questions',
+          benefitBreakdown: 'Primary benefit categories',
+          bar1: 'Avoiding unnecessary antibiotics',
+          bar2: 'Understanding medicine prices',
+          bar3: 'Recognizing red flags early',
+          storiesTitle: 'Illustrative user reflections',
+          story1: '“It asked about my sore throat for 2 days and calmly explained why warm salt water and rest beat taking random antibiotics.”',
+          story1By: '— Nadia R., Dhaka (illustrative)',
+          story2: '“Having approximate BDT prices right beside the generic name helped me talk comfortably at the pharmacy.”',
+          story2By: '— Rafiqul H., Chattogram (illustrative)',
+          story3: '“Reading the whole brief in clear Bangla made it easy to share with my parents before visiting our doctor.”',
+          story3By: '— Farhana A., Sylhet (illustrative)',
+          methTitle: 'Clinical Methodology & Safety',
+          meth1T: 'Guideline Consensus',
+          meth1D: 'Guidance briefs synthesize widely accepted public consensus from WHO, NICE, CDC, Mayo Clinic, and DGHS/Bangladesh clinical guidelines. Note: this standalone build uses curated clinical summaries rather than live web scraping.',
+          meth2T: 'Pricing References',
+          meth2D: 'Medicine prices in BDT (৳) and USD ($) are illustrative retail reference estimates for common generic and local options and may vary by pharmacy, brand, and region.',
+          meth3T: 'Client-Side Privacy',
+          meth3D: 'Saved consultations and uploaded image previews stay locally inside your browser (localStorage / memory) and are never sent to an external server in this build.',
+          meth4T: 'Non-Diagnostic Boundary',
+          meth4D: 'Med&Co provides educational guidance only. Always consult a licensed physician for diagnosis, prescriptions, pregnancy/pediatric dosing, or emergency symptoms.',
+          guideTitle: 'Guide Agent',
+          guideSub: 'Short, 1–2 sentence help directing you around Med&Co. For medical symptoms, please open My Case.',
+          gqStart: 'How do I start?',
+          gqUpload: 'How to upload prescription?',
+          gqSample: 'Where are sample cases?',
+          gqBangla: 'Can I use Bangla?',
+          gqImpact: 'Where is Impact?',
+          gqLogin: 'Is login required?',
+          guidePlaceholder: 'Ask how to use Med&Co...',
+          guideWelcome: 'Hi! I’m the Guide Agent. Ask briefly how to start a case, upload a document, view sample cases, or switch to বাংলা.',
+          footerDisclaimer: 'Informational guidance only — not a substitute for a licensed doctor or emergency care.',
+          previewLocalImages: 'Preview local images',
+          previewModalNote: 'When viewing inside a cloud sandbox without your local images/ folder, pick files temporarily in memory to preview them here.',
+          chooseFile: 'Choose file',
+          brief: {
+            meds: 'Suggested Medicines & Why (approx. prices)',
+            lifestyle: 'Foods, Hydration & Gentle Exercises',
+            consensus: 'What Major Doctors & Clinical Guidelines Say',
+            redFlags: 'When to See a Doctor Immediately (Red Flags)',
+            note: 'Note: Curated guideline-aligned clinical summary (not live web scraping). Prices are illustrative retail estimates.'
+          }
+        },
+        bn: {
+          loginHeading: 'Med&Co-তে স্বাগতম',
+          loginSubtitle: 'উপসর্গ, ওষুধ এবং দৈনন্দিন যত্নের জন্য নির্ভরযোগ্য দিকনির্দেশনা।',
+          labelEmailPhone: 'ইমেইল বা ফোন নম্বর',
+          labelPassword: 'পাসওয়ার্ড',
+          forgotLink: 'ভুলে গেছেন?',
+          forgotDemoNote: 'ডেমো মোড: যেকোনো ইমেইল বা ফোন এবং পাসওয়ার্ড দিয়ে প্রবেশ করতে পারেন।',
+          btnSignIn: 'সাইন ইন করুন',
+          btnContinueGuest: 'লগইন ছাড়াই ব্যবহার করুন →',
+          loginDisclaimer: 'শুধুমাত্র তথ্যমূলক দিকনির্দেশনার জন্য — নিবন্ধিত চিকিৎসকের বিকল্প নয়।',
+          brandSubtitle: 'এআই চিকিৎসা সহায়ক',
+          btnSignOut: 'সাইন আউট',
+          navHome: 'হোম',
+          navCases: 'কেসসমূহ',
+          navMyCase: 'আমার কেস',
+          navSampleCase: 'নমুনা কেস',
+          navAbout: 'আমাদের সম্পর্কে',
+          navAboutMedco: 'Med&Co সম্পর্কে',
+          navImpact: 'প্রভাব',
+          navMethodology: 'পদ্ধতি ও নিরাপত্তা',
+          navMethodologyShort: 'পদ্ধতি',
+          navGuide: 'গাইড এজেন্ট',
+          homeHeadline: 'ওষুধ বা চিকিৎসার আগে নিজের সমস্যাটি বুঝে নিন',
+          homeDesc: 'আপনার উপসর্গ লিখে জানান অথবা প্রেসক্রিপশন, ল্যাব রিপোর্ট বা নোট সংযুক্ত করুন। Med&Co প্রথমে প্রয়োজনীয় প্রশ্ন করে, নির্ভরযোগ্য চিকিৎসা নির্দেশিকা যাচাই করে, ওষুধ লাগবে কি না ও আনুমানিক দাম জানায় এবং খাবার ও ব্যায়ামের পরামর্শ দেয়।',
+          homeBox1Title: 'আপনার সমস্যা লিখুন',
+          homeBox1Placeholder: 'বাংলা বা ইংরেজিতে আপনার লক্ষণ ও কতদিন ধরে হচ্ছে লিখুন...',
+          homeContinueBtn: 'আমার কেস-এ যান →',
+          homeBox2Title: 'ডকুমেন্ট যুক্ত করুন',
+          homeBox2Sub: 'প্রেসক্রিপশন, টেস্ট রিপোর্ট বা নোটের ছবি বা PDF',
+          homeUploadAction: 'ফাইল নির্বাচন বা ড্রপ করুন →',
+          trySampleTitle: 'একটি নমুনা কেস দেখুন',
+          trySampleSub: 'এক ক্লিকে সম্পূর্ণ প্রশ্নোত্তর ও নির্দেশনা দেখার বাস্তবসম্মত উদাহরণ।',
+          viewAllSamples: 'সব ১০টি নমুনা কেস দেখুন →',
+          illustrativeNote: 'উদাহরণস্বরূপ কেস',
+          runSample: 'নমুনাটি দেখুন →',
+          caseHistory: 'কেস ইতিহাস',
+          btnNewCase: '+ নতুন কেস',
+          btnPrintBrief: 'প্রিন্ট করুন',
+          composerPlaceholder: 'লক্ষণ লিখুন, প্রশ্নের উত্তর দিন বা আরও প্রশ্ন করুন...',
+          attachDoc: 'ফাইল যুক্ত করুন',
+          btnGenerateNow: 'এখনই নির্দেশনা তৈরি করুন',
+          btnSend: 'পাঠান',
+          sampleTitle: '১০টি নমুনা কেস',
+          sampleSub: 'প্রাথমিক সমস্যা, প্রশ্নোত্তর ও পূর্ণ চিকিৎসা নির্দেশিকাসহ ১০টি দ্বিভাষিক ইতিহাস।',
+          sampleSearchPlaceholder: 'কেস খুঁজুন...',
+          filterAll: 'সবগুলো (১০)',
+          filterNoMed: 'ওষুধ ছাড়াই বিশ্রাম',
+          filterOTC: 'OTC নির্দেশনা',
+          filterDoctor: 'ডাক্তার দেখান',
+          backToSamples: '← সব ১০টি কেসে ফিরে যান',
+          aboutTitle: 'কেন Med&Co তৈরি করা হয়েছে',
+          aboutQuote: '“অপ্রয়োজনীয় ওষুধ নেওয়ার আগে শান্ত ও পরিষ্কার ধারণা।”',
+          aboutP1: 'হঠাৎ অসুস্থ হলে ইন্টারনেটে খুঁজতে গিয়ে অনেকেই ভয় পান বা অসংলগ্ন ওষুধের নাম পান। Med&Co সাধারণ পরিবারের জন্য একটি শান্ত ও সুশৃঙ্খল প্রথম ধাপ।',
+          aboutP2: 'কখন ওষুধ লাগবে তা বলার চেয়েও গুরুত্বপূর্ণ হলো কখন কোনো ওষুধ লাগবে না তা স্পষ্টভাবে জানানো—যাতে অপ্রয়োজনীয় অ্যান্টিবায়োটিক এড়ানো যায়।',
+          aboutP3: 'বাংলা ও ইংরেজি দুই ভাষাতেই সমানভাবে কাজ করায় নিজের ভাষায় স্বাস্থ্য সচেতনতা বোঝা অনেক সহজ হয়।',
+          impactTitle: 'প্রভাব ও কমিউনিটি উপকার',
+          impactDisclaimer: 'উদাহরণস্বরূপ পাইলট ও ডেমো পরিসংখ্যান',
+          stat1: 'নির্দেশনা তৈরি হয়েছে',
+          stat2: 'প্রথমে বিশ্রাম / ওষুধবিহীন',
+          stat3: 'বাংলায় সম্পন্ন পরামর্শ',
+          stat4: 'ডাক্তারের জন্য স্পষ্ট প্রশ্ন',
+          benefitBreakdown: 'প্রধান উপকারিতার ক্ষেত্রসমূহ',
+          bar1: 'অপ্রয়োজনীয় অ্যান্টিবায়োটিক এড়ানো',
+          bar2: 'ওষুধের আনুমানিক দাম জানা',
+          bar3: 'জরুরি সতর্কতা আগেই বোঝা',
+          storiesTitle: 'উদাহরণস্বরূপ ব্যবহারকারীর মতামত',
+          story1: '“২ দিনের গলা ব্যথায় অ্যান্টিবায়োটিক না নিয়ে কেন লবণ-গরম পানি ও বিশ্রাম ভালো—তা খুব শান্তভাবে বুঝিয়ে বলেছে।”',
+          story1By: '— নাদিয়া আর., ঢাকা (উদাহরণ)',
+          story2: '“জেনেরিক নামের পাশে আনুমানিক টাকা দাম থাকায় ফার্মেসিতে কথা বলা সহজ হয়েছে।”',
+          story2By: '— রফিকুল এইচ., চট্টগ্রাম (উদাহরণ)',
+          story3: '“পুরো নির্দেশনা বাংলায় থাকায় ডাক্তারের কাছে যাওয়ার আগে বাবা-মাকে বোঝানো সহজ হয়েছে।”',
+          story3By: '— ফারহানা এ., সিলেট (উদাহরণ)',
+          methTitle: 'চিকিৎসা পদ্ধতি ও নিরাপত্তা',
+          meth1T: 'নির্দেশিকাভিত্তিক বিশ্লেষণ',
+          meth1D: 'WHO, NICE, CDC, Mayo Clinic ও DGHS নির্দেশিকার সাধারণ ঐকমত্য অনুসারে তথ্য সাজানো হয়েছে। এটি লাইভ ওয়েব স্ক্র্যাপিং নয়, কিউরেটেড সারাংশ।',
+          meth2T: 'আনুমানিক মূল্যের ধারণা',
+          meth2D: 'টাকা (৳) ও ডলারে ($) দেখানো দামগুলো সাধারণ জেনেরিক ও স্থানীয় ওষুধের আনুমানিক ধারণা; ব্র্যান্ড ও ফার্মেসিভেদে বদলাতে পারে।',
+          meth3T: 'গোপনীয়তা ও লোকাল স্টোরেজ',
+          meth3D: 'আপনার সংরক্ষিত কেস ও আপলোড করা ছবি শুধুমাত্র আপনার ব্রাউজারে (localStorage / memory) থাকে।',
+          meth4T: 'চিকিৎসকের বিকল্প নয়',
+          meth4D: 'Med&Co শুধুমাত্র তথ্যমূলক নির্দেশনা দেয়। রোগ নির্ণয় বা জরুরি অবস্থায় সর্বদা নিবন্ধিত চিকিৎসকের পরামর্শ নিন।',
+          guideTitle: 'গাইড এজেন্ট',
+          guideSub: 'Med&Co ব্যবহারে ১–২ বাক্যের দ্রুত সহায়তা। শারীরিক সমস্যার জন্য আমার কেস খুলুন।',
+          gqStart: 'কীভাবে শুরু করব?',
+          gqUpload: 'প্রেসক্রিপশন কীভাবে আপলোড করব?',
+          gqSample: 'নমুনা কেস কোথায়?',
+          gqBangla: 'বাংলা ব্যবহার করা যাবে?',
+          gqImpact: 'প্রভাব কোথায় দেখব?',
+          gqLogin: 'লগইন কি বাধ্যতামূলক?',
+          guidePlaceholder: 'অ্যাপ ব্যবহার নিয়ে সংক্ষেপে লিখুন...',
+          guideWelcome: 'হ্যালো! আমি গাইড এজেন্ট। কীভাবে কেস শুরু করবেন, ডকুমেন্ট আপলোড করবেন বা বাংলা চালু করবেন—ছোট করে জিজ্ঞেস করুন।',
+          footerDisclaimer: 'শুধুমাত্র তথ্যমূলক নির্দেশনার জন্য — নিবন্ধিত চিকিৎসক বা জরুরি চিকিৎসার বিকল্প নয়।',
+          previewLocalImages: 'লোকাল ছবি প্রিভিউ করুন',
+          previewModalNote: 'ক্লাউড স্যান্ডবক্সে লোকাল images/ ফোল্ডার না থাকলে সাময়িকভাবে মেমোরিতে ছবি প্রিভিউ করতে এখান থেকে নির্বাচন করুন।',
+          chooseFile: 'ফাইল নির্বাচন করুন',
+          brief: {
+            meds: 'প্রস্তাবিত ওষুধ ও কারণ (আনুমানিক দামসহ)',
+            lifestyle: 'খাবার, পানি ও হালকা ব্যায়াম',
+            consensus: 'বড় চিকিৎসক ও নির্দেশিকাগুলো কী বলে',
+            redFlags: 'কখন দ্রুত ডাক্তার দেখাবেন (সতর্কতা)',
+            note: 'নোট: এটি কিউরেটেড নির্দেশিকাভিত্তিক সারাংশ (লাইভ ওয়েব স্ক্র্যাপিং নয়)। দামগুলো আনুমানিক।'
+          }
+        }
+      };
+
+      // ---------- 10 COMPLETE BILINGUAL SAMPLE CASES ----------
+      const SAMPLE_CASES = [
+        {
+          id: 'viral-fever',
+          cat: 'otc',
+          en: {
+            tag: 'OTC Guidance', title: 'Seasonal Fever & Body Ache (Viral Pyrexia)',
+            init: 'Fever around 100.4°F with mild body ache and tiredness since yesterday.',
+            qs: ['Any rash, severe eye pain, or bleeding?', 'Are you drinking fluids and urinating normally?', 'Any chronic illness or drug allergy?'],
+            ans: 'No rash or bleeding. Drinking water fine. No allergies.',
+            brief: {
+              verdict: 'OTC Supportive Options', verdictType: 'otc',
+              meds: 'Paracetamol 500mg (e.g., Napa / Ace) every 6–8 hrs only for fever discomfort — ~৳15–৳30 ($0.15–$0.30) per strip. Reduces fever gently. Avoid unnecessary antibiotics for early viral fever.',
+              lifestyle: 'Drink plenty of water, coconut water, ORS, and warm soup. Light rest; avoid intense workouts until fever-free 24 hours.',
+              consensus: 'WHO, CDC, and DGHS guidelines advise hydration, rest, and cautious paracetamol use for uncomplicated acute viral fever (watch dengue season warning signs).',
+              redFlags: 'Persistent fever >3 days, severe headache/retro-orbital pain, rash, vomiting, or bleeding gums.'
+            }
+          },
+          bn: {
+            tag: 'OTC নির্দেশনা', title: 'মৌসুমি জ্বর ও গা ব্যথা (ভাইরাল ফিভার)',
+            init: 'গতকাল থেকে ১০০.৪°F জ্বর, হালকা গা ব্যথা ও ক্লান্তি।',
+            qs: ['ত্বকে র‍্যাশ, চোখের পেছনে তীব্র ব্যথা বা রক্তপাত আছে কি?', 'পানি খেতে ও স্বাভাবিক প্রস্রাব করতে পারছেন কি?', 'কোনো দীর্ঘমেয়াদি রোগ বা ওষুধের অ্যালার্জি আছে কি?'],
+            ans: 'র‍্যাশ বা রক্তপাত নেই। পানি খেতে পারছি। অ্যালার্জি নেই।',
+            brief: {
+              verdict: 'OTC সহায়ক ওষুধ', verdictType: 'otc',
+              meds: 'জ্বরে অস্বস্তি হলে প্যারাসিটামল ৫০০ মিগ্রা (যেমন: Napa / Ace) ৬–৮ ঘণ্টা পরপর — ~৳১৫–৳৩০ ($০.১৫–$০.৩০) প্রতি পাতা। প্রাথমিক ভাইরাস জ্বরে অ্যান্টিবায়োটিক প্রয়োজন নেই।',
+              lifestyle: 'পর্যাপ্ত পানি, ডাবের পানি, স্যালাইন ও গরম স্যুপ খান। পূর্ণ বিশ্রাম নিন।',
+              consensus: 'WHO, CDC ও DGHS নির্দেশিকা অনুযায়ী সাধারণ ভাইরাস জ্বরে পানি ও বিশ্রাম এবং প্রয়োজনে প্যারাসিটামল নিরাপদ (ডেঙ্গু সতর্কতা মাথায় রাখুন)।',
+              redFlags: '৩ দিনের বেশি জ্বর, তীব্র মাথাব্যথা, র‍্যাশ, বমি বা মাড়ি থেকে রক্ত পড়া।'
+            }
+          }
+        },
+        {
+          id: 'acidity-gerd',
+          cat: 'otc',
+          en: {
+            tag: 'OTC Guidance', title: 'Acidity, Heartburn & Sour Burping (GERD / Gastritis)',
+            init: 'Chest burning and sour burping after spicy dinner and lying down quickly.',
+            qs: ['How often per week does this happen?', 'Any trouble swallowing or black stools?', 'How soon after eating do you lie down?'],
+            ans: 'Twice a week. No swallowing issue. Usually lie down after 30 minutes.',
+            brief: {
+              verdict: 'OTC Supportive Options', verdictType: 'otc',
+              meds: 'Alginate / antacid suspension (e.g., Gaviscon / Entacyd) after meals — ~৳100–৳240 ($0.90–$2.10). Optional short course PPI only with doctor guidance if frequent.',
+              lifestyle: 'Eat 3 hours before bedtime, smaller meals, limit fried/spicy food and late tea/coffee, take a gentle 10-minute post-meal walk.',
+              consensus: 'NICE and Mayo Clinic guidance prioritize meal timing and dietary triggers first, using occasional antacids for intermittent symptoms.',
+              redFlags: 'Crushing chest pain, arm/jaw pain, difficulty swallowing, vomiting blood, or black stools.'
+            }
+          },
+          bn: {
+            tag: 'OTC নির্দেশনা', title: 'অ্যাসিডিটি, বুকজ্বালা ও টক ঢেকুর (গ্যাস্ট্রাইটিস / GERD)',
+            init: 'রাতে ঝাল খাবারের পর শুয়ে পড়লেই বুকজ্বালা ও টক ঢেকুর হচ্ছে।',
+            qs: ['সপ্তাহে কতদিন এমন হয়?', 'গিলতে কষ্ট বা কালো পায়খানা আছে কি?', 'খাবারের কতক্ষণ পর শুয়ে পড়েন?'],
+            ans: 'সপ্তাহে ২ দিন। গিলতে কষ্ট নেই। ৩০ মিনিট পরই শুয়ে পড়ি।',
+            brief: {
+              verdict: 'OTC সহায়ক ওষুধ', verdictType: 'otc',
+              meds: 'অ্যালজিনেট বা অ্যান্টাসিড সিরাপ (যেমন: Gaviscon / Entacyd) খাবারের পর — ~৳১০০–৳২৪০ ($০.৯০–$২.১০)। ঘন ঘন হলে ডাক্তারের পরামর্শে PPI।',
+              lifestyle: 'ঘুমানোর ৩ ঘণ্টা আগে রাতের খাবার শেষ করুন, তেল-মসলা কমান এবং খাবারের পর ১০ মিনিট ধীরে হাঁটুন।',
+              consensus: 'NICE ও Mayo Clinic নির্দেশিকা অনুযায়ী খাবারের সময় পরিবর্তন প্রথম ধাপ, প্রয়োজনে মাঝে মাঝে অ্যান্টাসিড।',
+              redFlags: 'বুকে তীব্র চাপ, হাতে বা চোয়ালে ব্যথা, গিলতে কষ্ট বা কালো পায়খানা।'
+            }
+          }
+        },
+        {
+          id: 'tension-headache',
+          cat: 'nomed',
+          en: {
+            tag: 'No Medicine First', title: 'Tension Headache from Screen Strain',
+            init: 'Dull tight band across forehead after 9 hours on laptop.',
+            qs: ['Any fever, stiff neck, or blurred vision?', 'How much water did you drink today?', 'How was your sleep last night?'],
+            ans: 'No fever or blurred vision. Only 3 glasses of water and 5 hours sleep.',
+            brief: {
+              verdict: 'No Medicine Required — Self-Care First', verdictType: 'nomed',
+              meds: 'No medicine required initially. Hydration, rest, and screen breaks usually relieve mild tension headaches without pills.',
+              lifestyle: 'Drink 2 glasses of water, apply cool/warm cloth, follow 20-20-20 eye rule, gentle neck & shoulder rolls.',
+              consensus: 'WHO and NICE guidance favor hydration, sleep hygiene, and ergonomics before analgesics.',
+              redFlags: 'Sudden severe "thunderclap" headache, high fever, stiff neck, or weakness.'
+            }
+          },
+          bn: {
+            tag: 'ওষুধ ছাড়াই বিশ্রাম', title: 'স্ক্রিনের কারণে টেনশন হেডেক (মাথাব্যথা)',
+            init: 'টানা ৯ ঘণ্টা ল্যাপটপে কাজ করার পর কপালে চাপা ব্যথা।',
+            qs: ['জ্বর, ঘাড় শক্ত হওয়া বা ঝাপসা দেখা আছে কি?', 'আজ কত গ্লাস পানি খেয়েছেন?', 'গতরাতে ঘুম কেমন হয়েছে?'],
+            ans: 'জ্বর নেই। মাত্র ৩ গ্লাস পানি ও ৫ ঘণ্টা ঘুম হয়েছে।',
+            brief: {
+              verdict: 'ওষুধ প্রয়োজন নেই — আগে ঘরোয়া যত্ন', verdictType: 'nomed',
+              meds: 'শুরুতে কোনো ওষুধের প্রয়োজন নেই। পানি, বিশ্রাম ও চোখ বিরতি দিলেই সাধারণত সেরে যায়।',
+              lifestyle: '২ গ্লাস পানি খান, কপালে ঠান্ডা কাপড় দিন, ২০-২০-২০ নিয়ম মানুন এবং ঘাড় হালকা ঘোরান।',
+              consensus: 'WHO ও NICE নির্দেশিকা অনুযায়ী পানি ও ঘুম আগে, তারপর প্রয়োজনে ব্যথানাশক।',
+              redFlags: 'হঠাৎ তীব্র ব্যথা, উচ্চ জ্বর, ঘাড় শক্ত হওয়া বা দুর্বলতা।'
+            }
+          }
+        },
+        {
+          id: 'dry-cough',
+          cat: 'nomed',
+          en: {
+            tag: 'No Medicine First', title: 'Dry Cough & Mild Sore Throat (Upper Respiratory Viral)',
+            init: 'Mild scratchy throat and dry cough for 2 days, no breathing trouble.',
+            qs: ['Any shortness of breath or chest pain?', 'Any high fever lasting over 3 days?', 'Can you swallow liquids fine?'],
+            ans: 'No breathing trouble or chest pain. Swallowing warm water easily.',
+            brief: {
+              verdict: 'No Medicine Required — NO Antibiotics', verdictType: 'nomed',
+              meds: 'NO antibiotic is needed! Most early sore throats and dry coughs are viral. Antibiotics will not help and increase resistance.',
+              lifestyle: 'Warm saline gargles twice daily, honey & ginger in warm water (adults/children >1 yr), steam inhalation, rest.',
+              consensus: 'WHO, NICE, and CDC strongly advise against routine antibiotics for acute viral upper respiratory coughs.',
+              redFlags: 'Difficulty breathing, chest pain, inability to swallow saliva, coughing blood, or fever >4 days.'
+            }
+          },
+          bn: {
+            tag: 'ওষুধ ছাড়াই বিশ্রাম', title: 'শুকনো কাশি ও হালকা গলাব্যথা (ভাইরাল)',
+            init: '২ দিন ধরে গলা খসখস ও শুকনো কাশি, শ্বাসকষ্ট নেই।',
+            qs: ['শ্বাসকষ্ট বা বুকে ব্যথা আছে কি?', '৩ দিনের বেশি উচ্চ জ্বর আছে কি?', 'তরল খাবার গিলতে পারছেন কি?'],
+            ans: 'শ্বাসকষ্ট নেই। গরম পানি খেতে পারছি।',
+            brief: {
+              verdict: 'ওষুধ প্রয়োজন নেই — অ্যান্টিবায়োটিক নয়', verdictType: 'nomed',
+              meds: 'কোনো অ্যান্টিবায়োটিক প্রয়োজন নেই! বেশিরভাগ গলাব্যথা ও শুকনো কাশি ভাইরাসজনিত, এতে অ্যান্টিবায়োটিক কাজ করে না।',
+              lifestyle: 'দিনে ২ বার লবণ-গরম পানিতে গার্গল, কুসুম গরম পানিতে মধু ও আদা (১ বছরের বড়দের জন্য), ভাপ নেওয়া ও বিশ্রাম।',
+              consensus: 'WHO, NICE ও CDC সাধারণ ভাইরাসজনিত কাশিতে অ্যান্টিবায়োটিক না দেওয়ার পরামর্শ দেয়।',
+              redFlags: 'শ্বাসকষ্ট, বুকে ব্যথা, ঢোক গিলতে না পারা, কাশির সাথে রক্ত বা ৪ দিনের বেশি জ্বর।'
+            }
+          }
+        },
+        {
+          id: 'acute-diarrhea',
+          cat: 'otc',
+          en: {
+            tag: 'OTC Guidance', title: 'Acute Loose Motions & Mild Dehydration',
+            init: 'Four watery stools since morning, mildly thirsty, no blood.',
+            qs: ['Any blood in stool or high fever?', 'Can you keep oral fluids down?', 'Any dizziness when standing?'],
+            ans: 'No blood or fever. Keeping fluids down comfortably.',
+            brief: {
+              verdict: 'OTC Supportive Options (ORS + Zinc)', verdictType: 'otc',
+              meds: 'WHO Oral Rehydration Salts (ORS, e.g., Orsaline-N) after every loose stool — ~৳6–৳10 ($0.06–$0.10) each. Zinc 20mg daily (10 days) may be advised for diarrhea recovery — ~৳30–৳60.',
+              lifestyle: 'Sip ORS slowly, soft rice/banana/toast, avoid oily/spicy food and dairy for 24–48 hrs.',
+              consensus: 'WHO, CDC, and DGHS establish ORS + zinc as the gold standard; no antibiotics needed for mild watery diarrhea.',
+              redFlags: 'Bloody stool, severe belly pain, no urination for 8+ hrs, persistent vomiting, or high fever.'
+            }
+          },
+          bn: {
+            tag: 'OTC নির্দেশনা', title: 'হালকা ডায়রিয়া ও পানিশূন্যতা (ORS + জিংক)',
+            init: 'সকাল থেকে ৪ বার পাতলা পায়খানা, হালকা পিপাসা লাগছে, রক্ত নেই।',
+            qs: ['মলের সাথে রক্ত বা উচ্চ জ্বর আছে কি?', 'বমি ছাড়া স্যালাইন খেতে পারছেন কি?', 'দাঁড়ালে মাথা ঘোরছে কি?'],
+            ans: 'রক্ত বা জ্বর নেই। স্যালাইন খেতে পারছি।',
+            brief: {
+              verdict: 'OTC সহায়ক (স্যালাইন ও জিংক)', verdictType: 'otc',
+              meds: 'প্রতিবার পাতলা পায়খানার পর খাবার স্যালাইন (Orsaline-N) — ~৳৬–৳১০ ($০.০৬–$০.১০) প্রতি পাতা। ডাক্তারের পরামর্শে জিংক ট্যাবলেট — ~৳৩০–৳৬০।',
+              lifestyle: 'ধীরে ধীরে স্যালাইন পান করুন, নরম ভাত/কলা খান এবং ২৪–৪৮ ঘণ্টা তেল-মসলা ও দুধ এড়িয়ে চলুন।',
+              consensus: 'WHO, CDC ও DGHS নির্দেশিকা অনুযায়ী ORS ও জিংকই মূল চিকিৎসা; অ্যান্টিবায়োটিক লাগে না।',
+              redFlags: 'রক্তযুক্ত পায়খানা, তীব্র পেটব্যথা, ৮ ঘণ্টার বেশি প্রস্রাব না হওয়া বা উচ্চ জ্বর।'
+            }
+          }
+        },
+        {
+          id: 'lower-back',
+          cat: 'nomed',
+          en: {
+            tag: 'No Medicine First', title: 'Lower Back Stiffness from Desk Work',
+            init: 'Mild stiff lower back after sitting 8 hours on a soft chair.',
+            qs: ['Does pain shoot down either leg?', 'Any numbness or bladder/bowel trouble?', 'Can you walk gently?'],
+            ans: 'No leg pain or numbness. Walking gently feels better.',
+            brief: {
+              verdict: 'No Medicine Required — Movement First', verdictType: 'nomed',
+              meds: 'No oral pills needed initially. Gentle activity and warm compress outperform bed rest.',
+              lifestyle: 'Stand every 45 minutes, lumbar cushion support, 15-min warm compress, gentle cat-cow & knee-to-chest stretches.',
+              consensus: 'NICE and Mayo Clinic guidance strongly recommend staying gently active over strict bed rest.',
+              redFlags: 'Leg weakness/numbness, groin numbness, loss of bladder/bowel control, or fever.'
+            }
+          },
+          bn: {
+            tag: 'ওষুধ ছাড়াই বিশ্রাম', title: 'ডেস্কের কাজে কোমরের শক্ত ভাব',
+            init: 'নরম চেয়ারে ৮ ঘণ্টা বসে কাজ করার পর কোমরে হালকা শক্ত ভাব।',
+            qs: ['ব্যথা পায়ে ছড়াচ্ছে কি?', 'ঝিনঝিন বা প্রস্রাব-পায়খানার সমস্যা আছে কি?', 'ধীরে হাঁটতে পারছেন কি?'],
+            ans: 'পায়ে ব্যথা নেই। ধীরে হাঁটলে আরাম লাগে।',
+            brief: {
+              verdict: 'ওষুধ প্রয়োজন নেই — হালকা চলাফেরা', verdictType: 'nomed',
+              meds: 'শুরুতে কোনো ওষুধের প্রয়োজন নেই। বিশ্রামে শুয়ে থাকার চেয়ে হালকা চলাফেরা বেশি কার্যকর।',
+              lifestyle: 'প্রতি ৪৫ মিনিট পর উঠে দাঁড়ান, কোমরে কুশন ব্যবহার করুন ও ১৫ মিনিট কুসুম গরম সেঁক নিন।',
+              consensus: 'NICE ও Mayo Clinic নির্দেশিকা অনুযায়ী হালকা সচল থাকাই সবচেয়ে ভালো।',
+              redFlags: 'পায়ে দুর্বলতা, ঝিনঝিন, প্রস্রাব-পায়খানা নিয়ন্ত্রণে সমস্যা।'
+            }
+          }
+        },
+        {
+          id: 'allergic-sneezing',
+          cat: 'otc',
+          en: {
+            tag: 'OTC Guidance', title: 'Seasonal Allergic Sneezing & Itchy Eyes',
+            init: 'Morning sneezing fits, clear watery nose, and itchy eyes after dusting.',
+            qs: ['Any fever or thick colored mucus?', 'Any asthma or wheezing?', 'Known trigger like dust or pollen?'],
+            ans: 'No fever or asthma. Triggered by dusty curtains.',
+            brief: {
+              verdict: 'OTC Supportive Options', verdictType: 'otc',
+              meds: 'Non-drowsy Cetirizine 10mg or Fexofenadine 120mg (e.g., Alatrol / Fexo) — ~৳30–৳90 ($0.30–$0.85) per strip. Saline nasal spray — ~৳120–৳220.',
+              lifestyle: 'Wash bedding in warm water, wear a mask while dusting, rinse face/eyes with cool clean water.',
+              consensus: 'NICE primary care guidance recommends allergen avoidance plus second-generation non-drowsy antihistamines.',
+              redFlags: 'Wheezing, shortness of breath, lip/tongue swelling, or severe facial pain.'
+            }
+          },
+          bn: {
+            tag: 'OTC নির্দেশনা', title: 'মৌসুমি অ্যালার্জিজনিত হাঁচি ও চোখ চুলকানি',
+            init: 'ধুলা পরিষ্কারের পর সকালে টানা হাঁচি, পানি ঝরা ও চোখ চুলকানি।',
+            qs: ['জ্বর বা ঘন হলুদ সর্দি আছে কি?', 'হাঁপানি বা শ্বাসকষ্ট আছে কি?', 'ধুলা বা কোনো নির্দিষ্ট কারণে হয়েছে কি?'],
+            ans: 'জ্বর বা হাঁপানি নেই। ধুলার কারণে হয়েছে।',
+            brief: {
+              verdict: 'OTC সহায়ক ওষুধ', verdictType: 'otc',
+              meds: 'সেটিরিজিন ১০ মিগ্রা বা ফেক্সোফেনাডিন ১২০ মিগ্রা (যেমন: Alatrol / Fexo) — ~৳৩০–৳৯০ প্রতি পাতা। স্যালাইন নাকের স্প্রে — ~৳১২০–৳২২০।',
+              lifestyle: 'বিছানার চাদর গরম পানিতে ধুয়ে নিন, ধুলা পরিষ্কারের সময় মাস্ক পরুন।',
+              consensus: 'NICE নির্দেশিকা অনুযায়ী ধুলা এড়িয়ে চলা ও নন-ড্রাউজি অ্যান্টিহিস্টামিন প্রথম পছন্দ।',
+              redFlags: 'শ্বাসকষ্ট, বুকে বাঁশির মতো শব্দ বা ঠোঁট-মুখ ফুলে যাওয়া।'
+            }
+          }
+        },
+        {
+          id: 'insomnia-stress',
+          cat: 'nomed',
+          en: {
+            tag: 'No Medicine First', title: 'Work-Related Stress & Mild Insomnia',
+            init: 'Hard to fall asleep before 2am after late coffee and scrolling phone.',
+            qs: ['When is your last tea/coffee?', 'Are bedtimes consistent?', 'Any loud snoring or breathing pauses?'],
+            ans: 'Coffee at 6pm, inconsistent bedtimes, no snoring.',
+            brief: {
+              verdict: 'No Medicine Required — Sleep Hygiene', verdictType: 'nomed',
+              meds: 'No sleeping pills needed. Self-starting sedatives risks dependence without solving the root cause.',
+              lifestyle: 'No caffeine after 2pm, screens off 45 min before bed, consistent wake time, 15 min morning sunlight, 4-7-8 slow breathing.',
+              consensus: 'WHO and NICE strongly recommend behavioral sleep hygiene and CBT-I before considering medications.',
+              redFlags: 'Gasping/choking in sleep, severe low mood, or insomnia lasting >3 months.'
+            }
+          },
+          bn: {
+            tag: 'ওষুধ ছাড়াই বিশ্রাম', title: 'কাজের চাপ ও হালকা অনিদ্রা',
+            init: 'বিকেলে কফি ও রাতে ফোন ব্যবহারের পর রাত ২টার আগে ঘুম আসছে না।',
+            qs: ['শেষ চা বা কফি কখন খান?', 'ঘুমানোর সময় কি প্রতিদিন এক থাকে?', 'ঘুমে নাক ডাকা বা শ্বাস আটকে যায় কি?'],
+            ans: 'বিকেল ৬টায় কফি খাই, সময় বদলায়, নাক ডাকি না।',
+            brief: {
+              verdict: 'ওষুধ প্রয়োজন নেই — স্লিপ হাইজিন', verdictType: 'nomed',
+              meds: 'নিজে থেকে ঘুমের ওষুধ খাবেন না; এতে অভ্যস্ততা তৈরি হতে পারে।',
+              lifestyle: 'দুপুর ২টার পর কফি বন্ধ করুন, ঘুমানোর ৪৫ মিনিট আগে ফোন সরান, সকালে ১৫ মিনিট রোদে যান এবং ধীর শ্বাস-প্রশ্বাস নিন।',
+              consensus: 'WHO ও NICE নির্দেশিকা অনুযায়ী ওষুধের আগে স্লিপ হাইজিন প্রথম সমাধান।',
+              redFlags: 'ঘুমে শ্বাস বন্ধ হয়ে আসা বা ৩ মাসের বেশি অনিদ্রা।'
+            }
+          }
+        },
+        {
+          id: 'ankle-sprain',
+          cat: 'otc',
+          en: {
+            tag: 'OTC Guidance', title: 'Minor Ankle Twist / Mild Sprain',
+            init: 'Mildly twisted ankle stepping off a curb; small swelling, can still walk slowly.',
+            qs: ['Can you bear weight for 4 steps?', 'Any obvious bone deformity?', 'Any numbness or cold toes?'],
+            ans: 'Yes, can walk slowly. No deformity or numbness.',
+            brief: {
+              verdict: 'OTC & PEACE/LOVE Protocol', verdictType: 'otc',
+              meds: 'Optional topical diclofenac gel (e.g., Clofenac gel) — ~৳90–৳160 ($0.80–$1.50). Avoid unnecessary strong oral NSAIDs early if mild.',
+              lifestyle: 'PEACE & LOVE protocol: Protect, Elevate above heart, light Compression bandage, Avoid heavy heat/alcohol for 48 hrs, gentle mobility as pain allows.',
+              consensus: 'Modern sports medicine consensus favors PEACE & LOVE progressive loading over prolonged immobilization.',
+              redFlags: 'Cannot walk 4 steps, severe bruising, bone tenderness, deformity, or numbness.'
+            }
+          },
+          bn: {
+            tag: 'OTC নির্দেশনা', title: 'হালকা গোড়ালি মচকে যাওয়া',
+            init: 'সিঁড়ি থেকে নামতে গোড়ালি হালকা মচকে গেছে, সামান্য ফোলা, ধীরে হাঁটতে পারছি।',
+            qs: ['৪ কদম হাঁটতে পারছেন কি?', 'হাড় বাঁকা মনে হচ্ছে কি?', 'আঙুল ঝিনঝিন বা ঠান্ডা লাগছে কি?'],
+            ans: 'ধীরে হাঁটতে পারছি। কোনো বাঁকা ভাব নেই।',
+            brief: {
+              verdict: 'OTC ও PEACE/LOVE পদ্ধতি', verdictType: 'otc',
+              meds: 'ঐচ্ছিক টপিকাল ডাইক্লোফেনাক জেল — ~৳৯০–৳১৬০ ($০.৮০–$১.৫০)।',
+              lifestyle: 'পা উঁচু করে রাখুন, হালকা ইলাস্টিক ব্যান্ডেজ দিন এবং ব্যথা কমলে ধীরে নড়াচড়া শুরু করুন।',
+              consensus: 'আধুনিক স্পোর্টস মেডিসিন নির্দেশিকায় দীর্ঘ বিশ্রামের বদলে PEACE & LOVE পদ্ধতি অনুসরণ করা হয়।',
+              redFlags: '৪ কদম হাঁটতে না পারা, হাড়ের তীব্র ব্যথা বা আঙুল অসাড় হওয়া।'
+            }
+          }
+        },
+        {
+          id: 'suspected-uti',
+          cat: 'doctor',
+          en: {
+            tag: 'See Doctor', title: 'Burning Sensation While Passing Urine (Suspected UTI)',
+            init: 'Mild burning when urinating and going more often since yesterday.',
+            qs: ['Any fever, chills, or lower back/flank pain?', 'Any blood in urine or pregnancy?', 'How long has it lasted?'],
+            ans: 'No fever or back pain. Started yesterday.',
+            brief: {
+              verdict: 'Doctor Evaluation Recommended', verdictType: 'doctor',
+              meds: 'Do NOT self-prescribe antibiotics! A urine routine/culture test (Urine R/E, C/S) guided by a doctor ensures the exact right antibiotic and prevents resistance.',
+              lifestyle: 'Drink plenty of clean water to flush bacteria, avoid holding urine, avoid sugary/caffeinated irritants while waiting to see a doctor.',
+              consensus: 'WHO, NICE, and CDC strongly advise against guessing UTI antibiotics without clinical evaluation and appropriate testing.',
+              redFlags: 'Fever/chills, flank or back pain, nausea/vomiting, blood in urine, or pregnancy — seek prompt medical care.'
+            }
+          },
+          bn: {
+            tag: 'ডাক্তার দেখান', title: 'প্রস্রাবে জ্বালাপোড়া (সন্দেহভাজন UTI)',
+            init: 'গতকাল থেকে প্রস্রাবের সময় হালকা জ্বালাপোড়া ও বারবার প্রস্রাব লাগছে।',
+            qs: ['জ্বর, কাঁপুনি বা কোমরের পাশে ব্যথা আছে কি?', 'প্রস্রাবে রক্ত বা গর্ভাবস্থা আছে কি?', 'কতদিন ধরে হচ্ছে?'],
+            ans: 'জ্বর বা কোমরব্যথা নেই। গতকাল শুরু হয়েছে।',
+            brief: {
+              verdict: 'চিকিৎসকের পরামর্শ প্রয়োজন', verdictType: 'doctor',
+              meds: 'নিজে থেকে অ্যান্টিবায়োটিক খাবেন না! চিকিৎসকের পরামর্শে প্রস্রাব পরীক্ষা (Urine R/E, C/S) করে সঠিক ওষুধ নেওয়া জরুরি।',
+              lifestyle: 'পর্যাপ্ত বিশুদ্ধ পানি পান করুন, প্রস্রাব আটকে রাখবেন না এবং ক্যাফেইন ও অতিরিক্ত মিষ্টি এড়িয়ে চলুন।',
+              consensus: 'WHO, NICE ও CDC নির্দেশিকা অনুযায়ী পরীক্ষার আগে অনুমান করে UTI-এর অ্যান্টিবায়োটিক নেওয়া উচিত নয়।',
+              redFlags: 'জ্বর, কাঁপুনি, কোমরের পাশে ব্যথা, বমি বা প্রস্রাবে রক্ত থাকলে দ্রুত ডাক্তার দেখান।'
+            }
+          }
+        }
+      ];
+
+      // ---------- STATE ----------
+      function safeGet(k, fallback) {
+        try { return localStorage.getItem(k) || fallback; } catch { return fallback; }
+      }
+      function safeSet(k, v) {
+        try { localStorage.setItem(k, v); } catch {}
+      }
+
+      const state = {
+        lang: safeGet('medco_v3_lang', 'en'),
+        user: (() => { try { return JSON.parse(localStorage.getItem('medco_v3_user') || 'null'); } catch { return null; } })(),
+        view: 'home',
+        casesTab: 'my-case',
+        aboutTab: 'about-medco',
+        cases: (() => { try { return JSON.parse(localStorage.getItem('medco_v3_cases') || '[]'); } catch { return []; } })(),
+        activeCaseId: null,
+        pendingFile: null,
+        sampleFilter: 'all',
+        sampleSearch: '',
+        guideMessages: []
+      };
+
+      function persist() {
+        safeSet('medco_v3_lang', state.lang);
+        safeSet('medco_v3_cases', JSON.stringify(state.cases));
+        if (state.user) safeSet('medco_v3_user', JSON.stringify(state.user));
+        else try { localStorage.removeItem('medco_v3_user'); } catch {}
+      }
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.add('hidden'), 2800);
+      }
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function fmtDate(iso) {
+        try {
+          return new Date(iso).toLocaleDateString(state.lang === 'bn' ? 'bn-BD' : 'en-US', { month: 'short', day: 'numeric' });
+        } catch { return ''; }
+      }
+
+      // ---------- LANGUAGE ----------
+      function applyLang() {
+        const d = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (d[k]) el.textContent = d[k];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const k = el.getAttribute('data-i18n-placeholder');
+          if (d[k]) el.setAttribute('placeholder', d[k]);
+        });
+        document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+          const active = btn.getAttribute('data-lang-btn') === state.lang;
+          btn.classList.toggle('text-[#F4F0E8]', active);
+          btn.classList.toggle('font-semibold', active);
+          btn.classList.toggle('text-[#8E877D]', !active);
+        });
+
+        if (state.user) {
+          document.getElementById('header-user-chip').textContent = state.user.isGuest
+            ? (state.lang === 'bn' ? 'অতিথি' : 'Guest')
+            : state.user.name;
+        }
+
+        if (state.guideMessages.length === 0) {
+          state.guideMessages = [{ role: 'ai', text: d.guideWelcome, welcome: true }];
+        } else if (state.guideMessages[0]?.welcome) {
+          state.guideMessages[0].text = d.guideWelcome;
+        }
+
+        renderFeaturedSamples();
+        renderCaseList();
+        renderActiveCase();
+        renderSampleList();
+        renderGuide();
+      }
+
+      function setLang(l) {
+        state.lang = l;
+        persist();
+        applyLang();
+      }
+
+      // ---------- BACKGROUND SWITCHER ----------
+      function updateBackground(view) {
+        const isAboutOrGuide = view === 'about' || view === 'guide-agent';
+        document.getElementById('bg-home-cases').classList.toggle('active', !isAboutOrGuide);
+        document.getElementById('bg-about-guide').classList.toggle('active', isAboutOrGuide);
+        document.getElementById('bg-veil').classList.toggle('veil-about', isAboutOrGuide);
+      }
+
+      // ---------- NAVIGATION ----------
+      function closeDropdowns() {
+        document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+        document.getElementById('mobile-menu').classList.add('hidden');
+      }
+
+      function navigate(target) {
+        closeDropdowns();
+        if (target === 'my-case' || target === 'sample-case') {
+          state.view = 'cases';
+          state.casesTab = target;
+        } else if (target === 'about-medco' || target === 'impact' || target === 'methodology') {
+          state.view = 'about';
+          state.aboutTab = target;
+        } else {
+          state.view = target;
+        }
+
+        document.querySelectorAll('.app-view').forEach(s => s.classList.add('hidden'));
+        const el = document.getElementById('view-' + state.view);
+        if (el) el.classList.remove('hidden');
+
+        updateBackground(state.view);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+          const match = link.getAttribute('data-nav') === state.view ||
+            (link.id === 'dd-cases-btn' && state.view === 'cases') ||
+            (link.id === 'dd-about-btn' && state.view === 'about');
+          link.classList.toggle('nav-active-bar', match);
+          link.classList.toggle('text-ivory', match);
+          link.classList.toggle('text-ivory/75', !match);
+        });
+
+        if (state.view === 'cases') switchCasesTab(state.casesTab);
+        if (state.view === 'about') switchAboutTab(state.aboutTab);
+      }
+
+      function switchCasesTab(tab) {
+        state.casesTab = tab;
+        document.getElementById('subview-my-case').classList.toggle('hidden', tab !== 'my-case');
+        document.getElementById('subview-sample-case').classList.toggle('hidden', tab !== 'sample-case');
+        document.getElementById('btn-new-case').classList.toggle('hidden', tab !== 'my-case');
+
+        document.querySelectorAll('.cases-tab-btn').forEach(b => {
+          const act = b.getAttribute('data-cases-tab') === tab;
+          b.classList.toggle('text-ink', act);
+          b.classList.toggle('font-semibold', act);
+          b.classList.toggle('border-b-2', act);
+          b.classList.toggle('border-amberdark', act);
+          b.classList.toggle('text-stonewarm', !act);
+        });
+
+        if (tab === 'my-case') {
+          if (!state.activeCaseId) {
+            if (state.cases.length) state.activeCaseId = state.cases[0].id;
+            else createCase(false);
+          }
+          renderCaseList();
+          renderActiveCase();
+        } else {
+          document.getElementById('sample-index-view').classList.remove('hidden');
+          document.getElementById('sample-detail-view').classList.add('hidden');
+          renderSampleList();
+        }
+      }
+
+      function switchAboutTab(tab) {
+        state.aboutTab = tab;
+        ['about-medco', 'impact', 'methodology'].forEach(id => {
+          document.getElementById('subview-' + id).classList.toggle('hidden', id !== tab);
+        });
+        document.querySelectorAll('.about-tab-btn').forEach(b => {
+          const act = b.getAttribute('data-about-tab') === tab;
+          b.classList.toggle('text-ink', act);
+          b.classList.toggle('font-semibold', act);
+          b.classList.toggle('border-b-2', act);
+          b.classList.toggle('border-amberdark', act);
+          b.classList.toggle('text-stonewarm', !act);
+        });
+        if (tab === 'impact') animateCounters();
+      }
+
+      function animateCounters() {
+        document.querySelectorAll('.count-up').forEach(el => {
+          const target = parseInt(el.getAttribute('data-target'), 10);
+          let cur = 0;
+          const step = Math.max(1, Math.ceil(target / 36));
+          clearInterval(el._t);
+          el._t = setInterval(() => {
+            cur += step;
+            if (cur >= target) { el.textContent = target.toLocaleString('en-US'); clearInterval(el._t); }
+            else el.textContent = cur.toLocaleString('en-US');
+          }, 22);
+        });
+      }
+
+      function enterApp(userObj) {
+        state.user = userObj;
+        persist();
+        document.getElementById('login-view').style.display = 'none';
+        document.getElementById('app-shell').classList.remove('hidden');
+        document.getElementById('floating-guide-btn').classList.remove('hidden');
+        applyLang();
+        navigate('home');
+      }
+
+      function signOut() {
+        state.user = null;
+        persist();
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('floating-guide-btn').classList.add('hidden');
+        document.getElementById('guide-drawer').classList.add('hidden');
+        document.getElementById('login-view').style.display = 'grid';
+      }
+
+      // ---------- HOME FEATURED SAMPLES (3 Open Borderless Columns) ----------
+      function renderFeaturedSamples() {
+        const box = document.getElementById('home-featured-samples');
+        const picks = [SAMPLE_CASES[0], SAMPLE_CASES[1], SAMPLE_CASES[3]];
+        box.innerHTML = picks.map(s => {
+          const d = s[state.lang];
+          const pillCls = s.cat === 'nomed' ? 'bg-sage/15 text-sage' : 'bg-amberdark/15 text-amberdark';
+          return `
+            <div class="flex flex-col items-start">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${pillCls}">${esc(d.tag)}</span>
+              <h3 class="font-editorial text-xl font-semibold text-ink mt-3 leading-snug">${esc(d.title)}</h3>
+              <p class="text-xs text-stonewarm mt-1.5">${esc(I18N[state.lang].illustrativeNote)}</p>
+              <button type="button" data-run-sample="${s.id}" class="mt-4 px-4 py-1.5 rounded-full bg-ink text-ivory hover:bg-amberdark text-xs font-semibold transition-colors">
+                ${esc(I18N[state.lang].runSample)}
+              </button>
+            </div>
+          `;
+        }).join('');
+        box.querySelectorAll('[data-run-sample]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            navigate('sample-case');
+            openSampleDetail(btn.getAttribute('data-run-sample'));
+          });
+        });
+      }
+
+      // ---------- MY CASE ENGINE ----------
+      function createCase(render = true) {
+        const c = {
+          id: 'c-' + Date.now(),
+          createdAt: new Date().toISOString(),
+          title: state.lang === 'bn' ? 'নতুন পরামর্শ' : 'New Consultation',
+          status: 'new',
+          messages: [],
+          topicId: null
+        };
+        state.cases.unshift(c);
+        state.activeCaseId = c.id;
+        persist();
+        if (render) { renderCaseList(); renderActiveCase(); }
+        return c;
+      }
+
+      function activeCase() {
+        return state.cases.find(x => x.id === state.activeCaseId) || null;
+      }
+
+      function detectTopic(text) {
+        const t = (text || '').toLowerCase();
+        if (/chest pain|can't breathe|trouble breathing|unconscious|stroke|slurred|severe bleeding|stiff neck|বুকে ব্যথা|শ্বাসকষ্ট|অজ্ঞান|রক্তপাত/.test(t)) return 'emergency';
+        if (/burn|urin|uti|প্রস্রাব|জ্বালাপোড়া/.test(t)) return 'suspected-uti';
+        if (/fever|জ্বর/.test(t)) return 'viral-fever';
+        if (/acid|gas|gerd|heartburn|reflux|অ্যাসিড|বুকজ্বালা|গ্যাস/.test(t)) return 'acidity-gerd';
+        if (/headache|migraine|মাথাব্যথা/.test(t)) return 'tension-headache';
+        if (/cough|sore throat|cold|কাশি|গলাব্যথা/.test(t)) return 'dry-cough';
+        if (/diarrhea|loose|ডায়রিয়া|পাতলা পায়খানা/.test(t)) return 'acute-diarrhea';
+        if (/back|কোমর/.test(t)) return 'lower-back';
+        if (/sneez|allerg|itch|হাঁচি|অ্যালার্জি/.test(t)) return 'allergic-sneezing';
+        if (/sleep|insomnia|stress|ঘুম|অনিদ্রা/.test(t)) return 'insomnia-stress';
+        if (/ankle|sprain|twist|মচকে|গোড়ালি/.test(t)) return 'ankle-sprain';
+        return 'general';
+      }
+
+      function renderBriefBlock(brief) {
+        const L = I18N[state.lang].brief;
+        const badgeCls = brief.verdictType === 'nomed'
+          ? 'bg-sage/15 text-sage border-sage/30'
+          : brief.verdictType === 'doctor' || brief.verdictType === 'emergency'
+            ? 'bg-oxblood/15 text-oxblood border-oxblood/30'
+            : 'bg-amberdark/15 text-amberdark border-amberdark/30';
+        return `
+          <div class="space-y-5 text-sm leading-relaxed">
+            <div class="inline-block px-3 py-1 rounded-full border text-xs font-semibold ${badgeCls}">${esc(brief.verdict)}</div>
+            <div class="pt-4 border-t hr-ink">
+              <h4 class="text-xs uppercase tracking-[0.14em] text-ink font-semibold mb-1.5">${esc(L.meds)}</h4>
+              <p class="text-ink/90">${esc(brief.meds)}</p>
+            </div>
+            <div class="pt-4 border-t hr-ink">
+              <h4 class="text-xs uppercase tracking-[0.14em] text-ink font-semibold mb-1.5">${esc(L.lifestyle)}</h4>
+              <p class="text-ink/90">${esc(brief.lifestyle)}</p>
+            </div>
+            <div class="pt-4 border-t hr-ink">
+              <h4 class="text-xs uppercase tracking-[0.14em] text-ink font-semibold mb-1.5">${esc(L.consensus)}</h4>
+              <p class="text-ink/90">${esc(brief.consensus)}</p>
+            </div>
+            <div class="pt-4 border-t hr-ink">
+              <h4 class="text-xs uppercase tracking-[0.14em] text-oxblood font-semibold mb-1.5">${esc(L.redFlags)}</h4>
+              <p class="text-ink/90">${esc(brief.redFlags)}</p>
+            </div>
+            <p class="text-[11px] text-stonewarm italic pt-2">${esc(L.note)}</p>
+          </div>
+        `;
+      }
+
+      function renderCaseList() {
+        const el = document.getElementById('case-list');
+        document.getElementById('case-count').textContent = state.cases.length;
+        if (!state.cases.length) {
+          el.innerHTML = `<p class="text-xs text-stonewarm py-4">${state.lang === 'bn' ? 'কোনো কেস নেই।' : 'No saved cases yet.'}</p>`;
+          return;
+        }
+        el.innerHTML = state.cases.map(c => {
+          const act = c.id === state.activeCaseId;
+          const statusLbl = c.status === 'ready'
+            ? (state.lang === 'bn' ? 'নির্দেশনা প্রস্তুত' : 'Brief ready')
+            : c.status === 'gathering'
+              ? (state.lang === 'bn' ? 'প্রশ্নোত্তর' : 'Clarifying')
+              : (state.lang === 'bn' ? 'নতুন' : 'New');
+          return `
+            <div class="py-3 px-2 flex items-start justify-between gap-2 ${act ? 'bg-white/45 rounded-lg' : 'hover:bg-white/25'}">
+              <button type="button" data-open-case="${c.id}" class="text-left flex-1 min-w-0">
+                <p class="text-sm font-semibold text-ink truncate">${esc(c.title)}</p>
+                <p class="text-[11px] text-stonewarm mt-0.5">${fmtDate(c.createdAt)} · <span class="text-amberdark font-medium">${statusLbl}</span></p>
+              </button>
+              <button type="button" data-del-case="${c.id}" class="text-xs text-stonewarm hover:text-oxblood px-1" title="Delete">✕</button>
+            </div>
+          `;
+        }).join('');
+        el.querySelectorAll('[data-open-case]').forEach(b => b.addEventListener('click', () => {
+          state.activeCaseId = b.getAttribute('data-open-case');
+          renderCaseList(); renderActiveCase();
+        }));
+        el.querySelectorAll('[data-del-case]').forEach(b => b.addEventListener('click', () => {
+          const id = b.getAttribute('data-del-case');
+          state.cases = state.cases.filter(x => x.id !== id);
+          if (state.activeCaseId === id) state.activeCaseId = state.cases[0]?.id || null;
+          persist();
+          if (!state.activeCaseId) createCase(false);
+          renderCaseList(); renderActiveCase();
+          toast(state.lang === 'bn' ? 'কেস মুছে ফেলা হয়েছে' : 'Case deleted');
+        }));
+      }
+
+      function renderActiveCase() {
+        const c = activeCase();
+        if (!c) return;
+        document.getElementById('active-case-title').textContent = c.title;
+        document.getElementById('active-case-date').textContent = fmtDate(c.createdAt);
+        document.getElementById('active-case-status').textContent = c.status === 'ready'
+          ? (state.lang === 'bn' ? 'নির্দেশনা প্রস্তুত' : 'Brief ready')
+          : c.status === 'gathering'
+            ? (state.lang === 'bn' ? 'প্রশ্নোত্তর চলছে' : 'Clarifying')
+            : (state.lang === 'bn' ? 'নতুন' : 'New');
+        document.getElementById('btn-generate-now').classList.toggle('hidden', c.status !== 'gathering');
+        document.getElementById('btn-print-case').classList.toggle('hidden', c.status !== 'ready');
+
+        const thread = document.getElementById('case-thread');
+        const chips = document.getElementById('case-quick-chips');
+
+        if (!c.messages.length) {
+          thread.innerHTML = `<div class="py-12 text-center text-stonewarm text-sm">${state.lang === 'bn' ? 'আপনার উপসর্গ লিখে পাঠান বা একটি ফাইল যুক্ত করুন।' : 'Describe your symptoms below or attach a prescription/report.'}</div>`;
+          chips.classList.add('hidden');
+          return;
+        }
+
+        thread.innerHTML = c.messages.map(m => {
+          if (m.role === 'user') {
+            return `
+              <div class="flex justify-end">
+                <div class="max-w-[85%] px-4 py-3 rounded-2xl bg-ink text-ivory text-sm leading-relaxed">
+                  ${m.att ? `<div class="mb-2 pb-2 border-b border-ivory/15 flex items-center gap-2 text-xs text-amberc">${m.att.dataUrl ? `<img src="${m.att.dataUrl}" class="w-8 h-8 rounded object-cover" alt="" />` : ''}<span>📎 ${esc(m.att.name)}</span></div>` : ''}
+                  <p class="whitespace-pre-wrap">${esc(m.text)}</p>
+                </div>
+              </div>
+            `;
+          }
+          if (m.brief) {
+            return `<div><p class="text-[11px] uppercase tracking-[0.14em] text-amberdark font-semibold mb-2">Med&amp;Co · ${state.lang === 'bn' ? 'ক্লিনিক্যাল নির্দেশনা' : 'Clinical Guidance Brief'}</p>${renderBriefBlock(m.brief)}</div>`;
+          }
+          return `<div><p class="text-[11px] uppercase tracking-[0.14em] text-stonewarm font-semibold mb-1">Med&amp;Co</p><p class="text-sm text-ink leading-relaxed whitespace-pre-wrap">${esc(m.text)}</p></div>`;
+        }).join('');
+        thread.scrollTop = thread.scrollHeight;
+
+        if (c.status === 'gathering') {
+          const list = state.lang === 'bn'
+            ? ['২ দিন ধরে, হালকা', 'জ্বর বা শ্বাসকষ্ট নেই', 'অ্যালার্জি নেই']
+            : ['2 days, mild', 'No fever or breathing trouble', 'No drug allergies'];
+          chips.innerHTML = list.map(txt => `<button type="button" data-quick-reply="${esc(txt)}" class="px-3 py-1 rounded-full bg-white/60 border border-ink/15 text-xs text-ink hover:border-amberdark">${esc(txt)}</button>`).join('');
+          chips.classList.remove('hidden');
+          chips.classList.add('flex');
+          chips.querySelectorAll('[data-quick-reply]').forEach(b => b.addEventListener('click', () => {
+            document.getElementById('case-composer-input').value = b.getAttribute('data-quick-reply');
+            submitCase(false);
+          }));
+        } else {
+          chips.classList.add('hidden');
+          chips.classList.remove('flex');
+        }
+      }
+
+      function buildBrief(topic, lang) {
+        if (topic === 'emergency') {
+          return lang === 'bn'
+            ? { verdict: 'জরুরি চিকিৎসা প্রয়োজন — এখনই সাহায্য নিন', verdictType: 'emergency', meds: 'অপেক্ষা করবেন না। নিজে ওষুধ না নিয়ে জরুরি বিভাগে যান।', lifestyle: 'শান্ত হয়ে বসুন এবং আশেপাশের কাউকে সাহায্য ডাকুন।', consensus: 'WHO ও জরুরি চিকিৎসা নির্দেশিকা অনুযায়ী এই লক্ষণগুলোতে তাৎক্ষণিক হাসপাতাল মূল্যায়ন আবশ্যক।', redFlags: 'বুকে চাপ, শ্বাসকষ্ট, অজ্ঞান ভাব বা তীব্র রক্তপাত — অবিলম্বে জরুরি নম্বরে (৯৯৯) কল করুন।' }
+            : { verdict: 'Urgent Emergency Care — Seek Help Now', verdictType: 'emergency', meds: 'Do not wait or self-medicate. Proceed to emergency medical care immediately.', lifestyle: 'Sit calmly and alert someone nearby.', consensus: 'WHO and emergency guidelines mandate immediate in-person emergency evaluation for these symptoms.', redFlags: 'Call emergency services (999 in Bangladesh or your local emergency line) right now.' };
+        }
+        const match = SAMPLE_CASES.find(s => s.id === topic);
+        if (match) return match[lang].brief;
+        return lang === 'bn'
+          ? { verdict: 'ওষুধ ছাড়াই বিশ্রাম / পর্যবেক্ষণ আগে', verdictType: 'nomed', meds: 'প্রথমে বিশ্রাম ও পানি। সাধারণ অস্বস্তিতে প্রয়োজনে প্যারাসিটামল ৫০০ মিগ্রা (~৳১৫–৳৩০)।', lifestyle: 'পর্যাপ্ত পানি, হালকা পুষ্টিকর খাবার ও ৭–৮ ঘণ্টা ঘুম।', consensus: 'WHO ও NICE নির্দেশিকা অনুযায়ী সাধারণ লক্ষণে হাইড্রেশন ও পর্যবেক্ষণ প্রথম ধাপ।', redFlags: 'উচ্চ জ্বর, শ্বাসকষ্ট, বুকে ব্যথা বা ৩–৫ দিনের বেশি লক্ষণ থাকলে দ্রুত ডাক্তার দেখান।' }
+          : { verdict: 'Self-Care & Observation First', verdictType: 'nomed', meds: 'Start with rest and hydration. Optional Paracetamol 500mg (~৳15–৳30 / $0.15–$0.30) only if needed for mild aches/fever.', lifestyle: 'Adequate fluids, light balanced meals, and gentle mobility.', consensus: 'WHO and NICE primary care guidelines prioritize supportive care and symptom tracking first.', redFlags: 'Persistent fever, chest pain, breathing trouble, or symptoms worsening past 3–5 days.' };
+      }
+
+      function submitCase(forceBrief = false) {
+        const input = document.getElementById('case-composer-input');
+        const c = activeCase() || createCase(false);
+        const text = forceBrief ? (state.lang === 'bn' ? 'এখনই নির্দেশনা তৈরি করুন।' : 'Generate guidance brief now.') : input.value.trim();
+        if (!text && !state.pendingFile) return;
+
+        if (!c.messages.length) {
+          c.title = (text || state.pendingFile.name).slice(0, 38);
+          c.topicId = detectTopic(text);
+        }
+        c.messages.push({ role: 'user', text: text || (state.lang === 'bn' ? 'ডকুমেন্ট যুক্ত করা হয়েছে।' : 'Attached document.'), att: state.pendingFile });
+        input.value = '';
+        state.pendingFile = null;
+        document.getElementById('composer-att-bar').classList.add('hidden');
+
+        if (c.topicId === 'emergency') {
+          c.status = 'ready';
+          c.messages.push({ role: 'ai', brief: buildBrief('emergency', state.lang) });
+        } else if (c.status === 'ready' && !forceBrief) {
+          // Context-aware follow-up chat
+          const q = text.toLowerCase();
+          const isBn = state.lang === 'bn';
+          let reply = isBn
+            ? 'আরও বিস্তারিত জানার জন্য নিবন্ধিত চিকিৎসকের সাথে আপনার এই নির্দেশনা শেয়ার করুন।'
+            : 'Share this brief with a licensed doctor for exact dosing tailored to your history.';
+          if (/price|cost|taka|দাম/.test(q)) reply = isBn ? 'উপরে দেখানো দামগুলো সাধারণ জেনেরিক ওষুধের আনুমানিক খুচরা মূল্য (টাকা ও ডলারে)।' : 'The BDT (৳) and USD ($) figures above are illustrative retail estimates for common generic options.';
+          else if (/food|eat|খাবার/.test(q)) reply = isBn ? 'হালকা সহজপাচ্য খাবার ও পর্যাপ্ত পানি পান করুন; তেল-মসলা এড়িয়ে চলুন।' : 'Focus on light, easy-to-digest meals and steady hydration while avoiding heavy or spicy foods.';
+          else if (/empty|stomach|খালি পেট/.test(q)) reply = isBn ? 'বেশিরভাগ ব্যথানাশক ভরা পেটে নেওয়া নিরাপদ; অ্যান্টাসিড খাবারের পর কাজে দেয়।' : 'Most mild pain relievers are gentler after food; antacids work best after meals or at bedtime.';
+          c.messages.push({ role: 'ai', text: reply });
+        } else {
+          const userTurns = c.messages.filter(m => m.role === 'user').length;
+          if (!forceBrief && userTurns < 2) {
+            c.status = 'gathering';
+            c.messages.push({
+              role: 'ai',
+              text: state.lang === 'bn'
+                ? 'সঠিক নির্দেশনা দেওয়ার আগে অনুগ্রহ করে এই প্রশ্নগুলোর উত্তর দিন:\n\n১. সমস্যাটি কতদিন ধরে হচ্ছে ও তীব্রতা কেমন?\n২. জ্বর, শ্বাসকষ্ট, বমি বা তীব্র ব্যথা আছে কি?\n৩. আপনার বয়স ও কোনো অ্যালার্জি বা চলমান ওষুধ আছে কি?'
+                : 'Before preparing your guidance brief, could you clarify:\n\n1. How long has this been happening, and how severe does it feel?\n2. Any fever, breathing trouble, vomiting, or severe pain?\n3. Your age group and any allergies or current medications?'
+            });
+          } else {
+            c.status = 'ready';
+            c.messages.push({ role: 'ai', brief: buildBrief(c.topicId || detectTopic(text), state.lang) });
+          }
+        }
+
+        persist(); renderCaseList(); renderActiveCase();
+      }
+
+      // ---------- SAMPLE CASE (10) ----------
+      function renderSampleList() {
+        const list = document.getElementById('sample-list');
+        const q = state.sampleSearch.toLowerCase();
+        const filtered = SAMPLE_CASES.filter(s => {
+          const matchCat = state.sampleFilter === 'all' || s.cat === state.sampleFilter;
+          const matchQ = !q || s[state.lang].title.toLowerCase().includes(q) || s[state.lang].init.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        list.innerHTML = filtered.map((s, idx) => {
+          const d = s[state.lang];
+          const pillCls = s.cat === 'nomed' ? 'text-sage' : s.cat === 'doctor' ? 'text-oxblood' : 'text-amberdark';
+          return `
+            <button type="button" data-sample-id="${s.id}" class="w-full text-left py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-white/25 px-2 transition-colors">
+              <div class="flex items-start gap-4">
+                <span class="font-editorial text-xl text-stonewarm/60 w-7 shrink-0">${String(idx + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 class="font-editorial text-lg font-semibold text-ink">${esc(d.title)}</h3>
+                  <p class="text-xs text-stonewarm mt-0.5 line-clamp-1">${esc(d.init)}</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wide shrink-0 ${pillCls}">${esc(d.tag)}</span>
+            </button>
+          `;
+        }).join('');
+        list.querySelectorAll('[data-sample-id]').forEach(b => b.addEventListener('click', () => openSampleDetail(b.getAttribute('data-sample-id'))));
+      }
+
+      function openSampleDetail(id) {
+        const s = SAMPLE_CASES.find(x => x.id === id);
+        if (!s) return;
+        const d = s[state.lang];
+        document.getElementById('sample-index-view').classList.add('hidden');
+        document.getElementById('sample-detail-view').classList.remove('hidden');
+        document.getElementById('sample-detail-content').innerHTML = `
+          <div class="pb-5 border-b hr-ink flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">${esc(d.title)}</h2>
+            <span class="text-xs font-semibold text-amberdark uppercase tracking-wide">${esc(d.tag)}</span>
+          </div>
+          <div class="py-6 space-y-6">
+            <div class="flex justify-end"><div class="max-w-[85%] px-4 py-3 rounded-2xl bg-ink text-ivory text-sm">${esc(d.init)}</div></div>
+            <div class="text-sm text-ink">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-stonewarm font-semibold mb-1.5">Med&amp;Co · ${state.lang === 'bn' ? 'প্রশ্নাবলি' : 'Clarifying Questions'}</p>
+              <ul class="list-disc list-inside space-y-1">${d.qs.map(q => `<li>${esc(q)}</li>`).join('')}</ul>
+            </div>
+            <div class="flex justify-end"><div class="max-w-[85%] px-4 py-3 rounded-2xl bg-ink text-ivory text-sm">${esc(d.ans)}</div></div>
+            <div><p class="text-[11px] uppercase tracking-[0.14em] text-amberdark font-semibold mb-2">Med&amp;Co · ${state.lang === 'bn' ? 'ক্লিনিক্যাল নির্দেশনা' : 'Clinical Guidance Brief'}</p>${renderBriefBlock(d.brief)}</div>
+          </div>
+        `;
+      }
+
+      // ---------- GUIDE AGENT (Strictly Short 1-2 Sentence Replies + Jump Actions) ----------
+      function getGuideReply(q) {
+        const t = q.toLowerCase();
+        const bn = state.lang === 'bn';
+        if (/upload|prescription|doc|file|প্রেসক্রিপশন|আপলোড/.test(t)) {
+          return { text: bn ? 'হোম পেজের "ডকুমেন্ট যুক্ত করুন" বক্সে অথবা আমার কেস-এ ক্লিক করে ছবি বা PDF আপলোড করুন।' : 'Click "Share a document" on Home or "Attach file" inside My Case to upload a photo or PDF.', action: { label: bn ? 'আমার কেস খুলুন →' : 'Open My Case →', nav: 'my-case' } };
+        }
+        if (/sample|নমুনা/.test(t)) {
+          return { text: bn ? 'কেসসমূহ → নমুনা কেস থেকে ১০টি পূর্ণ উদাহরণ দেখতে পারবেন।' : 'Go to Cases → Sample Case to browse all 10 complete examples.', action: { label: bn ? '১০টি নমুনা দেখুন →' : 'Browse 10 Sample Cases →', nav: 'sample-case' } };
+        }
+        if (/bangla|lang|switch|বাংলা|ভাষা/.test(t)) {
+          return { text: bn ? 'উপরের ডানদিকের "EN | বাংলা" বাটনে ক্লিক করে যেকোনো সময় ভাষা বদলাতে পারবেন।' : 'Click the "EN | বাংলা" toggle in the top right header to switch languages instantly.', action: { label: bn ? 'Switch to English' : 'Switch to বাংলা', toggleLang: true } };
+        }
+        if (/impact|প্রভাব/.test(t)) {
+          return { text: bn ? 'আমাদের সম্পর্কে → প্রভাব-এ গেলে কমিউনিটি উপকারের পরিসংখ্যান পাবেন।' : 'Open About → Impact to view our illustrative community benefit metrics.', action: { label: bn ? 'প্রভাব দেখুন →' : 'View Impact →', nav: 'impact' } };
+        }
+        if (/login|guest|লগইন/.test(t)) {
+          return { text: bn ? 'লগইন বাধ্যতামূলক নয়—আপনি "লগইন ছাড়াই ব্যবহার করুন" দিয়ে সব ফিচার ব্যবহার করতে পারবেন।' : 'Login is optional. Guest mode lets you use every feature immediately.', action: { label: bn ? 'হোম-এ যান →' : 'Go to Home →', nav: 'home' } };
+        }
+        return { text: bn ? 'হোম পেজে আপনার সমস্যা লিখুন বা ডকুমেন্ট যুক্ত করে আমার কেস শুরু করুন।' : 'Start by describing your symptoms or uploading a document on Home.', action: { label: bn ? 'আমার কেস খুলুন →' : 'Open My Case →', nav: 'my-case' } };
+      }
+
+      function renderGuide() {
+        const html = state.guideMessages.map(m => m.role === 'user'
+          ? `<div class="flex justify-end"><div class="px-3.5 py-2 rounded-2xl bg-ink text-ivory max-w-[85%] text-xs">${esc(m.text)}</div></div>`
+          : `<div class="flex flex-col items-start gap-1.5">
+              <div class="px-3.5 py-2 rounded-2xl bg-white/60 border border-ink/15 text-ink max-w-[92%] text-xs leading-relaxed">${esc(m.text)}</div>
+              ${m.action ? `<button type="button" data-guide-nav="${m.action.nav || ''}" data-guide-lang="${m.action.toggleLang ? '1' : ''}" class="text-[11px] font-semibold text-amberdark hover:underline pl-1">${esc(m.action.label)}</button>` : ''}
+            </div>`
+        ).join('');
+        ['guide-page-thread', 'guide-drawer-thread'].forEach(id => {
+          const el = document.getElementById(id);
+          el.innerHTML = html;
+          el.querySelectorAll('[data-guide-nav],[data-guide-lang]').forEach(b => b.addEventListener('click', () => {
+            if (b.getAttribute('data-guide-lang')) setLang(state.lang === 'en' ? 'bn' : 'en');
+            else navigate(b.getAttribute('data-guide-nav'));
+            document.getElementById('guide-drawer').classList.add('hidden');
+          }));
+        });
+      }
+
+      function askGuide(text) {
+        const t = text.trim();
+        if (!t) return;
+        state.guideMessages.push({ role: 'user', text: t });
+        const r = getGuideReply(t);
+        state.guideMessages.push({ role: 'ai', text: r.text, action: r.action });
+        renderGuide();
+      }
+
+      // ---------- FILE ATTACHMENT HELPER ----------
+      function readAttachment(file, cb) {
+        if (!file) return;
+        if (file.type.startsWith('image/')) {
+          const r = new FileReader();
+          r.onload = () => cb({ name: file.name, dataUrl: r.result });
+          r.readAsDataURL(file);
+        } else {
+          cb({ name: file.name, dataUrl: null });
+        }
+      }
+
+      // ---------- EVENT LISTENERS ----------
+      document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('click', () => setLang(b.getAttribute('data-lang-btn'))));
+
+      document.getElementById('login-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const v = document.getElementById('login-email').value.trim();
+        enterApp({ name: v.includes('@') ? v.split('@')[0] : v, isGuest: false });
+      });
+      document.getElementById('btn-guest-enter').addEventListener('click', () => enterApp({ name: 'Guest', isGuest: true }));
+      document.getElementById('btn-forgot').addEventListener('click', () => document.getElementById('forgot-note').classList.toggle('hidden'));
+      document.getElementById('header-auth-btn').addEventListener('click', signOut);
+      document.getElementById('brand-home-btn').addEventListener('click', () => navigate('home'));
+
+      document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => navigate(b.getAttribute('data-nav'))));
+      document.getElementById('dd-cases-btn').addEventListener('click', e => {
+        e.stopPropagation();
+        const m = document.getElementById('dd-cases-menu');
+        const was = m.classList.contains('open');
+        closeDropdowns();
+        if (!was) m.classList.add('open');
+      });
+      document.getElementById('dd-about-btn').addEventListener('click', e => {
+        e.stopPropagation();
+        const m = document.getElementById('dd-about-menu');
+        const was = m.classList.contains('open');
+        closeDropdowns();
+        if (!was) m.classList.add('open');
+      });
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+      document.addEventListener('click', closeDropdowns);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDropdowns(); });
+
+      document.querySelectorAll('.cases-tab-btn').forEach(b => b.addEventListener('click', () => switchCasesTab(b.getAttribute('data-cases-tab'))));
+      document.querySelectorAll('.about-tab-btn').forEach(b => b.addEventListener('click', () => switchAboutTab(b.getAttribute('data-about-tab'))));
+
+      // Home -> My Case seamless handoff
+      function handoffFromHome(fileObj) {
+        const text = document.getElementById('home-problem-input').value.trim();
+        createCase(false);
+        navigate('my-case');
+        if (text) {
+          document.getElementById('case-composer-input').value = text;
+          document.getElementById('home-problem-input').value = '';
+        }
+        if (fileObj) {
+          state.pendingFile = fileObj;
+          document.getElementById('composer-att-name').textContent = fileObj.name;
+          const th = document.getElementById('composer-att-thumb');
+          if (fileObj.dataUrl) { th.src = fileObj.dataUrl; th.classList.remove('hidden'); } else th.classList.add('hidden');
+          document.getElementById('composer-att-bar').classList.remove('hidden');
+        }
+        if (text || fileObj) submitCase(false);
+      }
+
+      document.getElementById('btn-home-continue').addEventListener('click', () => handoffFromHome(null));
+      document.getElementById('home-doc-input').addEventListener('change', e => {
+        readAttachment(e.target.files?.[0], obj => handoffFromHome(obj));
+      });
+      const dropZone = document.getElementById('home-drop-zone');
+      dropZone.addEventListener('dragover', e => e.preventDefault());
+      dropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        readAttachment(e.dataTransfer.files?.[0], obj => handoffFromHome(obj));
+      });
+
+      // My Case events
+      document.getElementById('btn-new-case').addEventListener('click', () => createCase(true));
+      document.getElementById('case-composer-form').addEventListener('submit', e => { e.preventDefault(); submitCase(false); });
+      document.getElementById('btn-generate-now').addEventListener('click', () => submitCase(true));
+      document.getElementById('case-doc-input').addEventListener('change', e => {
+        readAttachment(e.target.files?.[0], obj => {
+          state.pendingFile = obj;
+          document.getElementById('composer-att-name').textContent = obj.name;
+          const th = document.getElementById('composer-att-thumb');
+          if (obj.dataUrl) { th.src = obj.dataUrl; th.classList.remove('hidden'); } else th.classList.add('hidden');
+          document.getElementById('composer-att-bar').classList.remove('hidden');
+        });
+      });
+      document.getElementById('composer-att-remove').addEventListener('click', () => {
+        state.pendingFile = null;
+        document.getElementById('composer-att-bar').classList.add('hidden');
+      });
+      document.getElementById('btn-print-case').addEventListener('click', () => window.print());
+
+      // Sample Case filters
+      document.querySelectorAll('.sample-filter-btn').forEach(b => b.addEventListener('click', () => {
+        state.sampleFilter = b.getAttribute('data-sample-filter');
+        document.querySelectorAll('.sample-filter-btn').forEach(x => {
+          const act = x === b;
+          x.classList.toggle('text-ink', act);
+          x.classList.toggle('border-b-2', act);
+          x.classList.toggle('border-amberdark', act);
+          x.classList.toggle('text-stonewarm', !act);
+        });
+        renderSampleList();
+      }));
+      document.getElementById('sample-search').addEventListener('input', e => { state.sampleSearch = e.target.value; renderSampleList(); });
+      document.getElementById('btn-back-samples').addEventListener('click', () => {
+        document.getElementById('sample-detail-view').classList.add('hidden');
+        document.getElementById('sample-index-view').classList.remove('hidden');
+      });
+
+      // Guide Agent
+      document.getElementById('floating-guide-btn').addEventListener('click', () => document.getElementById('guide-drawer').classList.toggle('hidden'));
+      document.getElementById('btn-close-guide-drawer').addEventListener('click', () => document.getElementById('guide-drawer').classList.add('hidden'));
+      document.getElementById('guide-drawer-form').addEventListener('submit', e => { e.preventDefault(); const i = document.getElementById('guide-drawer-input'); askGuide(i.value); i.value = ''; });
+      document.getElementById('guide-page-form').addEventListener('submit', e => { e.preventDefault(); const i = document.getElementById('guide-page-input'); askGuide(i.value); i.value = ''; });
+      document.querySelectorAll('[data-guide-q]').forEach(b => b.addEventListener('click', () => askGuide(b.textContent)));
+
+      // Preview local images modal (memory-only temporary preview)
+      document.getElementById('btn-open-preview-modal').addEventListener('click', () => document.getElementById('preview-images-modal').classList.remove('hidden'));
+      document.getElementById('btn-close-preview-modal').addEventListener('click', () => document.getElementById('preview-images-modal').classList.add('hidden'));
+      document.getElementById('picker-login-img').addEventListener('change', e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader(); r.onload = () => { const img = document.getElementById('login-photo'); img.src = r.result; img.style.opacity = '1'; toast('Login photo preview loaded'); }; r.readAsDataURL(f);
+      });
+      document.getElementById('picker-home-bg').addEventListener('change', e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader(); r.onload = () => { document.getElementById('bg-home-cases').style.backgroundImage = `url('${r.result}')`; toast('Home/Cases background preview loaded'); }; r.readAsDataURL(f);
+      });
+      document.getElementById('picker-about-bg').addEventListener('change', e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader(); r.onload = () => { document.getElementById('bg-about-guide').style.backgroundImage = `url('${r.result}')`; toast('About/Guide background preview loaded'); }; r.readAsDataURL(f);
+      });
+
+      // Init
+      applyLang();
+      if (state.user) enterApp(state.user);
+    })();
+  </script>
+</body>
+</html>
