@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "name": "DGDA-derived research catalogue — pinned GitHub copy",
+    "dataset": "Bangladesh Medicine Dataset Analysis / BDMedData research project",
+    "sourceUrl": "https://github.com/sabsar42/Bangladesh-Medicine-Data-Analysis/blob/5b63b46b5c6beaa32168b72fb71468e67dfb161f/datasets/allopathic.json",
+    "paperUrl": "https://doi.org/10.1038/s41597-026-08643-9",
+    "sourceCommit": "5b63b46b5c6beaa32168b72fb71468e67dfb161f",
+    "sourceFileCommitDate": "2025-08-12",
+    "sourceSHA256": "527ec1d0c2dc61c7daba9b9b5988abd17219176e16eb0a693f66543e7eb1cb9c",
+    "sourceBlobSHA1": "32228bb9ee43128b4305a9e17ba6ec20376fec00",
+    "sourceAccessDate": "2027-01-01",
+    "dataAsOf": null,
+    "sourceRows": 35015,
+    "humanRows": 33086,
+    "acceptedRows": 32675,
+    "excludedRows": 2340,
+    "sourceRecipientCounts": {
+      "Human": 33086,
+      "Veterinary": 1888,
+      "R": 41
+    },
+    "priceBasis": "not supplied; prices intentionally omitted",
+    "validation": "structural screening only; not independent regulatory or clinical verification",
+    "publishedReleaseNote": "The paper describes a December 2025 release. The accessible repository file was committed August 2025; we do not claim they are identical."
+  },
+  "humanRowsExcluded": 411,
+  "exclusionReasonsNonexclusive": {
+    "malformed_dar": 178,
+    "recipient_not_explicit_human": 1929,
+    "dar_not_unique_in_source": 337,
+    "missing_identity_field": 3
+  },
+  "rawHumanZeroPrice": 12412,
+  "exportedRowsCheckedAgainstInput": 32675,
+  "exportedIdentityFieldsChecked": 228725,
+  "exportedIdentityFieldMismatches": 0,
+  "humanRowRetentionPercent": 98.7578,
+  "independentlyReviewedRows": 0,
+  "accuracyClaim": null,
+  "automaticPriceComparisons": 0,
+  "note": "A valid row is not a verified/current medicine. Exclusion reasons may overlap."
+}
