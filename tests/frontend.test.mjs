@@ -25,8 +25,8 @@ const all=meta.filter(x=>x.attributes.id||x.attributes.class||Object.keys(x.attr
 assert.equal(ids.size,all.filter(e=>e.id).length,'duplicate IDs');
 const sel=(s)=>all.filter(e=>s.split(',').some(part=>{part=part.trim();if(part.startsWith('.'))return e.classList.contains(part.substring(1));const m=part.match(/^\[([^=\]]+)(?:="([^"]+)")?\]$/);if(m)return m[1] in e.attrs&&(m[2]===undefined||e.attrs[m[1]]===m[2]);return false}));
 const map=new Map();
-const doc={getElementById:k=>ids.get(k)||null,querySelectorAll:sel,documentElement:{lang:'en'},addEventListener(){},createElement:()=>new E(),head:{appendChild(){}}};
-const win={scrollTo(){},addEventListener(){},print(){},confirm(){return true}};
+const doc={getElementById:k=>ids.get(k)||null,querySelectorAll:sel,documentElement:{lang:'en'},body:new E({tag:'body',attributes:{}}),addEventListener(){},createElement:()=>new E(),head:{appendChild(){}}};
+let printMarkup='',printMode=false;const winEvents={};const win={scrollTo(){},addEventListener(k,f){winEvents[k]=f;},print(){printMarkup=ids.get('doctor-print-document').innerHTML;printMode=doc.body.classList.contains('medco-doctor-print');winEvents.afterprint?.();},confirm(){return true}};
 const requests=[],aiCalls=[];
 let fail=false,useDgda=false,dgdaFixtureOnly=false;
 const rawBytes=fs.readFileSync(new URL('../data/medicines.json',import.meta.url));
@@ -263,4 +263,36 @@ test('every medicine search result shows a price or missing-price label, all mat
  T.setLang('bn');
  check($('rx-records').innerHTML.includes('দাম তালিকাভুক্ত নেই')&&$('rx-results').innerHTML.includes('দাম তালিকাভুক্ত নেই'),'Bangla missing-price status in both views');
  useDgda=false;dgdaFixtureOnly=false;T.setLang('en');T.navigate('home');
+});
+
+test('guided intake avoids duplicate prompts, remembers initial details and prints only a doctor-ready report',async()=>{
+ if(!T.state.user)T.enterApp({name:'Guest',isGuest:true});
+ T.setLang('en');T.navigate('my-case');T.createCase(false);
+ const send=async text=>{$('case-composer-input').value=text;await T.submitCase();};
+ const calls=aiCalls.length;
+ await send('I have a dry cough for 3 days');
+ check(T.activeCase().flow.answers.duration==='for 3 days','initial duration retained');
+ check(T.activeCase().flow.answers['dry-cough:detail'],'initial cough type retained');
+ await send('Mostly at night');
+ const count=T.activeCase().messages.filter(m=>m.questionKey==='global').length;
+ check(count===1&&T.activeCase().flow.notes.includes('Mostly at night'),'extra information recorded without reposting identical safety question');
+ await send("No, none of those");
+ check(context.MedCoHealth.next(T.activeCase().flow).key==='dry-cough:emergency','natural explicit safety answer advances');
+ for(let i=0;i<25&&T.activeCase().status==='gathering';i++){
+  const q=context.MedCoHealth.next(T.activeCase().flow);
+  assert.ok(q);
+  await send(q.kind==='text'?(q.key==='medical'?'None':q.key==='age'?'25 years old, no ongoing conditions':'No additional details'):context.MedCoHealth.choices(q,'en')[1]);
+ }
+ const b=T.activeCase().messages.at(-1).brief;
+ check(T.activeCase().status==='ready'&&b.meds.includes('Antibiotics')&&b.food&&b.activity,'topic-specific care and medication discussion rendered');
+ check($('case-thread').innerHTML.includes('Food and hydration')&&$('case-thread').innerHTML.includes('Rest, activity and exercise'),'separate food/activity sections');
+ check($('case-summary-panel').innerHTML.includes('Mostly at night')&&$('case-summary-panel').innerHTML.includes('25 years old'),'doctor summary uses reported details');
+ $('btn-print-case').events.click();
+ check(printMode&&printMarkup.includes('Doctor-ready patient summary')&&printMarkup.includes('for 3 days')&&printMarkup.includes('Mostly at night')&&!printMarkup.includes('case-composer'),'dedicated printable summary with patient report');
+ check(!$('doctor-print-document').innerHTML&&!doc.body.classList.contains('medco-doctor-print'),'print state cleared afterward');
+ T.setLang('bn');$('btn-print-case').events.click();
+ check(printMarkup.includes('চিকিৎসকের জন্য রোগীর তথ্যের সারাংশ'),'localized PDF report');
+ check(aiCalls.length===calls,'consultation and summary never send private report to Gemini');
+ T.setLang('en');await T.signOut();
+ check(!$('case-summary-panel').innerHTML&&!$('doctor-print-document').innerHTML,'doctor report cleared on sign-out');
 });

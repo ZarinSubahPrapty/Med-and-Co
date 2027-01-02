@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-02.1",
+  "version": "2027-01-02-adaptive-2",
   "checked": "2027-01-02",
   "status": "source-linked-draft-not-clinically-validated",
   "sources": {
@@ -135,6 +135,42 @@
       "title": "Urinary tract infections",
       "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
       "checked": "2027-01-02"
+    },
+    "stomach": {
+      "organization": "NHS",
+      "title": "Stomach ache",
+      "url": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "checked": "2027-01-02"
+    },
+    "dizziness": {
+      "organization": "NHS",
+      "title": "Dizziness",
+      "url": "https://www.nhs.uk/symptoms/dizziness/",
+      "checked": "2027-01-02"
+    },
+    "fatigue": {
+      "organization": "NHS",
+      "title": "Tiredness and fatigue",
+      "url": "https://www.nhs.uk/symptoms/tiredness-and-fatigue/",
+      "checked": "2027-01-02"
+    },
+    "vertigo": {
+      "organization": "NHS",
+      "title": "Vertigo",
+      "url": "https://www.nhs.uk/conditions/vertigo/",
+      "checked": "2027-01-02"
+    },
+    "cetirizine": {
+      "organization": "NHS",
+      "title": "Cetirizine",
+      "url": "https://www.nhs.uk/medicines/cetirizine/",
+      "checked": "2027-01-02"
+    },
+    "loratadine": {
+      "organization": "NHS",
+      "title": "Loratadine common questions",
+      "url": "https://www.nhs.uk/medicines/loratadine/common-questions-about-loratadine/",
+      "checked": "2027-01-02"
     }
   },
   "topics": {
@@ -159,8 +195,8 @@
       },
       "review": null,
       "detail": {
-        "en": "If measured, what was the temperature and when? Any rash, body aches, pain behind the eyes, or recent mosquito exposure?",
-        "bn": "মাপলে তাপমাত্রা কত ছিল ও কখন? র‍্যাশ, শরীরব্যথা, চোখের পেছনে ব্যথা বা সম্প্রতি মশার কামড়ের কথা মনে আছে?"
+        "en": "What was your highest measured temperature? If you did not measure it, say so.",
+        "bn": "সর্বোচ্চ কত তাপমাত্রা মেপেছেন? না মাপলে তা জানান।"
       },
       "overview": {
         "en": "Fever has many causes. In Bangladesh, dengue is an important possibility to discuss with a clinician; this app cannot identify the cause or rule out severe dengue. Warning signs can appear after fever subsides.",
@@ -177,6 +213,22 @@
       "doctor": {
         "en": "General medicine / primary-care clinician; emergency department for warning signs",
         "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; বিপদসংকেতে জরুরি বিভাগ"
+      },
+      "followup": {
+        "en": "Any rash, body aches, pain behind the eyes, or recent mosquito bites?",
+        "bn": "র‍্যাশ, শরীরব্যথা, চোখের পেছনে ব্যথা বা সম্প্রতি মশার কামড় আছে?"
+      },
+      "medOptions": {
+        "en": "Fever needs assessment, including possible dengue in Bangladesh. A clinician can advise whether paracetamol is suitable for fever or pain. Avoid self-starting aspirin or ibuprofen when dengue is possible.",
+        "bn": "জ্বরের মূল্যায়ন জরুরি, বাংলাদেশে ডেঙ্গুর সম্ভাবনাও বিবেচ্য। জ্বর বা ব্যথায় প্যারাসিটামল উপযুক্ত কি না চিকিৎসক বলবেন। ডেঙ্গুর সম্ভাবনায় নিজে থেকে অ্যাসপিরিন বা আইবুপ্রোফেন শুরু করবেন না।"
+      },
+      "food": {
+        "en": "Drink fluids as tolerated, unless medically restricted.",
+        "bn": "চিকিৎসাগত নিষেধ না থাকলে সহ্য অনুযায়ী তরল পান করুন।"
+      },
+      "activity": {
+        "en": "Rest; do not push through fever with strenuous exercise.",
+        "bn": "বিশ্রাম নিন; জ্বর নিয়ে কঠোর ব্যায়াম করবেন না।"
       }
     },
     "acidity-gerd": {
@@ -202,8 +254,8 @@
         "bn": "প্রায় প্রতিদিন কি উপসর্গ হয়, গলায় খাবার আটকে যায়, ঘনঘন বমি হয়, কারণ ছাড়াই ওজন কমে, বা সাধারণ যত্নে উন্নতি হচ্ছে না?"
       },
       "detail": {
-        "en": "When does the discomfort occur — after meals, lying down, exertion or another time?",
-        "bn": "অস্বস্তি কখন হয় — খাবারের পর, শুয়ে থাকলে, পরিশ্রমে, না অন্য সময়?"
+        "en": "When does the burning occur: after meals, lying down, or during exertion?",
+        "bn": "জ্বালা কখন হয়: খাবারের পরে, শুয়ে থাকলে, না পরিশ্রমে?"
       },
       "overview": {
         "en": "Reflux-like symptoms can resemble other problems, including heart problems. This is a topic match, not a reflux diagnosis.",
@@ -220,6 +272,22 @@
       "doctor": {
         "en": "General medicine / primary care; gastroenterology if referred",
         "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে গ্যাস্ট্রোএন্টারোলজি"
+      },
+      "followup": {
+        "en": "How often does this occur? Any sour taste or trouble swallowing?",
+        "bn": "কত ঘন ঘন হয়? মুখে টক স্বাদ বা গিলতে সমস্যা আছে?"
+      },
+      "medOptions": {
+        "en": "For occasional heartburn-like symptoms, a pharmacist may discuss antacids or alginates. They are for temporary relief and can interact with other medicines; ongoing symptoms need assessment.",
+        "bn": "মাঝে মাঝে বুক জ্বালায় ফার্মাসিস্ট অ্যান্টাসিড বা অ্যালজিনেট নিয়ে পরামর্শ দিতে পারেন। এগুলো সাময়িক আরামের জন্য এবং অন্য ওষুধের সাথে প্রতিক্রিয়া হতে পারে; চলমান উপসর্গের মূল্যায়ন দরকার।"
+      },
+      "food": {
+        "en": "Smaller meals may help; avoid personal trigger foods and eating shortly before sleep.",
+        "bn": "অল্প পরিমাণে খাবার সহায়ক হতে পারে; যে খাবারে সমস্যা বাড়ে ও ঘুমের ঠিক আগে খাওয়া এড়ান।"
+      },
+      "activity": {
+        "en": "Avoid lying down straight after a meal. If discomfort occurs with exertion, seek assessment.",
+        "bn": "খাওয়ার পরপরই শোবেন না। পরিশ্রমে সমস্যা হলে মূল্যায়ন নিন।"
       }
     },
     "tension-headache": {
@@ -244,8 +312,8 @@
         "bn": "মাথাব্যথা কি বারবার হচ্ছে, বাড়ছে বা সাধারণ যত্নে কমছে না?"
       },
       "detail": {
-        "en": "Where is the pain, how long does it last, and what seems to trigger it?",
-        "bn": "ব্যথা কোথায়, কতক্ষণ থাকে এবং কিসে শুরু বা বাড়ে?"
+        "en": "Where is the pain: one side, both sides, behind the eyes, or somewhere else?",
+        "bn": "ব্যথা কোথায়: এক পাশে, দুই পাশে, চোখের পেছনে, না অন্যত্র?"
       },
       "overview": {
         "en": "Headache has many causes; the app cannot distinguish migraine, tension headache or more serious conditions.",
@@ -262,6 +330,22 @@
       "doctor": {
         "en": "General medicine / primary care; neurology if referred",
         "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে নিউরোলজি"
+      },
+      "followup": {
+        "en": "Is the pain throbbing or pressure-like, and do light, noise or nausea accompany it?",
+        "bn": "ব্যথা কি ধকধক করে না চাপের মতো? আলো, শব্দ বা বমিভাবের সাথে সম্পর্ক আছে?"
+      },
+      "medOptions": {
+        "en": "Some headaches improve without medicine. If relief is needed, ask a pharmacist whether paracetamol is appropriate. Repeated or unusual headaches need clinical review; frequent painkiller use can worsen headaches.",
+        "bn": "কিছু মাথাব্যথা ওষুধ ছাড়াই কমে। আরামের প্রয়োজন হলে প্যারাসিটামল উপযুক্ত কি না ফার্মাসিস্টকে জিজ্ঞেস করুন। বারবার বা অস্বাভাবিক মাথাব্যথায় চিকিৎসকের পরামর্শ নিন; ঘন ঘন ব্যথার ওষুধে মাথাব্যথা বাড়তে পারে।"
+      },
+      "food": {
+        "en": "Eat regular meals and stay hydrated within medical restrictions.",
+        "bn": "নিয়মিত খাবার খান ও চিকিৎসাগত সীমার মধ্যে পর্যাপ্ত তরল পান করুন।"
+      },
+      "activity": {
+        "en": "Rest, reduce sustained screen strain, and relax. Stop activity that worsens symptoms.",
+        "bn": "বিশ্রাম নিন, দীর্ঘক্ষণ স্ক্রিনে চোখের চাপ কমান, শিথিল থাকুন। উপসর্গ বাড়ায় এমন কাজ বন্ধ করুন।"
       }
     },
     "dry-cough": {
@@ -287,8 +371,8 @@
         "bn": "কাশি কি তিন সপ্তাহের বেশি আছে, কারণ ছাড়া ওজন কমছে বা রোগ প্রতিরোধ ক্ষমতা কম?"
       },
       "detail": {
-        "en": "Is it dry or with mucus? When is it worse? Any fever or exposure to respiratory illness?",
-        "bn": "কাশি শুকনো নাকি কফসহ? কখন বাড়ে? জ্বর বা শ্বাসতন্ত্রের অসুখে আক্রান্ত কারো সংস্পর্শ আছে?"
+        "en": "Is your cough dry, or are you bringing up mucus?",
+        "bn": "কাশি শুকনো, না কফ বের হয়?"
       },
       "overview": {
         "en": "Cough can have many causes. NICE notes antibiotics are not routinely appropriate for uncomplicated acute cough; an assessment is needed when symptoms are significant or persistent.",
@@ -305,6 +389,22 @@
       "doctor": {
         "en": "General medicine / primary care; respiratory medicine if referred",
         "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে বক্ষব্যাধি বিশেষজ্ঞ"
+      },
+      "followup": {
+        "en": "When is the cough worse: at night, with activity, after eating, or at another time?",
+        "bn": "কাশি কখন বেশি হয়: রাতে, পরিশ্রমে, খাওয়ার পরে, না অন্য সময়?"
+      },
+      "medOptions": {
+        "en": "Antibiotics are not routinely needed for uncomplicated acute cough. For accompanying pain, a pharmacist may discuss whether paracetamol is suitable. Some cough products may offer limited symptom relief; they do not cure the cause. Do not use leftover antibiotics.",
+        "bn": "জটিলতাহীন হঠাৎ শুরু হওয়া কাশিতে সাধারণত অ্যান্টিবায়োটিক লাগে না। সাথে ব্যথা থাকলে প্যারাসিটামল উপযুক্ত কি না ফার্মাসিস্টকে জিজ্ঞেস করুন। কিছু কাশির ওষুধ সাময়িক আরাম দিতে পারে, কারণ সারায় না। পুরোনো অ্যান্টিবায়োটিক ব্যবহার করবেন না।"
+      },
+      "food": {
+        "en": "Warm drinks and fluids may soothe the throat; honey may help some people over one year old, though evidence is limited.",
+        "bn": "গরম পানীয় ও তরল গলায় আরাম দিতে পারে; এক বছরের বেশি বয়সে মধু কিছু ক্ষেত্রে সহায়ক হতে পারে, তবে প্রমাণ সীমিত।"
+      },
+      "activity": {
+        "en": "Rest if unwell; reduce exposure to smoke and avoid close contact with others while feverish.",
+        "bn": "অসুস্থ থাকলে বিশ্রাম নিন; ধোঁয়া এড়ান এবং জ্বর থাকলে অন্যের ঘনিষ্ঠ সংস্পর্শ এড়ান।"
       }
     },
     "acute-diarrhea": {
@@ -326,8 +426,8 @@
       },
       "review": null,
       "detail": {
-        "en": "How many times have you had loose stools or vomited, and are you able to drink and urinate normally?",
-        "bn": "কতবার পাতলা পায়খানা বা বমি হয়েছে, এবং স্বাভাবিকভাবে তরল পান ও প্রস্রাব করতে পারছেন কি?"
+        "en": "How many loose stools or vomiting episodes have you had in the past 24 hours?",
+        "bn": "গত ২৪ ঘণ্টায় কতবার পাতলা পায়খানা বা বমি হয়েছে?"
       },
       "overview": {
         "en": "Diarrhoea and vomiting have many possible causes; dehydration is an important risk. An app cannot judge fluid loss accurately.",
@@ -344,6 +444,22 @@
       "doctor": {
         "en": "General medicine / primary care; gastroenterology if referred",
         "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে গ্যাস্ট্রোএন্টারোলজি"
+      },
+      "followup": {
+        "en": "Are you drinking normally, and how often are you passing urine?",
+        "bn": "স্বাভাবিকভাবে তরল পান করতে পারছেন? কতবার প্রস্রাব হচ্ছে?"
+      },
+      "medOptions": {
+        "en": "Ask a pharmacist about oral rehydration salts (ORS) to replace lost fluids and salts. Antibiotics or anti-diarrhoea medicines should not be selected automatically. Blood in stool or inability to drink needs assessment.",
+        "bn": "হারানো পানি ও লবণ পূরণে খাবার স্যালাইন (ORS) সম্পর্কে ফার্মাসিস্টকে জিজ্ঞেস করুন। অ্যান্টিবায়োটিক বা পায়খানা বন্ধের ওষুধ স্বয়ংক্রিয়ভাবে বেছে নেওয়া উচিত নয়। পায়খানায় রক্ত বা পান করতে না পারলে মূল্যায়ন দরকার।"
+      },
+      "food": {
+        "en": "Small frequent sips; eat as tolerated and avoid foods that aggravate symptoms.",
+        "bn": "বারবার অল্প অল্প তরল পান করুন; সহ্য অনুযায়ী খান ও সমস্যা বাড়ায় এমন খাবার এড়ান।"
+      },
+      "activity": {
+        "en": "Rest while unwell and wash hands thoroughly.",
+        "bn": "অসুস্থ থাকলে বিশ্রাম নিন এবং ভালো করে হাত ধুয়ে নিন।"
       }
     },
     "lower-back": {
@@ -367,8 +483,8 @@
         "bn": "ব্যথা কি কয়েক সপ্তাহ ধরে আছে, দৈনন্দিন কাজে বাধা দিচ্ছে, রাতে বাড়ছে বা কারণ ছাড়া ওজন কমছে?"
       },
       "detail": {
-        "en": "Where in the back is the pain? Was there an injury or lifting, and what movements make it better or worse?",
-        "bn": "পিঠের কোথায় ব্যথা? আঘাত বা ভার তোলার ঘটনা ছিল কি, এবং কোন নড়াচড়ায় কমে বা বাড়ে?"
+        "en": "Where is the back pain and does it spread into a leg?",
+        "bn": "পিঠ বা কোমরের কোথায় ব্যথা এবং পায়ে ছড়ায় কি?"
       },
       "overview": {
         "en": "Back pain may be muscular or have other causes; nerve symptoms, fever or serious injury change the need for assessment.",
@@ -385,6 +501,22 @@
       "doctor": {
         "en": "General medicine / primary care; orthopedics or physiotherapy if referred",
         "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে অর্থোপেডিকস বা ফিজিওথেরাপি"
+      },
+      "followup": {
+        "en": "Was there lifting or an injury? Which movements change the pain?",
+        "bn": "ভার তোলা বা আঘাত হয়েছিল? কোন নড়াচড়ায় ব্যথা বদলায়?"
+      },
+      "medOptions": {
+        "en": "Medication is not necessarily required. A pharmacist or clinician may discuss anti-inflammatory pain relief if suitable; this is not safe for everyone. Do not self-start an anti-inflammatory if dengue is possible.",
+        "bn": "ওষুধ সবসময় প্রয়োজন হয় না। উপযুক্ত হলে ফার্মাসিস্ট বা চিকিৎসক প্রদাহনাশক ব্যথার ওষুধ নিয়ে পরামর্শ দিতে পারেন; সবার জন্য নিরাপদ নয়। ডেঙ্গুর সম্ভাবনায় নিজে থেকে প্রদাহনাশক শুরু করবেন না।"
+      },
+      "food": {
+        "en": "No specific food treats unexplained back pain.",
+        "bn": "অজানা কারণে পিঠ বা কোমর ব্যথা সারাতে নির্দিষ্ট কোনো খাবার নেই।"
+      },
+      "activity": {
+        "en": "Gentle ordinary movement may help if safe; avoid prolonged bed rest and stop movements that worsen pain.",
+        "bn": "নিরাপদ হলে দৈনন্দিন হালকা নড়াচড়া সহায়ক; দীর্ঘক্ষণ বিছানায় থাকা ও ব্যথা বাড়ায় এমন নড়াচড়া এড়ান।"
       }
     },
     "allergic-sneezing": {
@@ -394,7 +526,9 @@
       },
       "sources": [
         "rhinitis",
-        "anaphylaxis"
+        "anaphylaxis",
+        "cetirizine",
+        "loratadine"
       ],
       "emergency": {
         "en": "Is your tongue or throat swelling, do you have trouble swallowing or breathing, a hoarse voice with sudden swelling, or faintness after a possible allergic exposure?",
@@ -406,8 +540,8 @@
         "bn": "উপসর্গ কি বাড়ছে, ঘুম বা দৈনন্দিন কাজে বাধা দিচ্ছে, অ্যাজমা বাড়ছে বা কারণ অস্পষ্ট?"
       },
       "detail": {
-        "en": "Do you notice sneezing, an itchy/runny nose or watery eyes after dust, pollen, pets or another trigger?",
-        "bn": "ধুলা, পরাগ, পোষা প্রাণী বা অন্য কিছুর সংস্পর্শের পর হাঁচি, নাকে চুলকানি/পানি বা চোখে পানি হচ্ছে কি?"
+        "en": "What symptoms do you notice: sneezing, itchy nose, runny nose, or watery eyes?",
+        "bn": "কী লক্ষণ আছে: হাঁচি, নাক চুলকানো, নাক দিয়ে পানি, না চোখে পানি?"
       },
       "overview": {
         "en": "Allergy-like symptoms may overlap with infections. Sudden swelling or breathing trouble can indicate a serious reaction.",
@@ -424,6 +558,22 @@
       "doctor": {
         "en": "General medicine / primary care; ENT or allergy specialist if referred",
         "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে নাক-কান-গলা বা অ্যালার্জি বিশেষজ্ঞ"
+      },
+      "followup": {
+        "en": "Do they follow dust, pets, pollen or another trigger?",
+        "bn": "ধুলা, পোষা প্রাণী, পরাগ বা অন্য কোনো কারণের পর হয়?"
+      },
+      "medOptions": {
+        "en": "Avoiding triggers may be enough. If symptoms remain bothersome, discuss an antihistamine such as cetirizine or loratadine, or a saline nasal spray, with a pharmacist. Some antihistamines can cause sleepiness; do not combine them without professional advice.",
+        "bn": "উদ্দীপক এড়ানোই যথেষ্ট হতে পারে। সমস্যা থাকলে সেটিরিজিন বা লোরাটাডিনের মতো অ্যান্টিহিস্টামিন অথবা স্যালাইন নাকের স্প্রে নিয়ে ফার্মাসিস্টের সাথে আলোচনা করুন। কিছু অ্যান্টিহিস্টামিনে ঘুমঘুম ভাব হয়; পেশাগত পরামর্শ ছাড়া একাধিক একসাথে নেবেন না।"
+      },
+      "food": {
+        "en": "Avoid known personal triggers; do not restrict foods without a reason.",
+        "bn": "নিজের জানা উদ্দীপক এড়ান; কারণ ছাড়া খাবার বাদ দেবেন না।"
+      },
+      "activity": {
+        "en": "Reduce dust exposure; avoid outdoor triggers when they predictably aggravate symptoms.",
+        "bn": "ধুলার সংস্পর্শ কমান; বাইরের যে উদ্দীপকে সমস্যা বাড়ে তা এড়ান।"
       }
     },
     "insomnia-stress": {
@@ -445,8 +595,8 @@
         "bn": "ঘুমের সমস্যা কি মাসের পর মাস চলছে, অভ্যাস বদলেও আছে, বা দৈনন্দিন জীবন সামলানো কঠিন করছে?"
       },
       "detail": {
-        "en": "Is it hard to fall asleep, stay asleep or wake at the desired time? Is there snoring, daytime sleepiness, medicine use or stress?",
-        "bn": "ঘুম আসতে, ঘুম ধরে রাখতে বা নির্দিষ্ট সময় জাগতে সমস্যা? নাক ডাকা, দিনে ঘুম ঘুম ভাব, ওষুধ বা মানসিক চাপ আছে?"
+        "en": "Is it difficult to fall asleep, stay asleep, or do you wake too early?",
+        "bn": "ঘুম আসতে সমস্যা, ঘুম ধরে রাখতে সমস্যা, না খুব সকালে জেগে ওঠেন?"
       },
       "overview": {
         "en": "Sleep difficulties can have medical, environmental and mental-health causes. Persistent problems need evaluation, not an automatic diagnosis.",
@@ -463,6 +613,22 @@
       "doctor": {
         "en": "General medicine / primary care; sleep or mental-health specialist if referred",
         "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে ঘুম বা মানসিক স্বাস্থ্য বিশেষজ্ঞ"
+      },
+      "followup": {
+        "en": "How does this affect you in the daytime? Any loud snoring or recent routine changes?",
+        "bn": "দিনের কাজে কী প্রভাব পড়ে? জোরে নাক ডাকা বা দৈনন্দিন রুটিন বদলেছে?"
+      },
+      "medOptions": {
+        "en": "Sleep habit changes are generally the first approach. Sleeping tablets are not a routine self-care choice; discuss persistent problems and any sleep aid with a clinician.",
+        "bn": "ঘুমের অভ্যাস বদলানো সাধারণত প্রথম পদক্ষেপ। ঘুমের ট্যাবলেট নিজে নেওয়ার নিয়মিত উপায় নয়; দীর্ঘস্থায়ী সমস্যা বা ঘুমের ওষুধ নিয়ে চিকিৎসকের সাথে আলোচনা করুন।"
+      },
+      "food": {
+        "en": "Avoid caffeine close to bedtime and avoid heavy meals late at night.",
+        "bn": "ঘুমের কাছাকাছি সময়ে ক্যাফেইন ও রাতে দেরিতে ভারী খাবার এড়ান।"
+      },
+      "activity": {
+        "en": "Keep consistent sleep times, do suitable activity during the day, and wind down before bed. Do not drive when sleepy.",
+        "bn": "একই সময়ে ঘুমানোর অভ্যাস, দিনে উপযুক্ত নড়াচড়া ও ঘুমের আগে শান্ত হওয়ার অভ্যাস করুন। ঘুমঘুম অবস্থায় গাড়ি চালাবেন না।"
       }
     },
     "ankle-sprain": {
@@ -486,8 +652,8 @@
         "bn": "সাধারণ যত্নের পরও আঘাত কি ভালো হচ্ছে না?"
       },
       "detail": {
-        "en": "When and how was the injury sustained? Where are the pain and swelling, and can you move the limb?",
-        "bn": "কখন ও কীভাবে আঘাত লেগেছে? ব্যথা ও ফোলা কোথায়, অঙ্গটি নাড়াতে পারছেন কি?"
+        "en": "How did the injury happen and which part is injured?",
+        "bn": "কীভাবে আঘাত লেগেছে এবং কোন অংশে আঘাত?"
       },
       "overview": {
         "en": "A joint injury may involve a ligament, muscle or fracture. A photo or chat cannot rule out a broken bone.",
@@ -504,6 +670,22 @@
       "doctor": {
         "en": "General medicine / emergency or orthopedics depending on assessment",
         "bn": "মেডিসিন / মূল্যায়ন অনুযায়ী জরুরি বিভাগ বা অর্থোপেডিকস"
+      },
+      "followup": {
+        "en": "Is there swelling or bruising, and can you move the injured part normally?",
+        "bn": "ফোলা বা কালশিটে আছে এবং স্বাভাবিকভাবে আহত অংশ নাড়াতে পারেন?"
+      },
+      "medOptions": {
+        "en": "For minor injuries, protection and rest are important. A pharmacist may discuss paracetamol for pain if appropriate. A suspected fracture needs assessment, not pain relief alone.",
+        "bn": "সামান্য আঘাতে সুরক্ষা ও বিশ্রাম গুরুত্বপূর্ণ। উপযুক্ত হলে ফার্মাসিস্ট ব্যথায় প্যারাসিটামল নিয়ে পরামর্শ দিতে পারেন। হাড় ভাঙার সন্দেহে মূল্যায়ন দরকার, শুধু ব্যথার ওষুধ নয়।"
+      },
+      "food": {
+        "en": "There is no particular food that can rule out or treat a fracture.",
+        "bn": "হাড় ভেঙেছে কি না নির্ধারণ বা সারাতে নির্দিষ্ট খাবার নেই।"
+      },
+      "activity": {
+        "en": "Protect the area, rest initially, and use a wrapped cold pack if comfortable. Return to gentle motion only when pain permits.",
+        "bn": "আহত অংশ সুরক্ষিত রাখুন, প্রথমে বিশ্রাম ও কাপড়ে মোড়ানো ঠান্ডা সেঁক দিন যদি আরাম লাগে। ব্যথা না বাড়লে ধীরে নাড়াচাড়া শুরু করুন।"
       }
     },
     "suspected-uti": {
@@ -525,8 +707,8 @@
       },
       "review": null,
       "detail": {
-        "en": "Is there burning when urinating, urgency or increased frequency? When did it start?",
-        "bn": "প্রস্রাবের সময় জ্বালা, তাড়া বা ঘনঘন প্রস্রাব হচ্ছে কি? কখন শুরু হয়েছে?"
+        "en": "Do you have burning while urinating, urgency, or frequent urination?",
+        "bn": "প্রস্রাবের সময় জ্বালা, তাড়া বা ঘন ঘন প্রস্রাব আছে?"
       },
       "overview": {
         "en": "Urinary symptoms can result from infection or other causes. A kidney infection can be serious; a clinician should assess symptoms before choosing treatment.",
@@ -543,6 +725,22 @@
       "doctor": {
         "en": "General medicine / primary care; urology if referred",
         "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে ইউরোলজি"
+      },
+      "followup": {
+        "en": "Where is any pain: lower abdomen, side/back, or elsewhere?",
+        "bn": "ব্যথা কোথায়: তলপেট, পিঠের পাশ, না অন্যত্র?"
+      },
+      "medOptions": {
+        "en": "Urinary symptoms require clinical assessment. A clinician may prescribe an antibiotic if indicated; do not start an antibiotic based on chat.",
+        "bn": "প্রস্রাবের উপসর্গে চিকিৎসকের মূল্যায়ন দরকার। প্রয়োজন হলে চিকিৎসক অ্যান্টিবায়োটিক দিতে পারেন; চ্যাটের ভিত্তিতে নিজে শুরু করবেন না।"
+      },
+      "food": {
+        "en": "Drink fluids if able and not medically restricted; do not use cranberry products as a treatment for infection.",
+        "bn": "সক্ষম হলে এবং চিকিৎসাগত নিষেধ না থাকলে তরল পান করুন; সংক্রমণের চিকিৎসা হিসেবে ক্র্যানবেরি পণ্য ব্যবহার করবেন না।"
+      },
+      "activity": {
+        "en": "Rest as needed and arrange assessment.",
+        "bn": "প্রয়োজন অনুযায়ী বিশ্রাম নিন এবং মূল্যায়নের ব্যবস্থা করুন।"
       }
     },
     "general": {
@@ -555,8 +753,8 @@
       "urgent": null,
       "review": null,
       "detail": {
-        "en": "Describe the main symptom, where it occurs, any related changes and what concerns you most.",
-        "bn": "প্রধান উপসর্গ, কোথায় হচ্ছে, সংশ্লিষ্ট পরিবর্তন ও সবচেয়ে উদ্বেগের বিষয় লিখুন।"
+        "en": "Where do you feel the symptom, and what does it feel like?",
+        "bn": "উপসর্গ কোথায় অনুভব করেন এবং কেমন লাগে?"
       },
       "overview": {
         "en": "The symptom description does not match a supported topic confidently. The app cannot assess the condition or exclude important causes.",
@@ -573,6 +771,183 @@
       "doctor": {
         "en": "General medicine / primary care",
         "bn": "মেডিসিন / প্রাথমিক চিকিৎসক"
+      },
+      "followup": {
+        "en": "What makes it better or worse, or what other changes have you noticed?",
+        "bn": "কিসে কমে বা বাড়ে, অথবা অন্য কী পরিবর্তন লক্ষ্য করেছেন?"
+      },
+      "medOptions": {
+        "en": "No medicine can be responsibly selected for an unspecified cause. Arrange clinical assessment.",
+        "bn": "অস্পষ্ট কারণে দায়িত্বশীলভাবে কোনো ওষুধ বাছা যায় না। চিকিৎসকের মূল্যায়ন নিন।"
+      },
+      "food": {
+        "en": "No condition-specific food advice without a clearer assessment.",
+        "bn": "আরও স্পষ্ট মূল্যায়ন ছাড়া নির্দিষ্ট খাদ্য পরামর্শ নেই।"
+      },
+      "activity": {
+        "en": "Do not undertake activities that worsen symptoms; seek assessment.",
+        "bn": "উপসর্গ বাড়ায় এমন কাজ করবেন না; মূল্যায়ন নিন।"
+      }
+    },
+    "abdominal-pain": {
+      "label": {
+        "en": "Abdominal pain",
+        "bn": "পেটব্যথা"
+      },
+      "detail": {
+        "en": "Where in the abdomen is the pain (upper, lower, left, right or all over)?",
+        "bn": "পেটের কোথায় ব্যথা (উপরে, নিচে, বামে, ডানে না পুরো পেটে)?"
+      },
+      "overview": {
+        "en": "Abdominal pain can have many causes, including conditions that need examination. The app cannot determine the cause.",
+        "bn": "পেটব্যথার নানা কারণ আছে, কিছু ক্ষেত্রে পরীক্ষা প্রয়োজন। অ্যাপ কারণ নির্ধারণ করতে পারে না।"
+      },
+      "care": {
+        "en": "Arrange clinical assessment rather than guessing a treatment.",
+        "bn": "চিকিৎসা অনুমান না করে চিকিৎসকের মূল্যায়ন নিন।"
+      },
+      "prep": {
+        "en": "Tell the clinician where and when it hurts, bowel and urine changes, associated symptoms and medicines.",
+        "bn": "ব্যথার স্থান ও সময়, পায়খানা ও প্রস্রাবের পরিবর্তন, অন্য লক্ষণ ও ওষুধ জানান।"
+      },
+      "doctor": {
+        "en": "General medicine / primary care; urgent care if indicated",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে জরুরি চিকিৎসা"
+      },
+      "sources": [
+        "stomach"
+      ],
+      "emergency": {
+        "en": "Did pain start abruptly and become severe, or is there black sticky stool, heavy rectal bleeding, blood or green vomit, inability to pass urine or stool/gas, or a rash that does not fade on pressure?",
+        "bn": "হঠাৎ তীব্র ব্যথা, কালো আঠালো পায়খানা, প্রচুর মলদ্বার দিয়ে রক্ত, রক্ত বা সবুজ বমি, প্রস্রাব বা পায়খানা/গ্যাস একেবারে বন্ধ, অথবা চাপ দিলে না মেলা র‍্যাশ আছে?"
+      },
+      "urgent": {
+        "en": "Is pain quickly worsening, are you pregnant, or is there blood in stool, unusual vaginal bleeding/discharge, or ongoing diarrhoea or vomiting?",
+        "bn": "ব্যথা দ্রুত বাড়ছে, গর্ভাবস্থা, পায়খানায় রক্ত, অস্বাভাবিক যোনিপথে রক্তপাত/স্রাব বা চলমান ডায়রিয়া/বমি আছে?"
+      },
+      "review": null,
+      "followup": {
+        "en": "What makes it better or worse? Any bowel or urine changes?",
+        "bn": "কিসে ব্যথা কমে বা বাড়ে? পায়খানা বা প্রস্রাবে পরিবর্তন আছে?"
+      },
+      "medOptions": {
+        "en": "The cause needs assessment before medicine can be selected. Do not guess a pain treatment from the symptom alone.",
+        "bn": "ওষুধ বাছার আগে কারণের মূল্যায়ন দরকার। শুধু লক্ষণ দেখে ব্যথার চিকিৎসা অনুমান করবেন না।"
+      },
+      "food": {
+        "en": "No specific diet is suggested until the cause is clearer.",
+        "bn": "কারণ স্পষ্ট না হওয়া পর্যন্ত নির্দিষ্ট খাদ্যতালিকা দেওয়া হচ্ছে না।"
+      },
+      "activity": {
+        "en": "Avoid activities that aggravate pain and arrange assessment.",
+        "bn": "ব্যথা বাড়ায় এমন কাজ এড়িয়ে মূল্যায়নের ব্যবস্থা করুন।"
+      }
+    },
+    "dizziness": {
+      "label": {
+        "en": "Dizziness / lightheadedness",
+        "bn": "মাথা ঘোরা"
+      },
+      "detail": {
+        "en": "Does it feel like spinning, imbalance, or feeling faint?",
+        "bn": "চারপাশ ঘুরছে, ভারসাম্য হারাচ্ছেন, না অজ্ঞান হওয়ার মতো লাগছে?"
+      },
+      "overview": {
+        "en": "Dizziness has several possible causes. A clinician may need to assess balance, circulation or medicine effects.",
+        "bn": "মাথা ঘোরার বিভিন্ন কারণ আছে। ভারসাম্য, রক্ত সঞ্চালন বা ওষুধের প্রভাব পরীক্ষা লাগতে পারে।"
+      },
+      "care": {
+        "en": "When dizzy, sit or lie somewhere safe and rise carefully afterward.",
+        "bn": "মাথা ঘুরলে নিরাপদ স্থানে বসুন বা শুয়ে পড়ুন; পরে সতর্কভাবে উঠুন।"
+      },
+      "prep": {
+        "en": "Note whether it happens on standing, head movement or after a new medicine; report hearing and vision changes.",
+        "bn": "দাঁড়ালে, মাথা নাড়ালে বা নতুন ওষুধের পর হয় কি না এবং শ্রবণ বা দৃষ্টির পরিবর্তন জানান।"
+      },
+      "doctor": {
+        "en": "General medicine / primary care; ENT or neurology if referred",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে নাক-কান-গলা বা স্নায়ু বিশেষজ্ঞ"
+      },
+      "sources": [
+        "dizziness",
+        "vertigo",
+        "stroke"
+      ],
+      "emergency": {
+        "en": "Is there sudden trouble speaking, loss or doubling of vision, new hearing loss, one-sided weakness/numbness, or collapse?",
+        "bn": "হঠাৎ কথা বলতে সমস্যা, দৃষ্টি হারানো বা দ্বিগুণ দেখা, নতুন শ্রবণশক্তি হ্রাস, এক পাশ দুর্বল/অসাড় বা অজ্ঞান হয়ে পড়া আছে?"
+      },
+      "urgent": {
+        "en": "Is there a severe headache, vomiting, fever, or repeated dizziness that prevents safe walking?",
+        "bn": "তীব্র মাথাব্যথা, বমি, জ্বর বা বারবার মাথা ঘোরার কারণে নিরাপদে হাঁটতে অসুবিধা আছে?"
+      },
+      "review": null,
+      "followup": {
+        "en": "Does this happen on standing, moving your head, or after a medication change?",
+        "bn": "দাঁড়ালে, মাথা নাড়ালে, না ওষুধ বদলের পর হয়?"
+      },
+      "medOptions": {
+        "en": "There are multiple possible causes; medicine selection depends on assessment. Do not self-start a sedating drug.",
+        "bn": "একাধিক কারণ হতে পারে; ওষুধ বাছাই মূল্যায়নের ওপর নির্ভর করে। নিজে থেকে ঘুমঘুম ভাব আনে এমন ওষুধ শুরু করবেন না।"
+      },
+      "food": {
+        "en": "If permitted, sip water; do not guess that dizziness is low blood sugar or a vitamin deficiency.",
+        "bn": "নিষেধ না থাকলে পানি পান করুন; মাথা ঘোরাকে অনুমান করে কম রক্তশর্করা বা ভিটামিনের অভাব ভাববেন না।"
+      },
+      "activity": {
+        "en": "Sit or lie safely when dizzy, stand slowly, and avoid driving, machinery or climbing while dizzy.",
+        "bn": "মাথা ঘুরলে নিরাপদে বসুন বা শুয়ে থাকুন, ধীরে উঠুন এবং মাথা ঘোরার সময় গাড়ি চালানো, যন্ত্রপাতি ও উঁচুতে ওঠা এড়ান।"
+      }
+    },
+    "fatigue": {
+      "label": {
+        "en": "Tiredness / fatigue",
+        "bn": "ক্লান্তি / অবসাদ"
+      },
+      "detail": {
+        "en": "Does tiredness affect your ordinary activities, and does sleep or rest help?",
+        "bn": "ক্লান্তি কি দৈনন্দিন কাজে বাধা দেয় এবং ঘুম বা বিশ্রামে কমে?"
+      },
+      "overview": {
+        "en": "Persistent or unexplained tiredness may require assessment; its cause cannot be determined from chat.",
+        "bn": "দীর্ঘস্থায়ী বা কারণহীন ক্লান্তির জন্য মূল্যায়ন লাগতে পারে; চ্যাট থেকে কারণ জানা যায় না।"
+      },
+      "care": {
+        "en": "Keep a record of sleep and energy levels and arrange assessment if unexplained or persistent.",
+        "bn": "ঘুম ও শক্তির অবস্থা লিখে রাখুন এবং কারণহীন বা দীর্ঘস্থায়ী হলে চিকিৎসকের মূল্যায়ন নিন।"
+      },
+      "prep": {
+        "en": "Report sleep pattern, daily impact, appetite, unusual weight changes and current medicines.",
+        "bn": "ঘুমের ধরন, দৈনন্দিন কাজে প্রভাব, ক্ষুধা, অস্বাভাবিক ওজন পরিবর্তন ও চলমান ওষুধ জানান।"
+      },
+      "doctor": {
+        "en": "General medicine / primary care",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক"
+      },
+      "sources": [
+        "fatigue"
+      ],
+      "emergency": null,
+      "urgent": {
+        "en": "Is there new marked weakness, unusual heart racing, or breathlessness with minimal activity?",
+        "bn": "নতুন অতিরিক্ত দুর্বলতা, অস্বাভাবিক বুক ধড়ফড় বা সামান্য কাজেই শ্বাসকষ্ট আছে?"
+      },
+      "review": null,
+      "followup": {
+        "en": "Has sleep quality, appetite or usual routine changed?",
+        "bn": "ঘুমের মান, ক্ষুধা বা স্বাভাবিক রুটিন বদলেছে?"
+      },
+      "medOptions": {
+        "en": "Fatigue alone does not establish a need for supplements or medicines. Persistent unexplained fatigue needs clinical review.",
+        "bn": "শুধু ক্লান্তি দিয়ে সাপ্লিমেন্ট বা ওষুধের প্রয়োজন প্রমাণ হয় না। দীর্ঘস্থায়ী কারণহীন ক্লান্তিতে চিকিৎসকের মূল্যায়ন দরকার।"
+      },
+      "food": {
+        "en": "Regular balanced meals and a consistent sleep routine may help maintain energy.",
+        "bn": "নিয়মিত সুষম খাবার ও একই ঘুমের রুটিন শক্তি বজায় রাখতে সহায়ক হতে পারে।"
+      },
+      "activity": {
+        "en": "Do not force exercise if it worsens fatigue. Discuss suitable activity with a clinician.",
+        "bn": "ব্যায়ামে ক্লান্তি বাড়লে জোর করবেন না। উপযুক্ত কাজ নিয়ে চিকিৎসকের সাথে আলোচনা করুন।"
       }
     }
   },
