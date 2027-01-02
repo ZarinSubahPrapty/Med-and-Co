@@ -28,12 +28,14 @@ const map=new Map();
 const doc={getElementById:k=>ids.get(k)||null,querySelectorAll:sel,documentElement:{lang:'en'},addEventListener(){},createElement:()=>new E(),head:{appendChild(){}}};
 const win={scrollTo(){},addEventListener(){},print(){},confirm(){return true}};
 const requests=[],aiCalls=[];
-let fail=false;
+let fail=false,useDgda=false;
 const rawBytes=fs.readFileSync(new URL('../data/medicines.json',import.meta.url));
 const raw=JSON.parse(rawBytes.toString('utf8'));
 const fetchMock=async(url,opts={})=>{
  requests.push({url,opts});
  if(url==='./data/medicines.json')return new Response(rawBytes);
+ if(url==='./data/dgda-prices.json')return useDgda?new Response(fs.readFileSync(new URL('../data/dgda-prices.json',import.meta.url))):new Response('',{status:404});
+ if(url==='./data/price-reference.json')return new Response(fs.readFileSync(new URL('../data/price-reference.json',import.meta.url)));
  if(url==='./data/health-knowledge.json')return new Response(fs.readFileSync(new URL('../data/health-knowledge.json',import.meta.url)));
  assert.equal(url,'/api/guide','no external AI or medicine API from browser');
  const payload=JSON.parse(opts.body);aiCalls.push(payload);
@@ -49,9 +51,10 @@ win.Tesseract=Tesseract;win.fetch=fetchMock;
 const mockDB=mockSupabase(),sessionMap=new Map(),location=new URL('https://medco.test/');
 let ocrDeadline;
 const context={MEDCO_SUPABASE:{url:'https://fixture.supabase.co',publishableKey:'sb_publishable_fixture'},supabase:mockDB,sessionStorage:{getItem:k=>sessionMap.get(k)??null,setItem:(k,v)=>sessionMap.set(k,v),removeItem:k=>sessionMap.delete(k)},location,history:{replaceState(a,b,v){location.href=v;}},URLSearchParams,queueMicrotask,document:doc,window:win,localStorage:{getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)},console,setTimeout:(fn,ms)=>{if(ms===120000)ocrDeadline=fn;return 0},clearTimeout(){},setInterval:()=>0,clearInterval(){},navigator:{},URL,File:global.File,Blob:global.Blob,AbortController,AbortSignal,fetch:fetchMock,Tesseract,crypto:webcrypto,TextDecoder,TextEncoder,Uint8Array};
-const source=Array.from(html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)).at(-1)[1].replace('checkCatalog();\n    })();','globalThis.TEST={state,live,rx,enterApp,signOut,submitAuth,bootstrapAuth,refreshCloudCases,changeAuthMode,persist,navigate,submitCase,handoffFromHome,askGuide,setLang,searchLive,compareLive,renderRx,clearRx,checkCatalog,refreshLive,activeCase,createCase,tr,toggleGeminiGuide,loadRx,runOcr,acceptCamera,importCatalog,compareQuotes}; checkCatalog();\n    })();');
+const source=Array.from(html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)).at(-1)[1].replace('checkCatalog();\n    })();','globalThis.TEST={state,live,rx,enterApp,signOut,submitAuth,bootstrapAuth,refreshCloudCases,changeAuthMode,persist,navigate,submitCase,handoffFromHome,askGuide,setLang,searchLive,compareLive,renderRx,clearRx,checkCatalog,refreshLive,activeCase,createCase,tr,toggleGeminiGuide,loadRx,runOcr,acceptCamera,importCatalog}; checkCatalog();\n    })();');
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(new URL('../scripts/catalog.js',import.meta.url),'utf8'),context);
+vm.runInContext(fs.readFileSync(new URL('../scripts/prices.js',import.meta.url),'utf8'),context);
 vm.runInContext(fs.readFileSync(new URL('../scripts/cloud-accounts.js',import.meta.url),'utf8'),context);
 vm.runInContext(fs.readFileSync(new URL('../scripts/health-guide.js',import.meta.url),'utf8'),context);
 context.MedCoHealth=win.MedCoHealth;
@@ -100,13 +103,16 @@ await T.loadRx(new File(['fixture image bytes'],'sample.jpg',{type:'image/jpeg'}
 check($('rx-text').value.includes('নাপা')&&$('rx-detected').innerHTML.toLowerCase().includes('fexo'),'mocked bilingual OCR used locally');
 $('rx-query').value='186-0030-006';await T.searchLive();
 check(T.rx.items.length===1&&T.rx.items[0].dar==='186-0030-006','exact DAR lookup');
-$('rx-item').value='186-0030-006';$('rx-confirm').checked=true;T.compareLive();
-check(T.rx.review&&T.rx.results.length===0&&$('rx-record-detail').innerHTML.includes('No verified, comparable current price'),'no automatic price on reviewing product');
-check($('rx-record-detail').innerHTML.includes('https://dgda.gov.bd/'),'official verification link');
-$('rx-quote-candidate').value=T.rx.review.original.ref;$('rx-quote-a-price').value='120';$('rx-quote-a-units').value='10';$('rx-quote-b-price').value='45';$('rx-quote-b-units').value='5';$('rx-qty').value='10';T.compareQuotes();
-check(T.rx.results.length===0,'unconfirmed quote cannot generate savings');
-$('rx-quote-confirm').checked=true;T.compareQuotes();check(T.rx.results.length===1&&$('rx-results').innerHTML.includes('25%')&&$('rx-results').innerHTML.includes('৳30.00'),'confirmed user quote arithmetic');
-T.setLang('bn');check($('rx-results').innerHTML.includes('দাম B কম')&&$('rx-results').innerHTML.includes('Napa'),'Bangla UI retains exact official brand spelling');
+$('rx-item').value='186-0030-006';$('rx-item').events.change();
+check($('rx-auto-preview').innerHTML.includes('৳1.20')&&$('rx-auto-preview').innerHTML.includes('৳0.80')&&$('rx-auto-preview').innerHTML.includes('Pol'),'selected exact Napa record automatically displays source-backed comparison without price inputs');
+check($('rx-auto-preview').innerHTML.includes('https://www.arogga.com/product/')&&$('rx-auto-preview').innerHTML.includes('https://dgda.gov.bd/'),'price source and regulator links visible');
+T.compareLive();check(T.rx.results.length===0,'unconfirmed label cannot be added to comparison');
+$('rx-confirm').checked=true;$('rx-confirm').events.change();T.compareLive();check(T.rx.results.length===1&&$('rx-results').innerHTML.includes('৳0.40')&&$('rx-results').innerHTML.includes('33.33%'),'Napa reference difference calculated automatically');
+$('rx-query').value='186-0292-021';await T.searchLive();$('rx-item').value='186-0292-021';$('rx-item').events.change();
+check($('rx-auto-preview').innerHTML.includes('৳2.50')&&$('rx-auto-preview').innerHTML.includes('৳2.00')&&$('rx-auto-preview').innerHTML.includes('Delot'),'Momento and matching brand prices displayed automatically');
+$('rx-confirm').checked=true;$('rx-confirm').events.change();T.compareLive();check(T.rx.results.length===2&&$('rx-results').innerHTML.includes('20%'),'multiple prescription medicines retained with automatic comparison');
+T.setLang('bn');check($('rx-results').innerHTML.includes('প্রতি ট্যাবলেট')&&$('rx-results').innerHTML.includes('Napa'),'Bangla UI retains exact official brand spelling and price unit');
+check(!html.includes('id="rx-quote-a-price"')&&!html.includes('id="rx-quote-b-price"'),'manual price fields removed');
 $('rx-query').value='ফেক্সো ১২০ মি.গ্রা.';await T.searchLive();check(T.rx.items.some(m=>m.dar==='321-0430-021'),'Bangla aliases, digits, exact strength');
 for(const lang of ['en','bn']){T.setLang(lang);const missing=all.filter(e=>('data-i18n' in e.attrs)&&T.tr(e.attrs['data-i18n'])===e.attrs['data-i18n']);check(missing.length===0,lang+' localized UI keys: '+missing.map(e=>e.attrs['data-i18n']).join(','));}
 T.setLang('en');const prior=T.rx.items.length;await T.importCatalog(new File(['{"bad":true}'],'bad.json'));check(T.rx.items.length===prior,'invalid import preserves data');
@@ -115,7 +121,7 @@ $('rx-query').value=raw.medicines[0].dar;await T.searchLive();check(T.rx.items.l
 await T.checkCatalog();check(T.rx.items.length===0,'bundled catalogue restored');
 T.navigate('home');check(T.rx.results.length===0&&$('rx-text').value===''&&!T.rx.review,'private prescription text/quotes cleared on navigation');
 check(!JSON.stringify([...map]).includes('Fexo 120 mg'),'prescription info not persisted');
-check(requests.every(r=>['./data/medicines.json','./data/health-knowledge.json','/api/guide'].includes(r.url)),'only local registry and safe same-origin guide endpoint');
+check(requests.every(r=>['./data/medicines.json','./data/price-reference.json','./data/dgda-prices.json','./data/health-knowledge.json','/api/guide'].includes(r.url)),'only local registry and safe same-origin guide endpoint');
 console.log('All simulated frontend checks passed.');
 });
 
@@ -135,7 +141,7 @@ test('prescription search: multiple typed brands, separate lookup buttons, visib
  T.setLang('bn');check($('rx-search-suggestions').innerHTML.includes('খুঁজুন: momento'),'Bangla search recovery is localized');
  $('rx-search-suggestions').querySelectorAll('[data-rx-suggest]')[1].events.click();
  check(T.rx.total===2&&$('rx-records').querySelectorAll('[data-rx-record]').length===2&&$('rx-records').innerHTML.includes('Momento'),'Momento results visible, not auto-selected');
- check(!$('rx-confirm').checked&&!T.rx.review&&T.rx.results.length===0,'no automatic approval, price or substitution');
+ check(!$('rx-confirm').checked&&!T.rx.review&&T.rx.results.length===0,'no automatic confirmation or substitution');
  T.setLang('en');$('rx-query').value='gibberishbrandzz';$('rx-query').events.input();await T.searchLive();
  check($('rx-search-suggestions').classList.contains('hidden')&&$('rx-search-state').textContent.includes('No matching record'),'unknown brand still has accurate no-match feedback');
  T.navigate('home');check($('rx-records').classList.contains('hidden')&&$('rx-search-suggestions').classList.contains('hidden'),'search results cleared on leaving the prescription page');
@@ -154,7 +160,7 @@ test('photo upload: automatic OCR, feedback, retry and cancellation preserve rev
  check($('rx-filename').textContent==='test-photo.png'&&$('rx-status').textContent.includes('Reading your photo')&&$('rx-progress').value===42&&!$('rx-progress').classList.contains('hidden'),'file name, reading state and progress visible');
  finish({data:{text:'Napa\nMomento'}});await upload;
  check(!T.rx.busy&&$('rx-text').value==='Napa\nMomento'&&$('rx-status').textContent.includes('Text extracted')&&$('rx-detected').innerHTML.includes('Search: momento'),'automatic extraction makes both individual search actions visible');
- check(!$('rx-confirm').checked&&!T.rx.review&&T.rx.results.length===0,'OCR never confirms a medicine or generates an automatic price');
+ check(!$('rx-confirm').checked&&!T.rx.review&&T.rx.results.length===0,'OCR never confirms a medicine or invents a price');
  ocrRecognize=async()=>{throw Error('simulated OCR failure');};await $('rx-ocr').events.click();
  check($('rx-status').textContent.includes('Could not finish')&&$('rx-ocr').textContent==='Retry photo reading'&&!$('rx-ocr').disabled,'OCR error provides working retry');
  ocrRecognize=async()=>({data:{text:'   '}});await $('rx-ocr').events.click();
@@ -215,3 +221,13 @@ test('cloud accounts: confirmation, account separation and history across sign-i
  $('login-motion').events.click();check($('login-photo-pane').classList.contains('motion-paused'),'photo animation can be paused');
  T.setLang('bn');check($('auth-mode-create').textContent==='অ্যাকাউন্ট তৈরি করুন','Bangla account screen');
 });
+
+ test('DGDA source unit price, pack sizes and Bangla label render on exact selected record',async()=>{
+ useDgda=true;T.setLang('en');T.navigate('prescriptions');await T.checkCatalog();
+ $('rx-query').value='186-0025-006';await T.searchLive();$('rx-item').value='186-0025-006';$('rx-item').events.change();
+ const preview=$('rx-auto-preview').innerHTML;
+ check(preview.includes('৳35.00')&&preview.includes('৳50.00')&&preview.includes('60 ml in Bottle')&&preview.includes('100 ml in Bottle'),'separate DGDA pack observations without invented package totals');
+ check(preview.includes('http://180.211.137.202:9310/Allopathic/?Medicine_Price_Detail'),'direct source link');
+ T.setLang('bn');check($('rx-auto-preview').innerHTML.includes('সূত্রে উল্লেখিত প্রতি একক'),'Bangla DGDA price-unit label');
+ useDgda=false;T.setLang('en');await T.checkCatalog();T.navigate('home');
+ });

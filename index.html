@@ -373,10 +373,10 @@
     .med-field:focus { outline:2px solid #C86D3B;outline-offset:1px; }
     .med-tool[aria-pressed="true"] { color:#8E352E;border-color:#8E352E;background:#fff0eb; }
     #guide-page-thread,#guide-drawer-thread { white-space:pre-wrap; }
-    #rx-results .rx-table { overflow-x:auto; }
-    #rx-results table { width:100%;border-collapse:collapse;text-align:left;font-size:.8rem; }
-    #rx-results th,#rx-results td { padding:.7rem .4rem;border-bottom:1px solid rgba(28,25,21,.12);vertical-align:top; }
-    @media print { #med-camera-modal,#view-prescriptions form,#rx-preview,#rx-text,#rx-status,#rx-detected,#view-prescriptions > .grid {display:none!important;} #rx-results .rx-table {overflow:visible;} #rx-results article {break-inside:avoid;} }
+    #rx-auto-preview .rx-table,#rx-results .rx-table { overflow-x:auto; }
+    #rx-auto-preview table,#rx-results table { width:100%;border-collapse:collapse;text-align:left;font-size:.8rem; }
+    #rx-auto-preview th,#rx-auto-preview td,#rx-results th,#rx-results td { padding:.7rem .4rem;border-bottom:1px solid rgba(28,25,21,.12);vertical-align:top; }
+    @media print { #med-camera-modal,#view-prescriptions form,#rx-preview,#rx-text,#rx-status,#rx-detected,#view-prescriptions > .grid {display:none!important;} #rx-auto-preview .rx-table,#rx-results .rx-table {overflow:visible;} #rx-results article {break-inside:avoid;} }
     .med-tool:disabled,.med-primary:disabled,button:disabled {opacity:.55;cursor:not-allowed;}
     #guide-drawer {max-height:calc(100dvh - 88px);overflow-y:auto;}
 
@@ -971,24 +971,7 @@
               <label class="flex gap-2 items-start text-sm text-ink leading-relaxed"><input type="checkbox" id="rx-confirm" required class="mt-1 accent-[#B85D30]"><span data-i18n="rxConfirm"></span></label>
               <button id="rx-compare-btn" class="med-primary w-full" type="submit" data-i18n="rxCompare" disabled></button><p id="rx-compare-state" class="text-xs text-sage" role="status" aria-live="polite"></p>
             </form>
-            <form id="rx-quote-form" class="mt-5 pt-4 border-t hr-ink space-y-3 no-print hidden">
-              <div id="rx-record-detail" class="rounded-lg bg-white/55 p-3 border border-ink/10 text-sm"></div>
-              <h3 class="font-editorial text-lg font-semibold text-ink" data-i18n="rxQuoteHeading"></h3><p class="text-xs leading-relaxed text-stonewarm" data-i18n="rxQuoteIntro"></p>
-              <label for="rx-quote-candidate" class="block text-xs font-semibold" data-i18n="rxQuoteChoose"></label><select class="med-field" id="rx-quote-candidate" required></select><p id="rx-quote-selected" class="text-xs text-stonewarm"></p>
-              <div class="grid gap-3 sm:grid-cols-2">
-                <fieldset class="min-w-0 border border-ink/15 rounded-lg p-3"><legend class="text-xs font-semibold" data-i18n="rxQuoteA"></legend>
-                  <label for="rx-quote-a-price" class="block text-xs mb-1" data-i18n="rxPackPrice"></label><input id="rx-quote-a-price" class="med-field" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" required>
-                  <label for="rx-quote-a-units" class="block text-xs mt-2 mb-1" data-i18n="rxPackUnits"></label><input id="rx-quote-a-units" class="med-field" type="number" min="1" max="10000" step="1" value="1" required>
-                </fieldset>
-                <fieldset class="min-w-0 border border-ink/15 rounded-lg p-3"><legend class="text-xs font-semibold" data-i18n="rxQuoteB"></legend>
-                  <label for="rx-quote-b-price" class="block text-xs mb-1" data-i18n="rxPackPrice"></label><input id="rx-quote-b-price" class="med-field" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" required>
-                  <label for="rx-quote-b-units" class="block text-xs mt-2 mb-1" data-i18n="rxPackUnits"></label><input id="rx-quote-b-units" class="med-field" type="number" min="1" max="10000" step="1" value="1" required>
-                </fieldset>
-              </div>
-              <label for="rx-qty" class="block text-xs font-semibold" data-i18n="rxQty"></label><input id="rx-qty" type="number" class="med-field" min="1" max="10000" step="1" value="1" required>
-              <label class="flex gap-2 items-start text-xs leading-relaxed"><input type="checkbox" id="rx-quote-confirm" required class="mt-1 accent-[#B85D30]"><span data-i18n="rxQuoteConfirm"></span></label>
-              <button type="submit" class="med-primary w-full" data-i18n="rxQuoteCompare"></button>
-            </form>
+            <div id="rx-auto-preview" class="mt-4 hidden no-print"></div>
             <div class="mt-5 pt-4 border-t hr-ink"><p class="text-sm font-semibold text-ink" data-i18n="rxNotListed"></p><p class="text-xs text-stonewarm mt-1" data-i18n="rxExternalNote"></p><a href="https://dgda.gov.bd/" target="_blank" rel="noopener noreferrer" class="text-amberdark text-sm font-semibold inline-block mt-2" data-i18n="rxExternal"></a></div>
           </div>
         </div>
@@ -1048,6 +1031,7 @@
        APPLICATION SCRIPT
        ================================================================ -->
   <script src="./scripts/catalog.js"></script>
+  <script src="./scripts/prices.js"></script>
   <script src="./scripts/health-guide.js"></script>
   <script src="./scripts/cloud-config.js"></script>
   <script src="./vendor/supabase-2.121.0.js"></script>
@@ -1911,7 +1895,7 @@
         state.sampleSearch='';state.sampleFilter='all';state.casesTab='my-case';state.aboutTab='about-medco';
         ['home-problem-input','case-composer-input','guide-page-input','guide-drawer-input','home-doc-input','case-doc-input','med-camera-native','sample-search'].forEach(id=>$(id).value='');
         ['case-thread','case-quick-chips','case-list','guide-page-thread','guide-drawer-thread'].forEach(id=>$(id).innerHTML='');
-        ['active-case-title','active-case-date','active-case-status','composer-att-name','header-user-chip','toast','rx-quote-selected'].forEach(id=>$(id).textContent='');
+        ['active-case-title','active-case-date','active-case-status','composer-att-name','header-user-chip','toast'].forEach(id=>$(id).textContent='');
         $('composer-att-thumb').removeAttribute('src');
         ['composer-att-bar','composer-att-thumb','case-quick-chips','guide-drawer','toast','btn-print-case','btn-generate-now','auth-save-warning'].forEach(id=>$(id).classList.add('hidden'));
         $('case-count').textContent='0';saveFailed=false;saveIssue='';syncKey='';
@@ -2406,23 +2390,45 @@
       const medicineLabel=m=>[m.brand,m.strength,m.form,m.manufacturer,m.dar].join(' · ');
       const medDetails=m=>'<strong>'+esc(m.brand)+'</strong><div class="text-xs text-stonewarm">'+esc([m.generic,m.strength,m.form,m.manufacturer].join(' · '))+'</div><div class="text-xs text-stonewarm">DAR: '+esc(m.dar)+'</div><div class="text-xs text-amberdark">'+esc(tr(m.imported?'rxImportedLabel':'rxRegistryLabel'))+'</div>';
       const sourceLinks=()=>'<a class="text-xs text-amberdark underline" target="_blank" rel="noopener noreferrer" href="https://dgda.gov.bd/">'+esc(tr('rxVerifyDGDA'))+'</a> · <a class="text-xs text-amberdark underline" target="_blank" rel="noopener noreferrer" href="https://github.com/sabsar42/Bangladesh-Medicine-Data-Analysis/blob/5b63b46b5c6beaa32168b72fb71468e67dfb161f/datasets/allopathic.json">'+esc(tr('rxRegistrySource'))+'</a>';
-      function invalidateReview(){
-        rx.review=null;$('rx-quote-confirm').checked=false;$('rx-quote-candidate').value='';
-        $('rx-quote-a-price').value='';$('rx-quote-b-price').value='';$('rx-quote-a-units').value='1';$('rx-quote-b-units').value='1';$('rx-qty').value='1';
-      }
+      function invalidateReview(){rx.review=null;}
       function clearLiveRx(){
         rx.searchToken++;rx.searchBusy=rx.compareBusy=false;rx.items=[];rx.results=[];rx.query='';rx.nextOffset=null;rx.total=null;rx.searchError=rx.compareError='';
         $('rx-query').value='';$('rx-item').value='';$('rx-confirm').checked=false;invalidateReview();
       }
-      function renderReview(){
-        const r=rx.review,box=$('rx-quote-form');
-        box.classList.toggle('hidden',!r);
-        if(!r){$('rx-record-detail').innerHTML='';return;}
-        $('rx-record-detail').innerHTML=medDetails(r.original)+'<p class="mt-2 text-xs text-stonewarm">'+esc(tr('rxNoVerifiedPrice'))+'</p><p class="mt-2 text-xs text-stonewarm">'+esc(r.restricted?tr('rxRestricted'):r.total?tr('rxMatches')+': '+num(r.candidates.length)+' / '+num(r.total):tr('rxNoMatches'))+'</p><div class="mt-2">'+(r.original.imported?'<a class="text-xs text-amberdark underline" target="_blank" rel="noopener noreferrer" href="https://dgda.gov.bd/">'+esc(tr('rxVerifyDGDA'))+'</a>':sourceLinks())+'</div>';
-        const old=$('rx-quote-candidate').value;
-        $('rx-quote-candidate').innerHTML='<option value="'+esc(r.original.ref)+'">'+esc(tr('rxSameProduct'))+'</option>'+r.candidates.map(m=>'<option value="'+esc(m.ref)+'">'+esc(medicineLabel(m))+'</option>').join('');
-        $('rx-quote-candidate').value=[r.original,...r.candidates].some(m=>m.ref===old)?old:r.original.ref;
-        $('rx-quote-selected').textContent=medicineLabel([r.original,...r.candidates].find(m=>m.ref===$('rx-quote-candidate').value)||r.original);
+      function priceSource(p){
+        if(p.type==='dgda')return '<a class="text-xs text-amberdark underline" target="_blank" rel="noopener noreferrer" href="'+esc(p.sourceUrl)+'">'+esc(tr('rxDGDAReference'))+'</a> <span class="text-xs text-stonewarm">· '+esc(p.checkedDate)+'</span>'+(p.sourceManufacturer!==p.medicine.manufacturer?'<div class="text-xs text-stonewarm">'+esc(tr('rxDGDACompany')+': '+p.sourceManufacturer)+'</div>':'');
+        return '<a class="text-xs text-amberdark underline" target="_blank" rel="noopener noreferrer" href="'+esc(p.sourceUrl)+'">'+esc(tr('rxPriceSource'))+'</a> <span class="text-xs text-stonewarm">· '+esc(p.checkedDate+' · '+tr(p.snapshot==='cached'?'rxPriceCached':'rxPriceRecent'))+'</span>';
+      }
+      function priceCell(p){
+        if(p?.type==='dgda')return p.variants.map(v=>'<div class="mb-1"><strong class="text-ink">'+esc(money(v.unitPrice))+'</strong> <span class="text-xs text-stonewarm">'+esc(tr('rxDGDAPerUnit'))+'</span><div class="text-xs">'+esc(v.pack)+'</div></div>').join('')+priceSource(p);
+        return p?'<strong class="block text-ink">'+esc(money(p.unitPrice))+'</strong><span class="text-xs text-stonewarm">'+esc(tr('rxPerTablet'))+'</span><div class="text-xs mt-1">'+esc(money(p.packPrice)+' / '+num(p.packUnits)+' '+tr('rxTablets'))+'</div>'+priceSource(p):'<span class="text-xs text-stonewarm">'+esc(tr('rxPriceMissing'))+'</span>';
+      }
+      function priceCard(r,removeIndex){
+        const original=r.reference;
+        let html='<article class="rounded-xl border border-ink/15 bg-white/70 p-4"><div class="flex flex-wrap justify-between gap-2 items-start"><div><p class="text-xs text-sage font-semibold">'+esc(tr('rxOriginalProduct'))+'</p><h3 class="mt-1 text-lg font-semibold">'+esc(r.original.brand+' · '+r.original.strength)+'</h3><div class="text-xs text-stonewarm">'+esc([r.original.generic,r.original.form,r.original.manufacturer,'DAR: '+r.original.dar].join(' · '))+'</div></div>'+(typeof removeIndex==='number'?'<button type="button" class="med-tool no-print" data-rx-remove="'+removeIndex+'">'+esc(tr('rxRemove'))+'</button>':'')+'</div>';
+        html+='<div class="mt-3 rounded-lg bg-sage/10 p-3">'+priceCell(original)+'</div>';
+        if(r.restricted)html+='<p class="mt-3 text-sm">'+esc(tr('rxPriceRestricted'))+'</p>';
+        else{
+          html+='<h4 class="mt-4 font-semibold text-sm">'+esc(tr('rxOtherBrands'))+'</h4>';
+          if(r.priced.length){
+            html+='<p class="text-xs mt-1 text-stonewarm">'+esc(tr('rxPriceMatching'))+'</p><div class="rx-table mt-2 overflow-x-auto"><table><thead><tr><th>'+esc(tr('rxBrand'))+'</th><th>'+esc(tr('rxRefPrice'))+'</th><th>'+esc(tr('rxPriceDifference'))+'</th></tr></thead><tbody>';
+            for(const p of r.priced){
+              const diff=p.difference;
+              const label=diff===null?tr('rxPriceNoDifference'):diff>0.0001?money(diff)+' '+tr('rxLess')+' ('+num(p.percent)+'%)':diff<-.0001?money(-diff)+' '+tr('rxMore'):tr('rxSamePrice');
+              html+='<tr><td>'+medDetails(p.medicine)+'</td><td>'+priceCell(p)+'</td><td class="text-xs '+(diff>0.0001?'text-sage font-semibold':'text-stonewarm')+'">'+esc(label)+(p.comparisonPack?'<div class="text-xs font-normal">'+esc(p.comparisonPack)+'</div>':'')+'</td></tr>';
+            }
+            html+='</tbody></table></div>';
+            if(original&&r.priced.some(p=>p.difference!==null)&&!r.priced.some(p=>p.difference>0.0001))html+='<p class="text-xs mt-2">'+esc(tr('rxNoCheaper'))+'</p>';
+          }else html+='<p class="mt-2 text-sm">'+esc(tr('rxNoPricedMatches'))+'</p>';
+          if(r.unpriced.length)html+='<details class="mt-3 border-t border-ink/10 pt-2"><summary class="text-xs font-semibold cursor-pointer">'+esc(tr('rxUnpriced')+' ('+num(r.unpriced.length)+')')+'</summary><div class="space-y-2 mt-2">'+r.unpriced.map(m=>'<div class="text-xs">'+medDetails(m)+' · '+esc(tr('rxPriceMissing'))+'</div>').join('')+'</div></details>';
+        }
+        return html+'<p class="mt-4 text-xs text-stonewarm">'+esc(tr('rxPriceWarning'))+'</p><div class="mt-2">'+sourceLinks()+'</div></article>';
+      }
+      function getPriceReview(ref){return MedCoPrices.compare(catalog,priceCatalog,ref);}
+      function renderReview(selected){
+        const box=$('rx-auto-preview');
+        box.classList.toggle('hidden',!selected||rx.results.some(r=>r.ref===selected?.ref));
+        box.innerHTML=selected&&!rx.results.some(r=>r.ref===selected.ref)?priceCard(getPriceReview(selected.ref)):''; 
       }
       function hintButtons(hits,attribute){
         return '<div class="flex flex-wrap gap-2 mt-2">'+hits.map((h,i)=>'<button type="button" '+attribute+'="'+i+'" class="med-tool">'+esc(tr('rxLookUp')+': '+h.label)+'</button>').join('')+'</div>';
@@ -2456,14 +2462,11 @@
         $('rx-compare-state').textContent=rx.compareError?tr(rx.compareError):'';
         $('rx-item').disabled=rx.searchBusy||!rx.items.length;
         $('rx-search').disabled=rx.searchBusy||!live.medicine;
-        $('rx-compare-btn').disabled=rx.searchBusy||!live.medicine||!selected;
-        renderReview();
+        $('rx-compare-btn').disabled=rx.searchBusy||!live.medicine||!selected||!$('rx-confirm').checked;
+        renderReview(selected);
         const out=$('rx-results');
         if(!rx.results.length){out.innerHTML='<p class="text-sm text-stonewarm py-5">'+esc(tr('rxEmpty'))+'</p>';return;}
-        out.innerHTML=rx.results.map((r,i)=>{
-          const {a,b,q}=r;
-          return '<article class="rounded-xl border border-ink/15 bg-white/60 p-4"><div class="flex flex-wrap justify-between gap-3"><div><div class="text-xs text-amberdark font-semibold">'+esc(tr('rxQuoteLabel'))+'</div><h3 class="font-semibold mt-1">'+esc(tr('rxQuoteTitle'))+'</h3><p class="text-xs mt-1">'+esc(tr('rxQty')+': '+num(q.quantity))+'</p></div><button data-rx-remove="'+i+'" type="button" class="med-tool no-print">'+esc(tr('rxRemove'))+'</button></div><div class="rx-table mt-3"><table><thead><tr><th>'+esc(tr('rxBrand'))+'</th><th>'+esc(tr('rxUnit'))+'</th><th>'+esc(tr('rxTotal'))+'</th></tr></thead><tbody><tr><td><div class="text-xs font-semibold mb-1">'+esc(tr('rxQuoteA'))+'</div>'+medDetails(a)+'</td><td>'+esc(money(q.unitA))+'</td><td>'+esc(money(q.totalA))+'</td></tr><tr><td><div class="text-xs font-semibold mb-1">'+esc(tr('rxQuoteB'))+'</div>'+medDetails(b)+'</td><td>'+esc(money(q.unitB))+'</td><td>'+esc(money(q.totalB))+'</td></tr></tbody></table></div><div class="mt-3 rounded-lg bg-sage/10 p-3 text-sm font-semibold">'+esc(q.difference>0.004?tr('rxSave')+': '+money(q.difference)+' ('+num(q.percent)+'%)':q.difference<-.004?tr('rxHigher')+': '+money(-q.difference):tr('rxEqual'))+'</div><p class="mt-3 text-xs text-stonewarm">'+esc(tr('rxVerify'))+'</p></article>';
-        }).join('');
+        out.innerHTML=rx.results.map((r,i)=>priceCard(getPriceReview(r.ref),i)).join('');
         out.querySelectorAll('[data-rx-remove]').forEach(b=>b.addEventListener('click',()=>{rx.results.splice(Number(b.dataset.rxRemove),1);renderRx();}));
       }
       function renderDetected(){
@@ -2498,30 +2501,15 @@
       function compareLive(){
         const selected=rx.items.find(m=>m.ref===$('rx-item').value);
         if(!selected||!$('rx-confirm').checked){toast(tr('rxNeedSelect'));return;}
-        try{invalidateReview();rx.review=MedCoCatalog.review(catalog,selected.ref);rx.compareError='';}
+        try{rx.review=getPriceReview(selected.ref);rx.compareError='';if(!rx.results.some(r=>r.ref===selected.ref))rx.results.unshift({ref:selected.ref});}
         catch{rx.compareError='rxError';}
-        renderRx();
-      }
-      function compareQuotes(){
-        const r=rx.review;
-        if(!r||!$('rx-quote-confirm').checked||!$('rx-confirm').checked){toast(tr('rxNeedQuoteConfirm'));return;}
-        const b=[r.original,...r.candidates].find(m=>m.ref===$('rx-quote-candidate').value);
-        if(!b){toast(tr('rxNeedQuoteConfirm'));return;}
-        try{
-          const q=MedCoCatalog.quote({aPrice:bnDigits($('rx-quote-a-price').value),aUnits:$('rx-quote-a-units').value,bPrice:bnDigits($('rx-quote-b-price').value),bUnits:$('rx-quote-b-units').value,quantity:$('rx-qty').value});
-          rx.results.unshift({a:r.original,b,q});$('rx-quote-confirm').checked=false;rx.compareError='';
-          $('rx-results').scrollIntoView({behavior:'smooth',block:'nearest'});
-        }catch{rx.compareError='rxQuoteInvalid';toast(tr('rxQuoteInvalid'));}
-        renderRx();
+        renderRx();$('rx-results').scrollIntoView({behavior:'smooth',block:'nearest'});
       }
       $('rx-search').addEventListener('click',()=>searchLive(false));
       $('rx-search-more').addEventListener('click',()=>searchLive(true));
       $('rx-query').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchLive(false);}});
       $('rx-query').addEventListener('input',()=>{if($('rx-query').value.trim()!==rx.query){rx.nextOffset=null;rx.items=[];rx.total=null;rx.searchError=rx.compareError='';$('rx-confirm').checked=false;invalidateReview();renderRx();}});
-      $('rx-quote-form').addEventListener('submit',e=>{e.preventDefault();compareQuotes();});
-      $('rx-quote-candidate').addEventListener('change',()=>{$('rx-quote-confirm').checked=false;$('rx-quote-b-price').value='';$('rx-quote-b-units').value='1';renderReview();});
-      ['rx-quote-a-price','rx-quote-a-units','rx-quote-b-price','rx-quote-b-units','rx-qty'].forEach(id=>$(id).addEventListener('input',()=>{$('rx-quote-confirm').checked=false;}));
-      $('rx-confirm').addEventListener('change',()=>{if(!$('rx-confirm').checked){invalidateReview();renderRx();}});
+      $('rx-confirm').addEventListener('change',()=>{if(!$('rx-confirm').checked)invalidateReview();renderRx();});
       function renderRxStatus(){
         const status=$('rx-status'),name=$('rx-filename'),bar=$('rx-progress'),retry=$('rx-ocr'),stop=$('rx-ocr-stop');
         status.textContent=tr(rx.status||'rxIdle');
@@ -2733,7 +2721,7 @@
           respond(en.redFlags+' '+en.consensus,bn.redFlags+' '+bn.consensus);return;
         }
         if(/price|cost|cheaper|taka|generic|alternative|দাম|সাশ্রয়|সাশ্রয়|সস্তা|বিকল্প/.test(t)){
-          respond('Open Prescription savings to verify an existing prescription against the register and compare pharmacist-confirmed quotes. Do not change your medicine yourself.','বিদ্যমান প্রেসক্রিপশন তালিকায় যাচাই ও ফার্মাসিস্ট-যাচাই করা দাম তুলনা করতে প্রেসক্রিপশনে সাশ্রয় খুলুন। নিজে ওষুধ বদলাবেন না।','prescriptions');
+          respond('Open Prescription savings to verify an existing prescription against the register and compare available reference prices. Do not change your medicine yourself.','বিদ্যমান প্রেসক্রিপশন যাচাই ও পাওয়া রেফারেন্স দাম তুলনা করতে প্রেসক্রিপশনে সাশ্রয় খুলুন। নিজে ওষুধ বদলাবেন না।','prescriptions');
         }else if(/food|eat|drink|hydration|exercise|rest|self.care|খাবার|পানি|তরল|ব্যায়াম|ব্যায়াম|বিশ্রাম/.test(t)){
           respond('General educational information, not individualized treatment: '+en.lifestyle,'সাধারণ শিক্ষামূলক তথ্য, ব্যক্তিগত চিকিৎসা নয়: '+bn.lifestyle);
         }else if(/doctor|specialist|appointment|prepar|চিকিৎসক|ডাক্তার|বিশেষজ্ঞ|প্রস্তুতি/.test(t)){
@@ -2743,7 +2731,7 @@
         }else if(/medicine|drug|dose|tablet|antibiotic|ওষুধ|ডোজ|ট্যাবলেট|অ্যান্টিবায়োটিক/.test(t)){
           respond(en.meds,bn.meds);
         }else{
-          respond('I can explain the sources, general self-care information, how to prepare for a clinician, or prescription quote comparison. For a new symptom, start a new case; do not rely on an earlier brief if symptoms changed.','সূত্র, সাধারণ স্ব-যত্ন তথ্য, চিকিৎসকের জন্য প্রস্তুতি বা প্রেসক্রিপশনের দাম তুলনা ব্যাখ্যা করতে পারি। নতুন উপসর্গের জন্য নতুন কেস শুরু করুন; উপসর্গ বদলালে আগের নির্দেশনার ওপর নির্ভর করবেন না।');
+          respond('I can explain the sources, general self-care information, how to prepare for a clinician, or prescription reference-price comparison. For a new symptom, start a new case; do not rely on an earlier brief if symptoms changed.','সূত্র, সাধারণ স্ব-যত্ন তথ্য, চিকিৎসকের জন্য প্রস্তুতি বা প্রেসক্রিপশনের দাম তুলনা ব্যাখ্যা করতে পারি। নতুন উপসর্গের জন্য নতুন কেস শুরু করুন; উপসর্গ বদলালে আগের নির্দেশনার ওপর নির্ভর করবেন না।');
         }
       }
       function runLocalCase(forceBrief=false){
@@ -2795,10 +2783,10 @@
       function getGuideReply(q){
         const t=q.toLowerCase(),step=/^(next|then|done|what next|পরের ধাপ|এরপর|হয়েছে|হয়েছে)[?!. ]*$/.test(t.trim());
         if(urgentText(q))return guideReply('Your message may describe an emergency. Do not continue chatting; call 999 in Bangladesh or seek emergency care now.','আপনার বার্তায় জরুরি লক্ষণ থাকতে পারে। চ্যাট চালিয়ে না গিয়ে বাংলাদেশে ৯৯৯-এ কল করুন বা জরুরি চিকিৎসা নিন।');
-        if(step&&guideContext==='rx'){return guideReply('Next: open Prescription savings → read or type the names → select the exact DAR and product → confirm → enter two pharmacist-checked quotes → calculate. Ask a pharmacist before changing anything.','পরের ধাপ: প্রেসক্রিপশনে সাশ্রয় → নাম পড়ুন বা লিখুন → সঠিক DAR ও পণ্য বাছুন → যাচাই করুন → ফার্মাসিস্ট-যাচাই করা দাম দিন → হিসাব করুন। বদলের আগে ফার্মাসিস্টকে জিজ্ঞেস করুন।','prescriptions','Continue comparison →','তুলনা চালিয়ে যান →');}
+        if(step&&guideContext==='rx'){return guideReply('Next: open Prescription savings → read or type the names → select the exact DAR and product → see the available reference prices → confirm and add to comparison. Ask a pharmacist before changing anything.','পরের ধাপ: প্রেসক্রিপশনে সাশ্রয় → নাম পড়ুন বা লিখুন → সঠিক DAR ও পণ্য বাছুন → পাওয়া রেফারেন্স দাম দেখুন → পরিচয় যাচাই করে তুলনায় যোগ করুন। বদলের আগে ফার্মাসিস্টকে জিজ্ঞেস করুন।','prescriptions','Continue comparison →','তুলনা চালিয়ে যান →');}
         if(step&&guideContext==='case')return guideReply('Next: in My Case, answer the current question, press Send, and follow the remaining questions. You can print the preliminary guidance when it is ready.','পরের ধাপ: আমার কেসে বর্তমান প্রশ্নের উত্তর দিয়ে পাঠান। বাকি প্রশ্নের উত্তর দিন, নির্দেশনা তৈরি হলে প্রিন্ট করতে পারবেন।','my-case','Continue My Case →','আমার কেস চালিয়ে যান →');
         if(/price|cost|cheaper|cheap|saving|generic|alternative|prescription|প্রেসক্রিপশন|দাম|সস্তা|সাশ্রয়|সাশ্রয়|জেনেরিক/.test(t)){
-          guideContext='rx';return guideReply('1. Open Prescription savings.\n2. Upload a photo or tap Camera.\n3. Review the text, search the medicine or DAR and verify the exact listing.\n4. Enter two pharmacist-confirmed pack prices and unit counts.','১. প্রেসক্রিপশনে সাশ্রয় খুলুন।\n২. ছবি আপলোড করুন বা ক্যামেরা চাপুন।\n৩. লেখা দেখে স্থানীয় তালিকায় ওষুধ বা DAR খুঁজে সঠিক তালিকা যাচাই করুন।\n৪. ফার্মাসিস্ট-যাচাই করা দুটি প্যাকের দাম ও একক দিন।','prescriptions','Open Prescription savings →','প্রেসক্রিপশনে সাশ্রয় খুলুন →');
+          guideContext='rx';return guideReply('1. Open Prescription savings.\n2. Upload a photo or tap Camera.\n3. Review the text, search the medicine or DAR and verify the exact listing.\n4. View listed reference prices automatically; confirm the exact label and add to comparison.','১. প্রেসক্রিপশনে সাশ্রয় খুলুন।\n২. ছবি আপলোড করুন বা ক্যামেরা চাপুন।\n৩. লেখা দেখে স্থানীয় তালিকায় ওষুধ বা DAR খুঁজে সঠিক তালিকা যাচাই করুন।\n৪. রেফারেন্স দাম দেখুন; লেবেল যাচাই করে তুলনায় যোগ করুন।','prescriptions','Open Prescription savings →','প্রেসক্রিপশনে সাশ্রয় খুলুন →');
         }
         if(/mic|voice|speak|speech|বলতে|বলব|মাইক|ভয়েস|ভয়েস/.test(t)){guideContext='case';return guideReply('1. Go to My Case or Home.\n2. Tap Speak and allow microphone access if you agree to voice processing.\n3. Speak in the selected language, review the transcript, then Send.','১. আমার কেস বা হোম খুলুন।\n২. বলুন চাপুন, ভয়েস প্রক্রিয়াকরণে সম্মত হলে মাইক্রোফোনের অনুমতি দিন।\n৩. নির্বাচিত ভাষায় বলুন, লেখা দেখে পাঠান।','my-case','Open My Case →','আমার কেস খুলুন →');}
         if(/camera|photo|picture|upload|report|file|document|ছবি|ক্যামেরা|রিপোর্ট|আপলোড|ফাইল/.test(t)){guideContext='case';return guideReply('1. Open My Case.\n2. Tap Camera or Attach file and select a clear document image.\n3. Describe your concern before sending. The case chat cannot interpret the image medically; prescription text recognition is in Prescription savings.','১. আমার কেস খুলুন।\n২. ক্যামেরা বা ফাইল যুক্ত করুন চাপুন, স্পষ্ট ছবি বেছে নিন।\n৩. পাঠানোর আগে সমস্যাটি লিখুন। এই চ্যাট ছবি চিকিৎসাগতভাবে ব্যাখ্যা করে না; প্রেসক্রিপশনের লেখা পড়ার সুবিধা সাশ্রয় বিভাগে আছে।','my-case','Open My Case →','আমার কেস খুলুন →');}
@@ -2828,7 +2816,7 @@
 
       // ---------- KEY-FREE CLIENT ----------
       Object.assign(I18N.en,{
-        homeDesc:'Describe symptoms by speaking or typing, attach a report, and answer focused questions. Search the DGDA-derived medicine registry and compare pharmacist-confirmed quotes.',
+        homeDesc:'Describe symptoms by speaking or typing, attach a report, and answer focused questions. Search the DGDA-derived medicine registry and compare available reference prices.',
         guideSub:'Get step-by-step help using Med&Co. Gemini can organize app navigation steps; the guided symptom intake is separate.',
         guideWelcome:'Hello! Describe your concern or ask about voice, camera, prescription savings, sample cases, or language.',
         rxIntro:'Upload or photograph a prescription, review its text and search a small, expandable Bangladesh medicine price catalogue, without API keys.',
@@ -2876,7 +2864,7 @@
         aiClear:'এই ব্রাউজারের সংরক্ষিত কেস মুছুন',aiClearConfirm:'এই ব্রাউজারের সব স্থানীয় কেস মুছে ফেলবেন? এটি ফেরানো যাবে না।'
       });
       Object.assign(I18N.en,{
-        homeDesc:'Describe symptoms by speaking or typing, attach a report, and answer focused questions. Search the DGDA-derived medicine registry and compare pharmacist-confirmed quotes.',
+        homeDesc:'Describe symptoms by speaking or typing, attach a report, and answer focused questions. Search the DGDA-derived medicine registry and compare available reference prices.',
         rxHome:'Scan a prescription, look up a registration record, and compare confirmed pharmacy quotes.',
         rxTitle:'Prescription verification & price quotes',rxIntro:'Search thousands of human-use medicine records from a DGDA-derived research JSON. Verify the exact DAR registration number and product label before comparing any pharmacy quotes.',
         rxSafe:'Historical registration data is not proof of current approval, release type, availability, bioequivalence or suitability. The app does not recommend substitutes or generate drug prices. A registered pharmacist or prescriber must confirm products and any change to treatment.',
@@ -2941,15 +2929,51 @@
         rxNeedSelect:'সঠিক নিবন্ধন তালিকা আগে বাছুন ও যাচাই করুন।',rxError:'নিবন্ধন তালিকা পাওয়া যায়নি বা ভুল। আবার চেষ্টা করুন বা সঠিক তালিকা আমদানি করুন।',rxTextNotice:'প্রেসক্রিপশনের ছবি, OCR-এর লেখা, অনুসন্ধান ও দাম এই ব্রাউজারের সেশনেই থাকে। ওষুধের তথ্য AI-তৈরি দাম নয়।',
         meth2D:'স্থানীয় DGDA-উৎসের নিবন্ধন তালিকা পুরনো গবেষণার তথ্য; অস্পষ্ট পরিচয় বাদ দেওয়া হয়েছে, তবে লাইভ স্বাধীন যাচাই নয়। প্যাকের একক অজানা বলে স্বয়ংক্রিয় দাম তুলনা বন্ধ। ফার্মাসিস্ট-যাচাই করা দাম তুলনা করুন। নমুনার নির্দেশনা শিক্ষামূলক উদাহরণ; স্বাধীন ক্লিনিক্যাল যাচাই নয়।',
       });
+      Object.assign(I18N.en,{
+        homeDesc:'Describe symptoms, attach reports, and answer focused questions. Check medicine labels and compare available reference prices in Bangladesh.',
+        rxHome:'Scan a prescription, review medicine names and compare available reference prices automatically.',rxTitle:'Prescription savings',rxIntro:'Upload a prescription or type medicine names. Select each exact strength and form to see the original product price and other matching brand prices when available.',
+        rxSafe:'Reference prices are not live or guaranteed. Matching labels are not evidence of bioequivalence, the same release or route, current registration, stock or suitability. Ask a pharmacist or prescriber before changing any medicine.',
+        rxConfirmTitle:'2. Select and compare medicines',rxConfirmNote:'Choose the exact product, strength, form, manufacturer and DAR from the package. Prices appear automatically when available. Confirm the identity to add it to your comparison list.',
+        rxConfirm:'I checked that this exact product, strength, form, manufacturer and DAR match the label. I will ask my pharmacist or prescriber before changing medicine.',
+        rxCompare:'Add to comparison',rxResults:'3. Your medicine price comparisons',rxEmpty:'Choose an exact product above to see its reference price and matching brands. Confirm the label and add each medicine to this list. No price entry is required.',
+        rxDataNote:'DGDA price-detail observations and a small pharmacy listing sample. Coverage grows as validated JSON batches are added. Source, pack size and observation dates appear with each price. Missing prices are not guessed.',
+        rxPriceCoverage:'reference-priced records',rxPriceUnavailable:'reference price data unavailable',rxOriginalProduct:'Selected original product',rxRefPrice:'Reference price',rxPerTablet:'per tablet',rxTablets:'tablets',
+        rxPriceSource:'Pharmacy price source ↗',rxPriceRecent:'recent source snapshot at check',rxPriceCached:'older cached source at check; recheck',rxPriceMissing:'Price unavailable — check pharmacy listing',
+        rxOtherBrands:'Other matching brand records to discuss with a pharmacist',rxPriceMatching:'Same registry-labelled ingredient, strength and form. Comparable prices are shown first; different sources or ambiguous packs are not used to calculate savings. These are not verified substitutes.',
+        rxDGDAReference:'DGDA price-detail source (HTTP) ↗',rxDGDAPerUnit:'per source-labelled unit',rxDGDACompany:'DGDA-listed company',rxPriceDifference:'Difference per comparable unit',rxPriceNoDifference:'Not directly comparable',rxLess:'lower',rxMore:'higher',rxSamePrice:'Same reference price',
+        rxNoCheaper:'No lower reference price among the covered matches.',rxNoPricedMatches:'No priced matching brands collected yet.',rxUnpriced:'Additional registry matches without prices',
+        rxPriceRestricted:'Automatic comparison is not supported for this formulation. Ask a pharmacist for an exact comparable product.',
+        rxPriceWarning:'DGDA observations are collected over HTTP and show source-labelled unit prices, not guaranteed current retail quotes. Pharmacy listings may be cached. Registry label matches are not proof of therapeutic equivalence. Do not switch or change a dose without pharmacist or prescriber approval.',
+        rxNeedSelect:'Check and confirm the exact product label before adding it.',rxTextNotice:'Prescription photo, OCR text and selected records stay in this browser session. Price references load from local JSON — no AI-generated prices.',
+        meth2D:'Historical screened identities, DGDA price-detail observations and a limited pharmacy sample are informational only. Matching labelled ingredient, strength and form does not establish interchangeability. Prices are not live or guaranteed; consult a pharmacist or prescriber.'
+      });
+      Object.assign(I18N.bn,{
+        homeDesc:'উপসর্গ জানান, রিপোর্ট যুক্ত করুন ও প্রশ্নের উত্তর দিন। ওষুধের লেবেল যাচাই করুন এবং বাংলাদেশের পাওয়া রেফারেন্স দাম তুলনা করুন।',
+        rxHome:'প্রেসক্রিপশন স্ক্যান করুন, ওষুধের নাম যাচাই করুন এবং পাওয়া রেফারেন্স দাম স্বয়ংক্রিয়ভাবে তুলনা করুন।',rxTitle:'প্রেসক্রিপশনে সাশ্রয়',rxIntro:'প্রেসক্রিপশন আপলোড করুন বা ওষুধের নাম লিখুন। সঠিক মাত্রা ও ধরন বাছুন; পাওয়া গেলে মূল ওষুধ ও অন্য মিলে যাওয়া ব্র্যান্ডের দাম দেখুন।',
+        rxSafe:'রেফারেন্স দাম লাইভ বা নিশ্চিত নয়। একই লেবেল জৈবসমতুল্যতা, একই নিঃসরণ বা সেবনপথ, বর্তমান নিবন্ধন, মজুত বা উপযোগিতার প্রমাণ নয়। ওষুধ বদলানোর আগে ফার্মাসিস্ট বা চিকিৎসকের পরামর্শ নিন।',
+        rxConfirmTitle:'২. ওষুধ বাছুন ও তুলনা করুন',rxConfirmNote:'প্যাকেট দেখে সঠিক পণ্য, মাত্রা, ধরন, প্রস্তুতকারক ও DAR বাছুন। পাওয়া গেলে দাম নিজে থেকেই দেখা যাবে। তালিকায় যোগ করতে পরিচয় নিশ্চিত করুন।',
+        rxConfirm:'সঠিক পণ্য, মাত্রা, ধরন, প্রস্তুতকারক ও DAR লেবেলের সাথে মিলিয়েছি। ওষুধ বদলানোর আগে ফার্মাসিস্ট বা চিকিৎসকের পরামর্শ নেব।',
+        rxCompare:'তুলনায় যোগ করুন',rxResults:'৩. আপনার ওষুধের দামের তুলনা',rxEmpty:'উপরে সঠিক ওষুধ বাছলে রেফারেন্স দাম ও মিলে যাওয়া ব্র্যান্ড দেখা যাবে। লেবেল যাচাই করে প্রতিটি ওষুধ যোগ করুন। দাম লিখতে হবে না।',
+        rxDataNote:'DGDA-এর মূল্যতালিকার পর্যবেক্ষণ ও অল্প কিছু ফার্মেসির তালিকাভুক্ত দাম। যাচাই করা JSON যোগ হলে দামসহ রেকর্ডের সংখ্যা বাড়বে। প্রতিটি দামের সাথে সূত্র, প্যাকের আকার ও পর্যবেক্ষণের তারিখ দেখানো হয়। অজানা দাম অনুমান করা হয় না।',
+        rxPriceCoverage:'টি রেফারেন্স দামসহ তালিকা',rxPriceUnavailable:'রেফারেন্স দাম পাওয়া যায়নি',rxOriginalProduct:'বাছা মূল ওষুধ',rxRefPrice:'রেফারেন্স দাম',rxPerTablet:'প্রতি ট্যাবলেট',rxTablets:'ট্যাবলেট',
+        rxPriceSource:'ফার্মেসির দামের সূত্র ↗',rxPriceRecent:'যাচাইয়ের সময় সাম্প্রতিক সূত্র',rxPriceCached:'যাচাইয়ের সময় পুরনো ক্যাশ; আবার যাচাই করুন',rxPriceMissing:'দাম পাওয়া যায়নি — ফার্মেসির তালিকা দেখুন',
+        rxOtherBrands:'ফার্মাসিস্টের সাথে আলোচনার জন্য মিলে যাওয়া অন্য ব্র্যান্ড',rxPriceMatching:'নিবন্ধনে একই উপাদান, মাত্রা ও ধরন। তুলনাযোগ্য দাম আগে দেখানো হয়; ভিন্ন সূত্র বা অস্পষ্ট প্যাকের দাম থেকে সাশ্রয় হিসাব করা হয় না। নিশ্চিত বিকল্প নয়।',
+        rxDGDAReference:'DGDA মূল্যতালিকার সূত্র (HTTP) ↗',rxDGDAPerUnit:'সূত্রে উল্লেখিত প্রতি একক',rxDGDACompany:'DGDA তালিকাভুক্ত প্রস্তুতকারক',rxPriceDifference:'তুলনাযোগ্য প্রতি এককে পার্থক্য',rxPriceNoDifference:'সরাসরি তুলনাযোগ্য নয়',rxLess:'কম',rxMore:'বেশি',rxSamePrice:'একই রেফারেন্স দাম',
+        rxNoCheaper:'দামসহ তালিকাগুলোর মধ্যে কম দাম পাওয়া যায়নি।',rxNoPricedMatches:'এখনও দামসহ মিলে যাওয়া অন্য ব্র্যান্ড সংগ্রহ করা হয়নি।',rxUnpriced:'দাম ছাড়া আরও মিলে যাওয়া নিবন্ধন',
+        rxPriceRestricted:'এই ধরনের ওষুধের স্বয়ংক্রিয় তুলনা সম্ভব নয়। সঠিক তুলনাযোগ্য পণ্যের জন্য ফার্মাসিস্টকে জিজ্ঞেস করুন।',
+        rxPriceWarning:'DGDA-এর দাম HTTP থেকে সংগৃহীত, সূত্রে উল্লেখিত প্রতি এককের দাম; বর্তমান খুচরা দাম নিশ্চিত নয়। ফার্মেসির তালিকা পুরনো ক্যাশ হতে পারে। একই নিবন্ধন লেবেল সমতুল্যতার প্রমাণ নয়। ফার্মাসিস্ট বা চিকিৎসকের অনুমোদন ছাড়া ওষুধ বা মাত্রা বদলাবেন না।',
+        rxNeedSelect:'তুলনায় যোগ করার আগে সঠিক পণ্যের লেবেল মিলিয়ে নিশ্চিত করুন।',rxTextNotice:'প্রেসক্রিপশনের ছবি, OCR লেখা ও বাছা তালিকা এই ব্রাউজারের সেশনেই থাকে। দাম স্থানীয় JSON থেকে আসে — AI তৈরি করে না।',
+        meth2D:'তথ্যের জন্য বাছাইকৃত পুরনো নিবন্ধন পরিচয়, DGDA মূল্যতালিকার পর্যবেক্ষণ ও সীমিত ফার্মেসি নমুনা ব্যবহৃত হয়। একই তালিকাভুক্ত উপাদান, মাত্রা ও ধরন বিনিময়যোগ্যতার প্রমাণ নয়। দাম লাইভ বা নিশ্চিত নয়; ফার্মাসিস্ট বা চিকিৎসকের পরামর্শ নিন।'
+      });
       const live={checked:false,ai:false,medicine:false,consent:false,caseBusy:false,guideBusy:false,epoch:0,failed:false};
       let guideAbort=null, guidePending=[], guidePendingEngine='local';
-      let catalog=[],catalogImported=false,catalogEpoch=0,importStatus='';
+      let catalog=[],priceCatalog=new Map(),catalogImported=false,catalogEpoch=0,importStatus='';
       function refreshLive(){
         const status=live.consent?(live.guideBusy?'':live.failed?tr('aiFailed'):live.ai?tr('aiOn'):tr('aiReady')):'';
         document.querySelectorAll('[data-ai-status]').forEach(e=>e.textContent=status);
         document.querySelectorAll('[data-ai-consent]').forEach(e=>{e.checked=live.consent;e.disabled=live.guideBusy;});
         const rxStatus=live.medicine?tr('rxServiceReady')+' · '+num(catalog.length)+' · '+tr(catalogImported?'rxImported':'rxBundled'):live.checked?tr('rxServiceOffline'):tr('rxSearchBusy');
-        document.querySelectorAll('[data-rx-live-status]').forEach(e=>e.textContent=rxStatus);
+        document.querySelectorAll('[data-rx-live-status]').forEach(e=>e.textContent=rxStatus+(live.medicine?' · '+(priceCatalog.size?num(priceCatalog.size)+' '+tr('rxPriceCoverage'):tr('rxPriceUnavailable')):''));
         $('rx-import-state').textContent=importStatus?tr(importStatus):'';
         $('case-ai-wait').textContent=live.caseBusy?tr('aiWorking'):'';
         $('guide-ai-wait').textContent=live.guideBusy?tr('geminiWorking'):'';
@@ -2971,7 +2995,18 @@
           if(hash!=='d37b2434403bc9be12b45b1097e97df9facbecc0d29486d849da4a0e4f919374')throw Error('catalogue_checksum_mismatch');
           const valid=MedCoCatalog.validate(JSON.parse(new TextDecoder().decode(buffer)));
           if(epoch!==catalogEpoch)return;
-          catalog=valid;catalogImported=false;live.medicine=true;importStatus='';clearLiveRx();
+          let prices=new Map();
+          try{
+            const res=await fetch('./data/price-reference.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)});
+            if(!res.ok)throw Error('price_unavailable');
+            prices=MedCoPrices.validate(await res.json(),valid);
+          }catch{}
+          try{
+            const res=await fetch('./data/dgda-prices.json',{cache:'no-cache',signal:AbortSignal.timeout(20000)});
+            if(res.ok){const dgda=MedCoPrices.validateDGDA(await res.json(),valid);for(const [dar,p] of dgda)prices.set(dar,p);}
+          }catch{}
+          if(epoch!==catalogEpoch)return;
+          catalog=valid;priceCatalog=prices;catalogImported=false;live.medicine=true;importStatus='';clearLiveRx();
         }catch{if(epoch===catalogEpoch){if(!catalog.length)live.medicine=false;importStatus='rxError';}}
         finally{if(epoch===catalogEpoch){live.checked=true;refreshLive();}}
       }
@@ -2982,7 +3017,7 @@
           if(file.size>20*1024*1024)throw Error('too_large');
           const valid=MedCoCatalog.validate(JSON.parse(await file.text()),true);
           if(epoch!==catalogEpoch)return;
-          clearLiveRx();catalog=valid;catalogImported=true;live.medicine=true;importStatus='rxImported';
+          clearLiveRx();catalog=valid;priceCatalog=new Map();catalogImported=true;live.medicine=true;importStatus='rxImported';
         }catch{if(epoch===catalogEpoch)importStatus='rxImportBad';}
         finally{if(epoch===catalogEpoch){live.checked=true;refreshLive();}}
       }
@@ -3176,9 +3211,9 @@
         previewSaveWarning:'প্রিভিউ ইতিহাস সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন বা সাইন ইন করুন।'
       });
       Object.assign(I18N.en,{
-        homeDesc:'Describe symptoms by speaking or typing, attach a report, and answer focused questions. Search the DGDA-derived medicine registry and compare pharmacist-confirmed quotes.',
+        homeDesc:'Describe symptoms by speaking or typing, attach a report, and answer focused questions. Search the DGDA-derived medicine registry and compare available reference prices.',
         guideSub:'Get step-by-step help using Med&Co. Ask about app features, or use My Case for guided symptom intake.',
-        guideWelcome:'Hello! Ask how to start a case, use voice or camera, compare prescription quotes, find samples, or change language.',
+        guideWelcome:'Hello! Ask how to start a case, use voice or camera, compare prescription reference prices, find samples, or change language.',
         aiOpt:'I am 18+ — use Gemini app guide',
         aiPrivacy:'For adult testers in Bangladesh. Gemini gets public app-menu labels only — never chat text, health details, account information or photos.',
         aiReady:'Ready to plan your app walkthrough.',aiOn:'Gemini navigation available',aiFailed:'Gemini unavailable. Standard guide shown.',
@@ -3202,7 +3237,7 @@
         meth3D:'Supabase Auth ও ডেটাবেসের নীতি কেসের লেখা অ্যাকাউন্টের মালিকের মধ্যে সীমিত রাখে; প্রকল্প প্রশাসক ডেটাবেস পরিচালনা করতে পারেন। ছবি, ফাইলের নাম, প্রেসক্রিপশনের ফল ও গাইড চ্যাট সিঙ্ক হয় না। Gemini-তে শুধু মেনুর নাম যায়। অতিথির ইতিহাস সংরক্ষিত হয় না। শেয়ার করা ডিভাইসে সাইন আউট করুন। শুধু কাল্পনিক তথ্য দিন।'
       });
       Object.assign(I18N.en,{
-        homeDesc:'Describe your symptoms by typing or speaking. Answer focused safety questions and receive a source-linked educational brief. Search medicine registration records and compare pharmacist-confirmed quotes.',
+        homeDesc:'Describe your symptoms by typing or speaking. Answer focused safety questions and receive a source-linked educational brief. Search medicine registration records and compare available reference prices.',
         healthLibraryTitle:'Health information sources',healthLibraryIntro:'Public information from NHS, WHO, CDC, NICE and official Bangladesh references. These summaries are source-linked drafts, not clinically validated guidance.',
         healthLibraryUnavailable:'The reference library is loading or unavailable. Try refreshing the page; do not rely on a missing source for care.',
         healthSources:'Public sources',healthChecked:'Source links checked:',healthTopic:'Information topic:',healthDoctor:'Clinician and consultation preparation',
@@ -3212,7 +3247,7 @@
         emergencyBanner:'Emergency or unsure about a serious warning sign? Call 999 in Bangladesh or seek emergency care. Do not wait for the chatbot.'
       });
       Object.assign(I18N.bn,{
-        homeDesc:'লিখে বা বলে উপসর্গ জানান। নির্দিষ্ট নিরাপত্তা প্রশ্নের উত্তর দিয়ে সূত্রভিত্তিক শিক্ষামূলক সারাংশ পান। ওষুধের নিবন্ধন খুঁজুন ও ফার্মাসিস্ট-যাচাই করা দাম তুলনা করুন।',
+        homeDesc:'লিখে বা বলে উপসর্গ জানান। নির্দিষ্ট নিরাপত্তা প্রশ্নের উত্তর দিয়ে সূত্রভিত্তিক শিক্ষামূলক সারাংশ পান। ওষুধের নিবন্ধন খুঁজুন ও পাওয়া রেফারেন্স দাম তুলনা করুন।',
         healthLibraryTitle:'স্বাস্থ্যতথ্যের সূত্র',healthLibraryIntro:'NHS, WHO, CDC, NICE ও বাংলাদেশের সরকারি তথ্য। সূত্রভিত্তিক খসড়া সারাংশ; ক্লিনিক্যাল যাচাই করা নির্দেশনা নয়।',
         healthLibraryUnavailable:'তথ্যভান্ডার লোড হচ্ছে বা পাওয়া যাচ্ছে না। পেজ রিফ্রেশ করুন; অনুপস্থিত সূত্রের ওপর চিকিৎসার জন্য নির্ভর করবেন না।',
         healthSources:'উন্মুক্ত সূত্র',healthChecked:'সূত্রের লিংক যাচাই:',healthTopic:'তথ্যের বিষয়:',healthDoctor:'চিকিৎসক ও পরামর্শের প্রস্তুতি',
