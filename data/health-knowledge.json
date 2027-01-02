@@ -1,0 +1,594 @@
+{
+  "version": "2027-01-02.1",
+  "checked": "2027-01-02",
+  "status": "source-linked-draft-not-clinically-validated",
+  "sources": {
+    "bd999": {
+      "organization": "Bangladesh Police",
+      "title": "Emergency hotline",
+      "url": "https://www.police.gov.bd/en/hot_line_number",
+      "checked": "2027-01-02"
+    },
+    "chest": {
+      "organization": "NHS",
+      "title": "Chest pain",
+      "url": "https://www.nhs.uk/symptoms/chest-pain/",
+      "checked": "2027-01-02"
+    },
+    "breath": {
+      "organization": "NHS",
+      "title": "Shortness of breath",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "checked": "2027-01-02"
+    },
+    "stroke": {
+      "organization": "NHS",
+      "title": "Stroke symptoms",
+      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "checked": "2027-01-02"
+    },
+    "crisis": {
+      "organization": "NHS",
+      "title": "Urgent mental health help",
+      "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+      "checked": "2027-01-02"
+    },
+    "confusion": {
+      "organization": "NHS",
+      "title": "Sudden confusion",
+      "url": "https://www.nhs.uk/symptoms/confusion/",
+      "checked": "2027-01-02"
+    },
+    "fever": {
+      "organization": "NHS",
+      "title": "Fever in adults",
+      "url": "https://www.nhs.uk/symptoms/fever-in-adults/",
+      "checked": "2027-01-02"
+    },
+    "dengue": {
+      "organization": "WHO",
+      "title": "Dengue and severe dengue",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+      "checked": "2027-01-02"
+    },
+    "cdc-dengue": {
+      "organization": "CDC",
+      "title": "Manage dengue",
+      "url": "https://www.cdc.gov/dengue/treatment/",
+      "checked": "2027-01-02"
+    },
+    "dghs": {
+      "organization": "DGHS Bangladesh",
+      "title": "Dengue guidelines and manuals (2025 guideline index)",
+      "url": "https://dghs.gov.bd/pages/static-pages/6922e05c933eb65569e26afe",
+      "checked": "2027-01-02",
+      "note": "Local guideline index for clinician reference; not used as evidence of individual recommendations."
+    },
+    "reflux": {
+      "organization": "NHS",
+      "title": "Heartburn and acid reflux",
+      "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+      "checked": "2027-01-02"
+    },
+    "headache": {
+      "organization": "NHS",
+      "title": "Headaches",
+      "url": "https://www.nhs.uk/symptoms/headaches/",
+      "checked": "2027-01-02"
+    },
+    "cough": {
+      "organization": "NHS",
+      "title": "Cough",
+      "url": "https://www.nhs.uk/symptoms/cough/",
+      "checked": "2027-01-02"
+    },
+    "nice-cough": {
+      "organization": "NICE",
+      "title": "Acute cough: antimicrobial prescribing (NG120)",
+      "url": "https://www.nice.org.uk/guidance/ng120/resources/cough-acute-antimicrobial-prescribing-pdf-66141652166341#page=5",
+      "checked": "2027-01-02"
+    },
+    "diarrhoea": {
+      "organization": "NHS",
+      "title": "Diarrhoea and vomiting",
+      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+      "checked": "2027-01-02"
+    },
+    "dehydration": {
+      "organization": "NHS",
+      "title": "Dehydration",
+      "url": "https://www.nhs.uk/conditions/dehydration/",
+      "checked": "2027-01-02"
+    },
+    "back": {
+      "organization": "NHS",
+      "title": "Back pain",
+      "url": "https://www.nhs.uk/conditions/back-pain/",
+      "checked": "2027-01-02"
+    },
+    "rhinitis": {
+      "organization": "NHS",
+      "title": "Allergic rhinitis",
+      "url": "https://www.nhs.uk/conditions/allergic-rhinitis/",
+      "checked": "2027-01-02"
+    },
+    "anaphylaxis": {
+      "organization": "NHS",
+      "title": "Anaphylaxis",
+      "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+      "checked": "2027-01-02"
+    },
+    "sleep": {
+      "organization": "NHS",
+      "title": "Insomnia",
+      "url": "https://www.nhs.uk/conditions/insomnia/",
+      "checked": "2027-01-02"
+    },
+    "sprain": {
+      "organization": "NHS",
+      "title": "Sprains and strains",
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "checked": "2027-01-02"
+    },
+    "uti": {
+      "organization": "NHS",
+      "title": "Urinary tract infections",
+      "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+      "checked": "2027-01-02"
+    }
+  },
+  "topics": {
+    "viral-fever": {
+      "label": {
+        "en": "Fever / raised temperature",
+        "bn": "জ্বর / শরীরের তাপমাত্রা বৃদ্ধি"
+      },
+      "sources": [
+        "fever",
+        "dengue",
+        "cdc-dengue",
+        "dghs"
+      ],
+      "emergency": {
+        "en": "With the fever, do you have severe belly pain, repeated vomiting, rapid breathing, bleeding from the gums or nose, blood in vomit or stool, or unusual restlessness, extreme weakness or cold pale skin — even if the fever has fallen?",
+        "bn": "জ্বরের সাথে কি পেটে তীব্র ব্যথা, বারবার বমি, দ্রুত শ্বাস, মাড়ি বা নাক দিয়ে রক্ত, বমি বা পায়খানায় রক্ত, অস্বাভাবিক অস্থিরতা, অতিরিক্ত দুর্বলতা বা ঠান্ডা ফ্যাকাশে ত্বক আছে — জ্বর কমে গেলেও?"
+      },
+      "urgent": {
+        "en": "Is the fever worsening, not improving despite home care, or associated with suspected dengue?",
+        "bn": "জ্বর কি বাড়ছে, ঘরোয়া যত্নেও কমছে না, বা ডেঙ্গুর সন্দেহ আছে?"
+      },
+      "review": null,
+      "detail": {
+        "en": "If measured, what was the temperature and when? Any rash, body aches, pain behind the eyes, or recent mosquito exposure?",
+        "bn": "মাপলে তাপমাত্রা কত ছিল ও কখন? র‍্যাশ, শরীরব্যথা, চোখের পেছনে ব্যথা বা সম্প্রতি মশার কামড়ের কথা মনে আছে?"
+      },
+      "overview": {
+        "en": "Fever has many causes. In Bangladesh, dengue is an important possibility to discuss with a clinician; this app cannot identify the cause or rule out severe dengue. Warning signs can appear after fever subsides.",
+        "bn": "জ্বরের নানা কারণ আছে। বাংলাদেশে ডেঙ্গুর সম্ভাবনা চিকিৎসকের সাথে আলোচনা করা গুরুত্বপূর্ণ; এই অ্যাপ কারণ নির্ণয় বা গুরুতর ডেঙ্গু বাদ দিতে পারে না। জ্বর কমলেও বিপদসংকেত দেখা দিতে পারে।"
+      },
+      "care": {
+        "en": "For general fever information, rest and take fluids as tolerated unless you have a prescribed fluid restriction. If dengue is possible, seek medical assessment; do not self-start aspirin or ibuprofen because of bleeding risk. Ask a clinician about any medication.",
+        "bn": "জ্বরের সাধারণ তথ্য হিসেবে, তরল গ্রহণে চিকিৎসকের নিষেধ না থাকলে সহ্য অনুযায়ী তরল পান ও বিশ্রাম নিন। ডেঙ্গুর সম্ভাবনা থাকলে চিকিৎসকের মূল্যায়ন নিন; রক্তপাতের ঝুঁকিতে নিজে অ্যাসপিরিন বা আইবুপ্রোফেন শুরু করবেন না। ওষুধের জন্য চিকিৎসকের পরামর্শ নিন।"
+      },
+      "prep": {
+        "en": "Bring temperature readings, onset date, mosquito exposure, previous dengue history and all medicine labels.",
+        "bn": "তাপমাত্রার রেকর্ড, শুরুর তারিখ, মশার সংস্পর্শ, আগের ডেঙ্গুর ইতিহাস ও ওষুধের লেবেল নিয়ে যান।"
+      },
+      "doctor": {
+        "en": "General medicine / primary-care clinician; emergency department for warning signs",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; বিপদসংকেতে জরুরি বিভাগ"
+      }
+    },
+    "acidity-gerd": {
+      "label": {
+        "en": "Heartburn-like discomfort",
+        "bn": "বুকজ্বালা / অম্লতার মতো অস্বস্তি"
+      },
+      "sources": [
+        "reflux",
+        "chest",
+        "diarrhoea"
+      ],
+      "emergency": {
+        "en": "Do you have chest pressure or pain that is sudden or persistent, discomfort spreading to an arm/jaw/back, sweating with chest discomfort, or blood in vomit?",
+        "bn": "হঠাৎ বা স্থায়ী বুকে চাপ বা ব্যথা, হাত/চোয়াল/পিঠে ছড়ানো অস্বস্তি, বুকের অস্বস্তির সাথে ঘাম, কিংবা বমিতে রক্ত আছে কি?"
+      },
+      "urgent": {
+        "en": "Is the discomfort getting worse, or are you unable to keep fluids down?",
+        "bn": "অস্বস্তি কি বাড়ছে, বা তরল পান করে রাখতে পারছেন না?"
+      },
+      "review": {
+        "en": "Do symptoms recur most days, or is food sticking in your throat, frequent vomiting, unexplained weight loss, or little improvement with your usual care?",
+        "bn": "প্রায় প্রতিদিন কি উপসর্গ হয়, গলায় খাবার আটকে যায়, ঘনঘন বমি হয়, কারণ ছাড়াই ওজন কমে, বা সাধারণ যত্নে উন্নতি হচ্ছে না?"
+      },
+      "detail": {
+        "en": "When does the discomfort occur — after meals, lying down, exertion or another time?",
+        "bn": "অস্বস্তি কখন হয় — খাবারের পর, শুয়ে থাকলে, পরিশ্রমে, না অন্য সময়?"
+      },
+      "overview": {
+        "en": "Reflux-like symptoms can resemble other problems, including heart problems. This is a topic match, not a reflux diagnosis.",
+        "bn": "অম্লতার মতো লক্ষণ হৃদ্‌যন্ত্রসহ অন্য সমস্যার মতোও হতে পারে। এটি বিষয়ভিত্তিক মিল, অম্লতার রোগ নির্ণয় নয়।"
+      },
+      "care": {
+        "en": "General reflux information: eat smaller meals, avoid foods that consistently trigger symptoms, and avoid eating during the 3–4 hours before bedtime. Do not stop prescribed medication yourself.",
+        "bn": "অম্লতার সাধারণ তথ্য: অল্প অল্প করে খাবার খান, যেসব খাবারে বারবার উপসর্গ বাড়ে সেগুলো এড়ান, শোয়ার ৩–৪ ঘণ্টার মধ্যে খাবেন না। নিজে প্রেসক্রিপশনের ওষুধ বন্ধ করবেন না।"
+      },
+      "prep": {
+        "en": "Record relation to meals, exertion and lying down, swallowing difficulty, symptoms and current medicines.",
+        "bn": "খাবার, পরিশ্রম ও শোয়ার সঙ্গে সম্পর্ক, গিলতে সমস্যা, উপসর্গ ও বর্তমান ওষুধ লিখে রাখুন।"
+      },
+      "doctor": {
+        "en": "General medicine / primary care; gastroenterology if referred",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে গ্যাস্ট্রোএন্টারোলজি"
+      }
+    },
+    "tension-headache": {
+      "label": {
+        "en": "Headache",
+        "bn": "মাথাব্যথা"
+      },
+      "sources": [
+        "headache",
+        "stroke"
+      ],
+      "emergency": {
+        "en": "Did the headache begin suddenly and become extremely painful, follow a recent head injury, or come with seizure, new weakness/numbness, lost vision, confusion, a stiff neck with fever, or a rash that does not fade under pressure?",
+        "bn": "মাথাব্যথা কি হঠাৎ শুরু হয়ে অত্যন্ত তীব্র হয়েছে, সম্প্রতি মাথায় আঘাতের পর হয়েছে, বা খিঁচুনি, নতুন দুর্বলতা/অসাড়তা, দৃষ্টি হারানো, বিভ্রান্তি, জ্বরসহ ঘাড় শক্ত, অথবা চাপ দিলে না মিলানো র‍্যাশ আছে?"
+      },
+      "urgent": {
+        "en": "Is there vomiting, a vision or eye problem, pain triggered by coughing/bending/exercise, jaw pain while eating, or a tender scalp?",
+        "bn": "বমি, চোখ বা দৃষ্টির সমস্যা, কাশি/ঝুঁকে পড়া/ব্যায়ামে ব্যথা, খাওয়ার সময় চোয়ালে ব্যথা, বা মাথার ত্বকে ব্যথা আছে কি?"
+      },
+      "review": {
+        "en": "Are headaches recurring, worsening or not improving with usual care?",
+        "bn": "মাথাব্যথা কি বারবার হচ্ছে, বাড়ছে বা সাধারণ যত্নে কমছে না?"
+      },
+      "detail": {
+        "en": "Where is the pain, how long does it last, and what seems to trigger it?",
+        "bn": "ব্যথা কোথায়, কতক্ষণ থাকে এবং কিসে শুরু বা বাড়ে?"
+      },
+      "overview": {
+        "en": "Headache has many causes; the app cannot distinguish migraine, tension headache or more serious conditions.",
+        "bn": "মাথাব্যথার নানা কারণ আছে; মাইগ্রেন, টেনশনজনিত মাথাব্যথা বা গুরুতর অবস্থা আলাদা করে নির্ণয় করা অ্যাপের পক্ষে সম্ভব নয়।"
+      },
+      "care": {
+        "en": "General information: regular meals and adequate fluids (within any medical restrictions), relaxation, and reducing prolonged eye strain may help some headaches.",
+        "bn": "সাধারণ তথ্য: নিয়মিত খাবার ও পর্যাপ্ত তরল (চিকিৎসকের নিষেধের মধ্যে), আরাম ও দীর্ঘক্ষণ চোখের চাপ কমানো কিছু মাথাব্যথায় সহায়ক হতে পারে।"
+      },
+      "prep": {
+        "en": "Note onset, duration, location, frequency, associated symptoms and any head injury or medication.",
+        "bn": "শুরুর সময়, সময়কাল, স্থান, কতবার হচ্ছে, সংশ্লিষ্ট উপসর্গ, মাথায় আঘাত ও ওষুধের তথ্য রাখুন।"
+      },
+      "doctor": {
+        "en": "General medicine / primary care; neurology if referred",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে নিউরোলজি"
+      }
+    },
+    "dry-cough": {
+      "label": {
+        "en": "Cough / respiratory symptoms",
+        "bn": "কাশি / শ্বাসতন্ত্রের উপসর্গ"
+      },
+      "sources": [
+        "cough",
+        "nice-cough",
+        "breath"
+      ],
+      "emergency": {
+        "en": "Is breathing severely difficult, are your lips turning blue/grey, is there chest heaviness, or are you too breathless to speak normally?",
+        "bn": "শ্বাস নিতে গুরুতর কষ্ট, ঠোঁট নীল/ধূসর, বুকে ভার, বা শ্বাসকষ্টে স্বাভাবিকভাবে কথা বলা যাচ্ছে না কি?"
+      },
+      "urgent": {
+        "en": "Is the cough very severe or rapidly worsening, are you coughing blood, feeling very ill, having any breathing difficulty, or painful neck swelling?",
+        "bn": "কাশি কি খুব তীব্র বা দ্রুত বাড়ছে, কাশির সাথে রক্ত যাচ্ছে, খুব অসুস্থ লাগছে, শ্বাস নিতে কোনো সমস্যা বা ঘাড়ে ব্যথাসহ ফোলা আছে?"
+      },
+      "review": {
+        "en": "Has the cough lasted more than three weeks, or is there unexplained weight loss or a weakened immune system?",
+        "bn": "কাশি কি তিন সপ্তাহের বেশি আছে, কারণ ছাড়া ওজন কমছে বা রোগ প্রতিরোধ ক্ষমতা কম?"
+      },
+      "detail": {
+        "en": "Is it dry or with mucus? When is it worse? Any fever or exposure to respiratory illness?",
+        "bn": "কাশি শুকনো নাকি কফসহ? কখন বাড়ে? জ্বর বা শ্বাসতন্ত্রের অসুখে আক্রান্ত কারো সংস্পর্শ আছে?"
+      },
+      "overview": {
+        "en": "Cough can have many causes. NICE notes antibiotics are not routinely appropriate for uncomplicated acute cough; an assessment is needed when symptoms are significant or persistent.",
+        "bn": "কাশির নানা কারণ আছে। NICE অনুযায়ী সাধারণ জটিলতাহীন আকস্মিক কাশিতে নিয়মিত অ্যান্টিবায়োটিক উপযুক্ত নয়; গুরুতর বা দীর্ঘস্থায়ী হলে মূল্যায়ন দরকার।"
+      },
+      "care": {
+        "en": "General information: rest, drink fluids if medically permitted and avoid exposing other people while feverish or very unwell. Do not start leftover antibiotics.",
+        "bn": "সাধারণ তথ্য: বিশ্রাম, চিকিৎসাগত নিষেধ না থাকলে তরল পান, এবং জ্বর বা অনেক অসুস্থ থাকলে অন্যদের সংস্পর্শ এড়ান। পুরনো অ্যান্টিবায়োটিক নিজে শুরু করবেন না।"
+      },
+      "prep": {
+        "en": "Share cough duration, fever, mucus, breathing symptoms, weight changes and any ongoing health conditions.",
+        "bn": "কাশির সময়কাল, জ্বর, কফ, শ্বাসের উপসর্গ, ওজনের পরিবর্তন ও দীর্ঘমেয়াদি রোগ জানান।"
+      },
+      "doctor": {
+        "en": "General medicine / primary care; respiratory medicine if referred",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে বক্ষব্যাধি বিশেষজ্ঞ"
+      }
+    },
+    "acute-diarrhea": {
+      "label": {
+        "en": "Diarrhoea / vomiting",
+        "bn": "ডায়রিয়া / বমি"
+      },
+      "sources": [
+        "diarrhoea",
+        "dehydration"
+      ],
+      "emergency": {
+        "en": "Is there blood or coffee-ground-like material in vomit, green vomit, sudden severe abdominal pain, or confusion, cold pale skin or difficulty waking?",
+        "bn": "বমিতে রক্ত বা কফির গুঁড়ার মতো পদার্থ, সবুজ বমি, হঠাৎ তীব্র পেটব্যথা, বিভ্রান্তি, ঠান্ডা ফ্যাকাশে ত্বক বা জাগানো কঠিন হচ্ছে কি?"
+      },
+      "urgent": {
+        "en": "Are you unable to keep fluids down, passing much less urine, persistently dizzy on standing, passing bloody stools, or having diarrhoea over 7 days or vomiting over 2 days?",
+        "bn": "তরল পান করে রাখতে পারছেন না, প্রস্রাব অনেক কম, দাঁড়ালে মাথা ঘোরা স্থায়ী, পায়খানায় রক্ত, পাতলা পায়খানা ৭ দিনের বেশি বা বমি ২ দিনের বেশি হচ্ছে কি?"
+      },
+      "review": null,
+      "detail": {
+        "en": "How many times have you had loose stools or vomited, and are you able to drink and urinate normally?",
+        "bn": "কতবার পাতলা পায়খানা বা বমি হয়েছে, এবং স্বাভাবিকভাবে তরল পান ও প্রস্রাব করতে পারছেন কি?"
+      },
+      "overview": {
+        "en": "Diarrhoea and vomiting have many possible causes; dehydration is an important risk. An app cannot judge fluid loss accurately.",
+        "bn": "ডায়রিয়া ও বমির নানা কারণ আছে; পানিশূন্যতা গুরুত্বপূর্ণ ঝুঁকি। অ্যাপ দিয়ে তরলের ঘাটতি সঠিকভাবে নির্ণয় করা যায় না।"
+      },
+      "care": {
+        "en": "General information: take small sips of fluid if able and without a medical fluid restriction. A pharmacist can explain correct use of oral rehydration salts (ORS). Eat as tolerated; wash hands with soap and water. Seek help if fluids cannot be kept down.",
+        "bn": "সাধারণ তথ্য: পারলে ও তরল গ্রহণে নিষেধ না থাকলে অল্প অল্প করে পান করুন। ফার্মাসিস্ট ওরাল রিহাইড্রেশন সল্ট (ORS) ব্যবহারের সঠিক পদ্ধতি জানাতে পারেন। সহ্য অনুযায়ী খান, সাবান-পানি দিয়ে হাত ধুয়ে নিন। তরল রাখতে না পারলে চিকিৎসা নিন।"
+      },
+      "prep": {
+        "en": "Note stool/vomit frequency, blood, urine changes, fluid intake and any recent food or travel exposure.",
+        "bn": "পায়খানা/বমির সংখ্যা, রক্ত, প্রস্রাবের পরিবর্তন, তরল গ্রহণ ও সাম্প্রতিক খাবার/ভ্রমণ লিখুন।"
+      },
+      "doctor": {
+        "en": "General medicine / primary care; gastroenterology if referred",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে গ্যাস্ট্রোএন্টারোলজি"
+      }
+    },
+    "lower-back": {
+      "label": {
+        "en": "Back pain",
+        "bn": "পিঠ / কোমর ব্যথা"
+      },
+      "sources": [
+        "back"
+      ],
+      "emergency": {
+        "en": "Do both legs have new weakness, tingling or numbness; is there loss of sensation around the groin or anus, new bladder/bowel control trouble, difficulty passing urine, or a serious accident?",
+        "bn": "দুই পায়ে নতুন দুর্বলতা, ঝিনঝিনি বা অসাড়তা, যৌনাঙ্গ বা পায়ুপথের চারপাশে অনুভূতি হারানো, প্রস্রাব-পায়খানা নিয়ন্ত্রণে নতুন সমস্যা, প্রস্রাব করতে কষ্ট বা বড় দুর্ঘটনা হয়েছে কি?"
+      },
+      "urgent": {
+        "en": "Is the pain sudden and severe or quickly worsening, or do you also feel feverish, shivery or generally ill?",
+        "bn": "ব্যথা কি হঠাৎ তীব্র বা দ্রুত বাড়ছে, অথবা জ্বর জ্বর, কাঁপুনি বা খুব অসুস্থ লাগছে?"
+      },
+      "review": {
+        "en": "Has pain persisted for weeks, disrupted everyday activity, become worse at night, or occurred with unexplained weight loss?",
+        "bn": "ব্যথা কি কয়েক সপ্তাহ ধরে আছে, দৈনন্দিন কাজে বাধা দিচ্ছে, রাতে বাড়ছে বা কারণ ছাড়া ওজন কমছে?"
+      },
+      "detail": {
+        "en": "Where in the back is the pain? Was there an injury or lifting, and what movements make it better or worse?",
+        "bn": "পিঠের কোথায় ব্যথা? আঘাত বা ভার তোলার ঘটনা ছিল কি, এবং কোন নড়াচড়ায় কমে বা বাড়ে?"
+      },
+      "overview": {
+        "en": "Back pain may be muscular or have other causes; nerve symptoms, fever or serious injury change the need for assessment.",
+        "bn": "পিঠব্যথা পেশির বা অন্য কারণে হতে পারে; স্নায়ুর লক্ষণ, জ্বর বা বড় আঘাত থাকলে মূল্যায়নের প্রয়োজন বদলে যায়।"
+      },
+      "care": {
+        "en": "General information: if there are no warning signs, continuing gentle normal activity as tolerated may help; avoid prolonged bed rest and stop activity that worsens pain. Do not force stretches.",
+        "bn": "সাধারণ তথ্য: বিপদসংকেত না থাকলে সহ্য অনুযায়ী স্বাভাবিক হালকা নড়াচড়া সহায়ক হতে পারে; দীর্ঘক্ষণ বিছানায় থাকা ও ব্যথা বাড়ায় এমন কাজ এড়ান। জোর করে স্ট্রেচ করবেন না।"
+      },
+      "prep": {
+        "en": "Bring onset, injury history, movements that affect pain, and any leg sensation or bladder/bowel changes.",
+        "bn": "শুরুর সময়, আঘাতের ইতিহাস, কোন নড়াচড়ায় ব্যথা বদলায়, পায়ের অনুভূতি ও প্রস্রাব-পায়খানার পরিবর্তন জানান।"
+      },
+      "doctor": {
+        "en": "General medicine / primary care; orthopedics or physiotherapy if referred",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে অর্থোপেডিকস বা ফিজিওথেরাপি"
+      }
+    },
+    "allergic-sneezing": {
+      "label": {
+        "en": "Sneezing / allergy-like nasal symptoms",
+        "bn": "হাঁচি / অ্যালার্জির মতো নাকের উপসর্গ"
+      },
+      "sources": [
+        "rhinitis",
+        "anaphylaxis"
+      ],
+      "emergency": {
+        "en": "Is your tongue or throat swelling, do you have trouble swallowing or breathing, a hoarse voice with sudden swelling, or faintness after a possible allergic exposure?",
+        "bn": "জিহ্বা বা গলা ফুলছে, গিলতে বা শ্বাস নিতে কষ্ট, হঠাৎ ফোলার সাথে গলা ভাঙা, বা সম্ভাব্য অ্যালার্জির সংস্পর্শের পর অজ্ঞান ভাব আছে কি?"
+      },
+      "urgent": null,
+      "review": {
+        "en": "Are symptoms worsening, disrupting sleep or everyday life, or is asthma getting worse or the cause unclear?",
+        "bn": "উপসর্গ কি বাড়ছে, ঘুম বা দৈনন্দিন কাজে বাধা দিচ্ছে, অ্যাজমা বাড়ছে বা কারণ অস্পষ্ট?"
+      },
+      "detail": {
+        "en": "Do you notice sneezing, an itchy/runny nose or watery eyes after dust, pollen, pets or another trigger?",
+        "bn": "ধুলা, পরাগ, পোষা প্রাণী বা অন্য কিছুর সংস্পর্শের পর হাঁচি, নাকে চুলকানি/পানি বা চোখে পানি হচ্ছে কি?"
+      },
+      "overview": {
+        "en": "Allergy-like symptoms may overlap with infections. Sudden swelling or breathing trouble can indicate a serious reaction.",
+        "bn": "অ্যালার্জির মতো উপসর্গ সংক্রমণের সাথেও মিলতে পারে। হঠাৎ ফোলা বা শ্বাসকষ্ট গুরুতর প্রতিক্রিয়া হতে পারে।"
+      },
+      "care": {
+        "en": "General nasal allergy information: identify and reduce exposure to known triggers; ask a pharmacist or clinician about safe options rather than self-selecting medicine.",
+        "bn": "নাকের অ্যালার্জির সাধারণ তথ্য: পরিচিত কারণ চিহ্নিত করে সংস্পর্শ কমান; নিজে ওষুধ বাছার বদলে ফার্মাসিস্ট বা চিকিৎসকের পরামর্শ নিন।"
+      },
+      "prep": {
+        "en": "Record when symptoms begin, triggers, any asthma, and previous reactions to medicines or foods.",
+        "bn": "উপসর্গের সময়, সম্ভাব্য কারণ, অ্যাজমা এবং খাবার বা ওষুধে আগের প্রতিক্রিয়া জানান।"
+      },
+      "doctor": {
+        "en": "General medicine / primary care; ENT or allergy specialist if referred",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে নাক-কান-গলা বা অ্যালার্জি বিশেষজ্ঞ"
+      }
+    },
+    "insomnia-stress": {
+      "label": {
+        "en": "Sleep difficulties",
+        "bn": "ঘুমের সমস্যা"
+      },
+      "sources": [
+        "sleep",
+        "crisis"
+      ],
+      "emergency": {
+        "en": "Are you at immediate risk of harming yourself or another person, or unable to keep yourself safe?",
+        "bn": "নিজের বা অন্য কারও ক্ষতি করার তাৎক্ষণিক ঝুঁকি আছে বা নিজেকে নিরাপদ রাখতে পারছেন না কি?"
+      },
+      "urgent": null,
+      "review": {
+        "en": "Have sleep problems lasted months, continued despite habit changes, or made daily life hard to manage?",
+        "bn": "ঘুমের সমস্যা কি মাসের পর মাস চলছে, অভ্যাস বদলেও আছে, বা দৈনন্দিন জীবন সামলানো কঠিন করছে?"
+      },
+      "detail": {
+        "en": "Is it hard to fall asleep, stay asleep or wake at the desired time? Is there snoring, daytime sleepiness, medicine use or stress?",
+        "bn": "ঘুম আসতে, ঘুম ধরে রাখতে বা নির্দিষ্ট সময় জাগতে সমস্যা? নাক ডাকা, দিনে ঘুম ঘুম ভাব, ওষুধ বা মানসিক চাপ আছে?"
+      },
+      "overview": {
+        "en": "Sleep difficulties can have medical, environmental and mental-health causes. Persistent problems need evaluation, not an automatic diagnosis.",
+        "bn": "ঘুমের সমস্যার চিকিৎসাগত, পরিবেশগত ও মানসিক কারণ থাকতে পারে। দীর্ঘস্থায়ী সমস্যা মূল্যায়ন দরকার; স্বয়ংক্রিয় রোগ নির্ণয় নয়।"
+      },
+      "care": {
+        "en": "General sleep information: aim for a consistent wake time, quiet bedtime routine and dark, calm bedroom. Avoid caffeine close to bedtime and do not drive if sleepy. Ask a clinician before sleeping aids.",
+        "bn": "ঘুমের সাধারণ তথ্য: নির্দিষ্ট সময়ে জাগা, শান্ত প্রস্তুতি ও অন্ধকার শান্ত ঘর রাখার চেষ্টা করুন। শোয়ার কাছাকাছি ক্যাফেইন এড়ান, ঘুম ঘুম থাকলে গাড়ি চালাবেন না। ঘুমের ওষুধের আগে চিকিৎসকের পরামর্শ নিন।"
+      },
+      "prep": {
+        "en": "Keep a sleep diary with bedtime, wake time, daytime effects, caffeine and medicines.",
+        "bn": "শোয়া, জাগা, দিনের প্রভাব, ক্যাফেইন ও ওষুধসহ ঘুমের ডায়েরি রাখুন।"
+      },
+      "doctor": {
+        "en": "General medicine / primary care; sleep or mental-health specialist if referred",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে ঘুম বা মানসিক স্বাস্থ্য বিশেষজ্ঞ"
+      }
+    },
+    "ankle-sprain": {
+      "label": {
+        "en": "Joint / limb injury",
+        "bn": "জয়েন্ট / হাত-পায়ে আঘাত"
+      },
+      "sources": [
+        "sprain"
+      ],
+      "emergency": {
+        "en": "Did the injury make a cracking sound, leave the limb at an unusual angle, or cause numbness, tingling, blue/grey colour or cold skin around it?",
+        "bn": "আঘাতের সময় মট করে শব্দ, অস্বাভাবিকভাবে বাঁকা হাত-পা, অসাড়তা, ঝিনঝিনি, নীল/ধূসর রং বা চারপাশে ঠান্ডা ত্বক হয়েছে কি?"
+      },
+      "urgent": {
+        "en": "Is pain severe or worsening, swelling or bruising substantial, are you unable to bear weight or walk a few steps, or is there fever?",
+        "bn": "ব্যথা তীব্র বা বাড়ছে, ফোলা/কালশিটে অনেক, ভর দিতে বা কয়েক পা হাঁটতে পারছেন না, অথবা জ্বর আছে কি?"
+      },
+      "review": {
+        "en": "Is the injury failing to improve despite usual care?",
+        "bn": "সাধারণ যত্নের পরও আঘাত কি ভালো হচ্ছে না?"
+      },
+      "detail": {
+        "en": "When and how was the injury sustained? Where are the pain and swelling, and can you move the limb?",
+        "bn": "কখন ও কীভাবে আঘাত লেগেছে? ব্যথা ও ফোলা কোথায়, অঙ্গটি নাড়াতে পারছেন কি?"
+      },
+      "overview": {
+        "en": "A joint injury may involve a ligament, muscle or fracture. A photo or chat cannot rule out a broken bone.",
+        "bn": "জয়েন্টে আঘাতে লিগামেন্ট, পেশি বা হাড় ক্ষতিগ্রস্ত হতে পারে। ছবি বা চ্যাট দিয়ে হাড় ভাঙা বাদ দেওয়া যায় না।"
+      },
+      "care": {
+        "en": "General information for a minor injury: protect and rest the area initially; a cold pack wrapped in cloth may relieve discomfort (never directly on skin); elevate if comfortable. Do not force weight-bearing if painful.",
+        "bn": "ছোট আঘাতের সাধারণ তথ্য: প্রথমে অংশটি সুরক্ষিত রেখে বিশ্রাম দিন; কাপড়ে মোড়ানো ঠান্ডা প্যাক অস্বস্তি কমাতে পারে (ত্বকে সরাসরি নয়); আরাম হলে উঁচুতে রাখুন। ব্যথা হলে জোর করে ভর দেবেন না।"
+      },
+      "prep": {
+        "en": "Note the mechanism, time, swelling, ability to bear weight, numbness and colour changes.",
+        "bn": "আঘাতের ধরন, সময়, ফোলা, ভর দিতে পারা, অসাড়তা ও রং পরিবর্তন নোট করুন।"
+      },
+      "doctor": {
+        "en": "General medicine / emergency or orthopedics depending on assessment",
+        "bn": "মেডিসিন / মূল্যায়ন অনুযায়ী জরুরি বিভাগ বা অর্থোপেডিকস"
+      }
+    },
+    "suspected-uti": {
+      "label": {
+        "en": "Urinary symptoms",
+        "bn": "প্রস্রাবের উপসর্গ"
+      },
+      "sources": [
+        "uti",
+        "confusion"
+      ],
+      "emergency": {
+        "en": "Are you unusually confused, very drowsy or having trouble speaking?",
+        "bn": "অস্বাভাবিক বিভ্রান্তি, অতিরিক্ত ঘুম ঘুম ভাব বা কথা বলতে সমস্যা আছে কি?"
+      },
+      "urgent": {
+        "en": "Do you have fever or shaking chills, flank or lower belly pain, blood in urine, symptoms worsening quickly, pregnancy, diabetes, a catheter, recurrent urinary symptoms, or were you assigned male at birth?",
+        "bn": "জ্বর বা কাঁপুনি, পিঠের পাশে বা তলপেটে ব্যথা, প্রস্রাবে রক্ত, দ্রুত উপসর্গ বাড়া, গর্ভাবস্থা, ডায়াবেটিস, ক্যাথেটার, বারবার প্রস্রাবের সমস্যা, অথবা জন্মের সময় পুরুষ হিসেবে চিহ্নিত হয়েছিলেন কি?"
+      },
+      "review": null,
+      "detail": {
+        "en": "Is there burning when urinating, urgency or increased frequency? When did it start?",
+        "bn": "প্রস্রাবের সময় জ্বালা, তাড়া বা ঘনঘন প্রস্রাব হচ্ছে কি? কখন শুরু হয়েছে?"
+      },
+      "overview": {
+        "en": "Urinary symptoms can result from infection or other causes. A kidney infection can be serious; a clinician should assess symptoms before choosing treatment.",
+        "bn": "প্রস্রাবের উপসর্গ সংক্রমণ বা অন্য কারণে হতে পারে। কিডনির সংক্রমণ গুরুতর হতে পারে; চিকিৎসা বাছার আগে চিকিৎসকের মূল্যায়ন দরকার।"
+      },
+      "care": {
+        "en": "Arrange medical assessment. If able and medically permitted, stay hydrated; do not use leftover or someone else's antibiotics.",
+        "bn": "চিকিৎসকের মূল্যায়নের ব্যবস্থা করুন। পারলে ও চিকিৎসাগত নিষেধ না থাকলে পর্যাপ্ত তরল পান করুন; পুরনো বা অন্যের অ্যান্টিবায়োটিক ব্যবহার করবেন না।"
+      },
+      "prep": {
+        "en": "Bring symptom timing, fever, urinary changes, pain location, pregnancy/medical history and medicine use.",
+        "bn": "উপসর্গের সময়, জ্বর, প্রস্রাবের পরিবর্তন, ব্যথার স্থান, গর্ভাবস্থা/চিকিৎসা ইতিহাস ও ওষুধ জানান।"
+      },
+      "doctor": {
+        "en": "General medicine / primary care; urology if referred",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক; প্রয়োজনে ইউরোলজি"
+      }
+    },
+    "general": {
+      "label": {
+        "en": "Other or unclear symptoms",
+        "bn": "অন্য বা অস্পষ্ট উপসর্গ"
+      },
+      "sources": [],
+      "emergency": null,
+      "urgent": null,
+      "review": null,
+      "detail": {
+        "en": "Describe the main symptom, where it occurs, any related changes and what concerns you most.",
+        "bn": "প্রধান উপসর্গ, কোথায় হচ্ছে, সংশ্লিষ্ট পরিবর্তন ও সবচেয়ে উদ্বেগের বিষয় লিখুন।"
+      },
+      "overview": {
+        "en": "The symptom description does not match a supported topic confidently. The app cannot assess the condition or exclude important causes.",
+        "bn": "উপসর্গ নির্ভরযোগ্যভাবে সমর্থিত বিষয়ের সাথে মিলছে না। অ্যাপ অবস্থা মূল্যায়ন বা গুরুত্বপূর্ণ কারণ বাদ দিতে পারে না।"
+      },
+      "care": {
+        "en": "No condition-specific self-care recommendation is available. Arrange assessment rather than guessing a diagnosis or treatment.",
+        "bn": "এই অবস্থার নির্দিষ্ট স্ব-যত্ন নির্দেশনা নেই। রোগ বা চিকিৎসা অনুমান করার বদলে মূল্যায়নের ব্যবস্থা করুন।"
+      },
+      "prep": {
+        "en": "Bring symptom timeline, current medicines, allergies and any relevant reports.",
+        "bn": "উপসর্গের সময়কাল, বর্তমান ওষুধ, অ্যালার্জি ও প্রাসঙ্গিক রিপোর্ট নিয়ে যান।"
+      },
+      "doctor": {
+        "en": "General medicine / primary care",
+        "bn": "মেডিসিন / প্রাথমিক চিকিৎসক"
+      }
+    }
+  },
+  "generalSafety": {
+    "sources": [
+      "bd999",
+      "chest",
+      "breath",
+      "stroke",
+      "confusion",
+      "crisis",
+      "anaphylaxis"
+    ],
+    "emergency": {
+      "en": "Is any of the following happening now: chest pain or pressure, serious difficulty breathing, fainting or being difficult to wake, sudden confusion, a new seizure, sudden facial droop/one-sided weakness or speech trouble, heavy bleeding, a rapidly swelling tongue/throat, overdose, or immediate risk of self-harm?",
+      "bn": "এখন কি বুকে ব্যথা বা চাপ, গুরুতর শ্বাসকষ্ট, অজ্ঞান হওয়া বা জাগানো কঠিন, হঠাৎ বিভ্রান্তি, নতুন খিঁচুনি, মুখ বেঁকে যাওয়া/শরীরের এক পাশ দুর্বল বা কথা জড়িয়ে যাওয়া, প্রচুর রক্তপাত, জিহ্বা/গলা দ্রুত ফুলে যাওয়া, অতিরিক্ত ওষুধ সেবন বা নিজের ক্ষতি করার তাৎক্ষণিক ঝুঁকি আছে?"
+    }
+  }
+}
