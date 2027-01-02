@@ -66,13 +66,13 @@
   // Historical registry identities are only label matches, not approved substitutions.
   const restricted=original.imported||original.recipient!=='Human';
   const matches=restricted?[]:records.filter(m=>!m.imported&&m.recipient==='Human'&&m.ref!==ref&&sameLabel(m,original)&&brandKey(m)!==brandKey(original)&&(!eligible(original)||base(m)!==base(original)));
-  const priced=matches.map(m=>prices.get(m.dar)).filter(p=>p&&(p.type==='dgda'||eligible(original)&&eligible(p.medicine))).map(p=>({...p,...(comparable(reference,p)||{difference:null,percent:null,comparisonPack:null})})).sort((a,b)=>{
+  const priced=matches.map(m=>prices.get(m.dar)).filter(Boolean).map(p=>({...p,...(comparable(reference,p)||{difference:null,percent:null,comparisonPack:null})})).sort((a,b)=>{
    if(a.difference!==null&&b.difference!==null)return b.difference-a.difference;
    if(a.difference!==null)return -1;if(b.difference!==null)return 1;
    if(a.type!=='dgda'&&b.type!=='dgda')return a.unitPrice-b.unitPrice;
    return a.medicine.brand.localeCompare(b.medicine.brand);
   });
-  return {original,reference,priced,unpriced:matches.filter(m=>!prices.has(m.dar)).slice(0,8),total:matches.length,restricted};
+  return {original,reference,priced,unpriced:matches.filter(m=>!prices.has(m.dar)).sort((a,b)=>a.brand.localeCompare(b.brand)||a.dar.localeCompare(b.dar)),total:matches.length,restricted};
  }
  root.MedCoPrices=Object.freeze({validate,validateDGDA,compare});
 })(globalThis);

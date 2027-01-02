@@ -28,13 +28,17 @@ const map=new Map();
 const doc={getElementById:k=>ids.get(k)||null,querySelectorAll:sel,documentElement:{lang:'en'},addEventListener(){},createElement:()=>new E(),head:{appendChild(){}}};
 const win={scrollTo(){},addEventListener(){},print(){},confirm(){return true}};
 const requests=[],aiCalls=[];
-let fail=false,useDgda=false;
+let fail=false,useDgda=false,dgdaFixtureOnly=false;
 const rawBytes=fs.readFileSync(new URL('../data/medicines.json',import.meta.url));
 const raw=JSON.parse(rawBytes.toString('utf8'));
 const fetchMock=async(url,opts={})=>{
  requests.push({url,opts});
  if(url==='./data/medicines.json')return new Response(rawBytes);
- if(url==='./data/dgda-prices.json')return useDgda?new Response(fs.readFileSync(new URL('../data/dgda-prices.json',import.meta.url))):new Response('',{status:404});
+ if(url==='./data/dgda-prices.json'){
+   if(!useDgda)return new Response('',{status:404});
+   const data=JSON.parse(fs.readFileSync(new URL('../data/dgda-prices.json',import.meta.url),'utf8'));
+   return new Response(JSON.stringify(dgdaFixtureOnly?{...data,prices:data.prices.filter(p=>p.dar==='186-0030-006')}:data));
+ }
  if(url==='./data/price-reference.json')return new Response(fs.readFileSync(new URL('../data/price-reference.json',import.meta.url)));
  if(url==='./data/health-knowledge.json')return new Response(fs.readFileSync(new URL('../data/health-knowledge.json',import.meta.url)));
  assert.equal(url,'/api/guide','no external AI or medicine API from browser');
@@ -231,3 +235,32 @@ test('cloud accounts: confirmation, account separation and history across sign-i
  T.setLang('bn');check($('rx-auto-preview').innerHTML.includes('সূত্রে উল্লেখিত প্রতি একক'),'Bangla DGDA price-unit label');
  useDgda=false;T.setLang('en');await T.checkCatalog();T.navigate('home');
  });
+
+test('every medicine search result shows a price or missing-price label, all matching brands remain visible',async()=>{
+ useDgda=true;dgdaFixtureOnly=true;T.setLang('en');T.navigate('prescriptions');await T.checkCatalog();
+ const countText=(s,token)=>s.split(token).length-1;
+ $('rx-query').value='Napa';await T.searchLive();
+ const first=$('rx-records').innerHTML;
+ check(first.includes('৳')&&first.includes('Price not listed'),'both priced and unpriced visible immediately in search');
+ check(countText(first,'Reference price</span>')===T.rx.items.length,'every search result has a price field');
+ await T.searchLive(true);
+ check(T.rx.items.length===T.rx.total&&countText($('rx-records').innerHTML,'Reference price</span>')===T.rx.total,'all pages retain priced and unpriced records');
+ $('rx-query').value='186-0030-006';await T.searchLive();
+ $('rx-item').value='186-0030-006';$('rx-item').events.change();
+ const db=context.MedCoCatalog.validate(raw);
+ const prices=context.MedCoPrices.validate(JSON.parse(fs.readFileSync(new URL('../data/price-reference.json',import.meta.url),'utf8')),db);
+ const dgda=JSON.parse(fs.readFileSync(new URL('../data/dgda-prices.json',import.meta.url),'utf8'));
+ for(const [dar,p] of context.MedCoPrices.validateDGDA({...dgda,prices:dgda.prices.filter(p=>p.dar==='186-0030-006')},db))prices.set(dar,p);
+ const review=context.MedCoPrices.compare(db,prices,'186-0030-006');
+ const preview=$('rx-auto-preview').innerHTML;
+ check(review.unpriced.length>8&&countText(preview,'Price not listed')===review.unpriced.length,'all unpriced matches in the same comparison table');
+ check(countText(preview,'<tr><td>')===review.total,'every matching brand has a table row');
+ check(preview.includes(review.total+' matching brand records'),'accurate total displayed');
+ $('rx-confirm').checked=true;$('rx-confirm').events.change();T.compareLive();
+ check(countText($('rx-results').innerHTML,'<tr><td>')===review.total,'confirmed and printable view retains every match');
+ const unknown=review.unpriced[0];$('rx-query').value=unknown.dar;await T.searchLive();
+ check($('rx-records').innerHTML.includes('Price not listed'),'unknown price not invented');
+ T.setLang('bn');
+ check($('rx-records').innerHTML.includes('দাম তালিকাভুক্ত নেই')&&$('rx-results').innerHTML.includes('দাম তালিকাভুক্ত নেই'),'Bangla missing-price status in both views');
+ useDgda=false;dgdaFixtureOnly=false;T.setLang('en');T.navigate('home');
+});

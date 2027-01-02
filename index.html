@@ -376,7 +376,7 @@
     #rx-auto-preview .rx-table,#rx-results .rx-table { overflow-x:auto; }
     #rx-auto-preview table,#rx-results table { width:100%;border-collapse:collapse;text-align:left;font-size:.8rem; }
     #rx-auto-preview th,#rx-auto-preview td,#rx-results th,#rx-results td { padding:.7rem .4rem;border-bottom:1px solid rgba(28,25,21,.12);vertical-align:top; }
-    @media print { #med-camera-modal,#view-prescriptions form,#rx-preview,#rx-text,#rx-status,#rx-detected,#view-prescriptions > .grid {display:none!important;} #rx-auto-preview .rx-table,#rx-results .rx-table {overflow:visible;} #rx-results article {break-inside:avoid;} }
+    @media print { #med-camera-modal,#view-prescriptions form,#rx-preview,#rx-text,#rx-status,#rx-detected,#view-prescriptions > .grid {display:none!important;} #rx-auto-preview .rx-table,#rx-results .rx-table {overflow:visible;} #rx-results article {break-inside:auto;} #rx-results thead {display:table-header-group;} #rx-results tr {break-inside:avoid;} }
     .med-tool:disabled,.med-primary:disabled,button:disabled {opacity:.55;cursor:not-allowed;}
     #guide-drawer {max-height:calc(100dvh - 88px);overflow-y:auto;}
 
@@ -1031,7 +1031,7 @@
        APPLICATION SCRIPT
        ================================================================ -->
   <script src="./scripts/catalog.js"></script>
-  <script src="./scripts/prices.js"></script>
+  <script src="./scripts/prices.js?v=all-results-1"></script>
   <script src="./scripts/health-guide.js"></script>
   <script src="./scripts/cloud-config.js"></script>
   <script src="./vendor/supabase-2.121.0.js"></script>
@@ -2410,17 +2410,19 @@
         if(r.restricted)html+='<p class="mt-3 text-sm">'+esc(tr('rxPriceRestricted'))+'</p>';
         else{
           html+='<h4 class="mt-4 font-semibold text-sm">'+esc(tr('rxOtherBrands'))+'</h4>';
-          if(r.priced.length){
+          if(r.total){
+            html+='<p class="mt-1 text-xs font-semibold text-ink">'+esc(num(r.total)+' '+tr('rxMatchCount')+' · '+num(r.priced.length)+' '+tr('rxWithPrices')+' · '+num(r.unpriced.length)+' '+tr('rxWithoutPrices'))+'</p>';
             html+='<p class="text-xs mt-1 text-stonewarm">'+esc(tr('rxPriceMatching'))+'</p><div class="rx-table mt-2 overflow-x-auto"><table><thead><tr><th>'+esc(tr('rxBrand'))+'</th><th>'+esc(tr('rxRefPrice'))+'</th><th>'+esc(tr('rxPriceDifference'))+'</th></tr></thead><tbody>';
             for(const p of r.priced){
               const diff=p.difference;
               const label=diff===null?tr('rxPriceNoDifference'):diff>0.0001?money(diff)+' '+tr('rxLess')+' ('+num(p.percent)+'%)':diff<-.0001?money(-diff)+' '+tr('rxMore'):tr('rxSamePrice');
               html+='<tr><td>'+medDetails(p.medicine)+'</td><td>'+priceCell(p)+'</td><td class="text-xs '+(diff>0.0001?'text-sage font-semibold':'text-stonewarm')+'">'+esc(label)+(p.comparisonPack?'<div class="text-xs font-normal">'+esc(p.comparisonPack)+'</div>':'')+'</td></tr>';
             }
+            for(const m of r.unpriced)html+='<tr><td>'+medDetails(m)+'</td><td>'+priceCell(null)+'</td><td class="text-xs text-stonewarm">—</td></tr>';
             html+='</tbody></table></div>';
-            if(original&&r.priced.some(p=>p.difference!==null)&&!r.priced.some(p=>p.difference>0.0001))html+='<p class="text-xs mt-2">'+esc(tr('rxNoCheaper'))+'</p>';
-          }else html+='<p class="mt-2 text-sm">'+esc(tr('rxNoPricedMatches'))+'</p>';
-          if(r.unpriced.length)html+='<details class="mt-3 border-t border-ink/10 pt-2"><summary class="text-xs font-semibold cursor-pointer">'+esc(tr('rxUnpriced')+' ('+num(r.unpriced.length)+')')+'</summary><div class="space-y-2 mt-2">'+r.unpriced.map(m=>'<div class="text-xs">'+medDetails(m)+' · '+esc(tr('rxPriceMissing'))+'</div>').join('')+'</div></details>';
+            if(!r.priced.length)html+='<p class="mt-2 text-xs text-stonewarm">'+esc(tr('rxNoPricedMatches'))+'</p>';
+            else if(original&&r.priced.some(p=>p.difference!==null)&&!r.priced.some(p=>p.difference>0.0001))html+='<p class="text-xs mt-2">'+esc(tr('rxNoCheaper'))+'</p>';
+          }else html+='<p class="mt-2 text-sm">'+esc(tr('rxNoMatchingBrands'))+'</p>';
         }
         return html+'<p class="mt-4 text-xs text-stonewarm">'+esc(tr('rxPriceWarning'))+'</p><div class="mt-2">'+sourceLinks()+'</div></article>';
       }
@@ -2455,7 +2457,7 @@
         suggestionBox.querySelectorAll('[data-rx-suggest]').forEach(b=>b.addEventListener('click',()=>showBrand(suggestions[Number(b.dataset.rxSuggest)])));
         const recordsBox=$('rx-records');
         recordsBox.classList.toggle('hidden',!rx.items.length||rx.searchBusy);
-        recordsBox.innerHTML=rx.items.length?'<p class="px-1 pb-2 text-xs text-stonewarm">'+esc(tr('rxPickRecord'))+'</p><div class="max-h-64 overflow-y-auto space-y-1">'+rx.items.map((m,i)=>'<button type="button" data-rx-record="'+i+'" aria-pressed="'+String(m.ref===old)+'" class="block w-full text-left rounded-lg border px-3 py-2 text-sm '+(m.ref===old?'border-sage bg-sage/10':'border-ink/10 bg-white/70 hover:border-amberdark')+'"><span class="font-semibold text-ink">'+esc([m.brand,m.strength,m.form].join(' · '))+'</span><span class="block text-xs text-stonewarm mt-1">'+esc([m.generic,m.manufacturer,'DAR: '+m.dar].join(' · '))+'</span></button>').join('')+'</div>':'';
+        recordsBox.innerHTML=rx.items.length?'<p class="px-1 pb-2 text-xs text-stonewarm">'+esc(tr('rxPickRecord'))+'</p><div class="max-h-96 overflow-y-auto space-y-2">'+rx.items.map((m,i)=>'<div class="rounded-lg border bg-white/70 overflow-hidden '+(m.ref===old?'border-sage':'border-ink/10')+'"><button type="button" data-rx-record="'+i+'" aria-pressed="'+String(m.ref===old)+'" class="block w-full text-left px-3 py-2 text-sm '+(m.ref===old?'bg-sage/10':'hover:bg-sage/5')+'"><span class="font-semibold text-ink">'+esc([m.brand,m.strength,m.form].join(' · '))+'</span><span class="block text-xs text-stonewarm mt-1">'+esc([m.generic,m.manufacturer,'DAR: '+m.dar].join(' · '))+'</span></button><div class="border-t border-ink/10 px-3 py-2 text-sm"><span class="block text-xs font-semibold text-stonewarm mb-1">'+esc(tr('rxRefPrice'))+'</span>'+priceCell(m.imported?null:priceCatalog.get(m.dar))+'</div></div>').join('')+'</div>':'';
         recordsBox.querySelectorAll('[data-rx-record]').forEach(b=>b.addEventListener('click',()=>{const m=rx.items[Number(b.dataset.rxRecord)];if(!m)return;$('rx-item').value=m.ref;$('rx-confirm').checked=false;invalidateReview();renderRx();$('rx-item').focus({preventScroll:true});$('rx-item').scrollIntoView({behavior:'auto',block:'nearest'});}));
         $('rx-search-more').classList.toggle('hidden',rx.nextOffset===null);
         $('rx-search-more').disabled=rx.searchBusy||!live.medicine;
@@ -2933,15 +2935,15 @@
         homeDesc:'Describe symptoms, attach reports, and answer focused questions. Check medicine labels and compare available reference prices in Bangladesh.',
         rxHome:'Scan a prescription, review medicine names and compare available reference prices automatically.',rxTitle:'Prescription savings',rxIntro:'Upload a prescription or type medicine names. Select each exact strength and form to see the original product price and other matching brand prices when available.',
         rxSafe:'Reference prices are not live or guaranteed. Matching labels are not evidence of bioequivalence, the same release or route, current registration, stock or suitability. Ask a pharmacist or prescriber before changing any medicine.',
-        rxConfirmTitle:'2. Select and compare medicines',rxConfirmNote:'Choose the exact product, strength, form, manufacturer and DAR from the package. Prices appear automatically when available. Confirm the identity to add it to your comparison list.',
+        rxConfirmTitle:'2. Select and compare medicines',rxConfirmNote:'All matching search records show a reference price or “Price not listed”. Select the exact product, strength, form, manufacturer and DAR from the package, then confirm its identity to add it to your comparison list.',
         rxConfirm:'I checked that this exact product, strength, form, manufacturer and DAR match the label. I will ask my pharmacist or prescriber before changing medicine.',
         rxCompare:'Add to comparison',rxResults:'3. Your medicine price comparisons',rxEmpty:'Choose an exact product above to see its reference price and matching brands. Confirm the label and add each medicine to this list. No price entry is required.',
         rxDataNote:'DGDA price-detail observations and a small pharmacy listing sample. Coverage grows as validated JSON batches are added. Source, pack size and observation dates appear with each price. Missing prices are not guessed.',
         rxPriceCoverage:'reference-priced records',rxPriceUnavailable:'reference price data unavailable',rxOriginalProduct:'Selected original product',rxRefPrice:'Reference price',rxPerTablet:'per tablet',rxTablets:'tablets',
-        rxPriceSource:'Pharmacy price source ↗',rxPriceRecent:'recent source snapshot at check',rxPriceCached:'older cached source at check; recheck',rxPriceMissing:'Price unavailable — check pharmacy listing',
+        rxPriceSource:'Pharmacy price source ↗',rxPriceRecent:'recent source snapshot at check',rxPriceCached:'older cached source at check; recheck',rxPriceMissing:'Price not listed',
         rxOtherBrands:'Other matching brand records to discuss with a pharmacist',rxPriceMatching:'Same registry-labelled ingredient, strength and form. Comparable prices are shown first; different sources or ambiguous packs are not used to calculate savings. These are not verified substitutes.',
         rxDGDAReference:'DGDA price-detail source (HTTP) ↗',rxDGDAPerUnit:'per source-labelled unit',rxDGDACompany:'DGDA-listed company',rxPriceDifference:'Difference per comparable unit',rxPriceNoDifference:'Not directly comparable',rxLess:'lower',rxMore:'higher',rxSamePrice:'Same reference price',
-        rxNoCheaper:'No lower reference price among the covered matches.',rxNoPricedMatches:'No priced matching brands collected yet.',rxUnpriced:'Additional registry matches without prices',
+        rxNoCheaper:'No lower reference price among the covered matches.',rxNoPricedMatches:'No priced matching brands collected yet.',rxUnpriced:'Additional registry matches without prices',rxMatchCount:'matching brand records',rxWithPrices:'with prices',rxWithoutPrices:'without prices',rxNoMatchingBrands:'No other matching brand records in the loaded catalogue.',
         rxPriceRestricted:'Automatic comparison is not supported for this formulation. Ask a pharmacist for an exact comparable product.',
         rxPriceWarning:'DGDA observations are collected over HTTP and show source-labelled unit prices, not guaranteed current retail quotes. Pharmacy listings may be cached. Registry label matches are not proof of therapeutic equivalence. Do not switch or change a dose without pharmacist or prescriber approval.',
         rxNeedSelect:'Check and confirm the exact product label before adding it.',rxTextNotice:'Prescription photo, OCR text and selected records stay in this browser session. Price references load from local JSON — no AI-generated prices.',
@@ -2951,15 +2953,15 @@
         homeDesc:'উপসর্গ জানান, রিপোর্ট যুক্ত করুন ও প্রশ্নের উত্তর দিন। ওষুধের লেবেল যাচাই করুন এবং বাংলাদেশের পাওয়া রেফারেন্স দাম তুলনা করুন।',
         rxHome:'প্রেসক্রিপশন স্ক্যান করুন, ওষুধের নাম যাচাই করুন এবং পাওয়া রেফারেন্স দাম স্বয়ংক্রিয়ভাবে তুলনা করুন।',rxTitle:'প্রেসক্রিপশনে সাশ্রয়',rxIntro:'প্রেসক্রিপশন আপলোড করুন বা ওষুধের নাম লিখুন। সঠিক মাত্রা ও ধরন বাছুন; পাওয়া গেলে মূল ওষুধ ও অন্য মিলে যাওয়া ব্র্যান্ডের দাম দেখুন।',
         rxSafe:'রেফারেন্স দাম লাইভ বা নিশ্চিত নয়। একই লেবেল জৈবসমতুল্যতা, একই নিঃসরণ বা সেবনপথ, বর্তমান নিবন্ধন, মজুত বা উপযোগিতার প্রমাণ নয়। ওষুধ বদলানোর আগে ফার্মাসিস্ট বা চিকিৎসকের পরামর্শ নিন।',
-        rxConfirmTitle:'২. ওষুধ বাছুন ও তুলনা করুন',rxConfirmNote:'প্যাকেট দেখে সঠিক পণ্য, মাত্রা, ধরন, প্রস্তুতকারক ও DAR বাছুন। পাওয়া গেলে দাম নিজে থেকেই দেখা যাবে। তালিকায় যোগ করতে পরিচয় নিশ্চিত করুন।',
+        rxConfirmTitle:'২. ওষুধ বাছুন ও তুলনা করুন',rxConfirmNote:'অনুসন্ধানে মিলে যাওয়া প্রতিটি পণ্যের রেফারেন্স দাম অথবা ‘দাম তালিকাভুক্ত নেই’ দেখা যাবে। প্যাকেট দেখে সঠিক পণ্য, মাত্রা, ধরন, প্রস্তুতকারক ও DAR বাছুন। তালিকায় যোগ করতে পরিচয় নিশ্চিত করুন।',
         rxConfirm:'সঠিক পণ্য, মাত্রা, ধরন, প্রস্তুতকারক ও DAR লেবেলের সাথে মিলিয়েছি। ওষুধ বদলানোর আগে ফার্মাসিস্ট বা চিকিৎসকের পরামর্শ নেব।',
         rxCompare:'তুলনায় যোগ করুন',rxResults:'৩. আপনার ওষুধের দামের তুলনা',rxEmpty:'উপরে সঠিক ওষুধ বাছলে রেফারেন্স দাম ও মিলে যাওয়া ব্র্যান্ড দেখা যাবে। লেবেল যাচাই করে প্রতিটি ওষুধ যোগ করুন। দাম লিখতে হবে না।',
         rxDataNote:'DGDA-এর মূল্যতালিকার পর্যবেক্ষণ ও অল্প কিছু ফার্মেসির তালিকাভুক্ত দাম। যাচাই করা JSON যোগ হলে দামসহ রেকর্ডের সংখ্যা বাড়বে। প্রতিটি দামের সাথে সূত্র, প্যাকের আকার ও পর্যবেক্ষণের তারিখ দেখানো হয়। অজানা দাম অনুমান করা হয় না।',
         rxPriceCoverage:'টি রেফারেন্স দামসহ তালিকা',rxPriceUnavailable:'রেফারেন্স দাম পাওয়া যায়নি',rxOriginalProduct:'বাছা মূল ওষুধ',rxRefPrice:'রেফারেন্স দাম',rxPerTablet:'প্রতি ট্যাবলেট',rxTablets:'ট্যাবলেট',
-        rxPriceSource:'ফার্মেসির দামের সূত্র ↗',rxPriceRecent:'যাচাইয়ের সময় সাম্প্রতিক সূত্র',rxPriceCached:'যাচাইয়ের সময় পুরনো ক্যাশ; আবার যাচাই করুন',rxPriceMissing:'দাম পাওয়া যায়নি — ফার্মেসির তালিকা দেখুন',
+        rxPriceSource:'ফার্মেসির দামের সূত্র ↗',rxPriceRecent:'যাচাইয়ের সময় সাম্প্রতিক সূত্র',rxPriceCached:'যাচাইয়ের সময় পুরনো ক্যাশ; আবার যাচাই করুন',rxPriceMissing:'দাম তালিকাভুক্ত নেই',
         rxOtherBrands:'ফার্মাসিস্টের সাথে আলোচনার জন্য মিলে যাওয়া অন্য ব্র্যান্ড',rxPriceMatching:'নিবন্ধনে একই উপাদান, মাত্রা ও ধরন। তুলনাযোগ্য দাম আগে দেখানো হয়; ভিন্ন সূত্র বা অস্পষ্ট প্যাকের দাম থেকে সাশ্রয় হিসাব করা হয় না। নিশ্চিত বিকল্প নয়।',
         rxDGDAReference:'DGDA মূল্যতালিকার সূত্র (HTTP) ↗',rxDGDAPerUnit:'সূত্রে উল্লেখিত প্রতি একক',rxDGDACompany:'DGDA তালিকাভুক্ত প্রস্তুতকারক',rxPriceDifference:'তুলনাযোগ্য প্রতি এককে পার্থক্য',rxPriceNoDifference:'সরাসরি তুলনাযোগ্য নয়',rxLess:'কম',rxMore:'বেশি',rxSamePrice:'একই রেফারেন্স দাম',
-        rxNoCheaper:'দামসহ তালিকাগুলোর মধ্যে কম দাম পাওয়া যায়নি।',rxNoPricedMatches:'এখনও দামসহ মিলে যাওয়া অন্য ব্র্যান্ড সংগ্রহ করা হয়নি।',rxUnpriced:'দাম ছাড়া আরও মিলে যাওয়া নিবন্ধন',
+        rxNoCheaper:'দামসহ তালিকাগুলোর মধ্যে কম দাম পাওয়া যায়নি।',rxNoPricedMatches:'এখনও দামসহ মিলে যাওয়া অন্য ব্র্যান্ড সংগ্রহ করা হয়নি।',rxUnpriced:'দাম ছাড়া আরও মিলে যাওয়া নিবন্ধন',rxMatchCount:'টি মিলে যাওয়া ব্র্যান্ডের তালিকা',rxWithPrices:'টির দাম আছে',rxWithoutPrices:'টির দাম নেই',rxNoMatchingBrands:'লোড করা তালিকায় অন্য কোনো মিলে যাওয়া ব্র্যান্ড নেই।',
         rxPriceRestricted:'এই ধরনের ওষুধের স্বয়ংক্রিয় তুলনা সম্ভব নয়। সঠিক তুলনাযোগ্য পণ্যের জন্য ফার্মাসিস্টকে জিজ্ঞেস করুন।',
         rxPriceWarning:'DGDA-এর দাম HTTP থেকে সংগৃহীত, সূত্রে উল্লেখিত প্রতি এককের দাম; বর্তমান খুচরা দাম নিশ্চিত নয়। ফার্মেসির তালিকা পুরনো ক্যাশ হতে পারে। একই নিবন্ধন লেবেল সমতুল্যতার প্রমাণ নয়। ফার্মাসিস্ট বা চিকিৎসকের অনুমোদন ছাড়া ওষুধ বা মাত্রা বদলাবেন না।',
         rxNeedSelect:'তুলনায় যোগ করার আগে সঠিক পণ্যের লেবেল মিলিয়ে নিশ্চিত করুন।',rxTextNotice:'প্রেসক্রিপশনের ছবি, OCR লেখা ও বাছা তালিকা এই ব্রাউজারের সেশনেই থাকে। দাম স্থানীয় JSON থেকে আসে — AI তৈরি করে না।',

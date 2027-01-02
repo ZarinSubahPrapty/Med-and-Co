@@ -31,3 +31,20 @@ test('malformed price, mismatched label, zero pack size and unsafe URLs rejected
  for(const bad of [{...first,packPricePoisha:0},{...first,packUnits:0},{...first,generic:'Wrong'},{...first,sourceUrl:'javascript:alert(1)'}])assert.throws(()=>P.validate({...raw,prices:[bad]},db));
  assert.throws(()=>P.validate({...raw,prices:[first,first]},db));
 });
+
+test('all matching brands are returned regardless of whether a price has been collected',()=>{
+ const original=db.find(m=>m.dar==='186-0030-006');
+ const exact=s=>String(s).normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+ const base=m=>C.norm(m.brand).replace(/ 500$/,'');
+ const expected=db.filter(m=>m.ref!==original.ref&&['generic','strength','form'].every(k=>exact(m[k])===exact(original[k]))&&exact(m.brand)!==exact(original.brand)&&base(m)!==base(original));
+ assert.ok(expected.length>8);
+ const review=P.compare(db,prices,original.ref);
+ const got=[...review.priced.map(p=>p.medicine.dar),...review.unpriced.map(m=>m.dar)];
+ assert.equal(review.total,expected.length);
+ assert.deepEqual(got.sort(),expected.map(m=>m.dar).sort());
+ assert.ok(review.unpriced.length>8,'no eight-record cap');
+ const empty=P.compare(db,new Map(),original.ref);
+ assert.equal(empty.reference,null);
+ assert.equal(empty.priced.length,0);
+ assert.equal(empty.unpriced.length,expected.length);
+});
