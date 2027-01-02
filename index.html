@@ -935,14 +935,21 @@
         <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div class="glass-sheet rounded-2xl p-5 sm:p-6">
             <h2 class="font-editorial text-xl font-semibold text-ink" data-i18n="rxUploadTitle"></h2><p class="text-xs text-stonewarm mt-2 leading-relaxed" data-i18n="rxUploadNote"></p>
-            <div class="mt-4 flex flex-wrap gap-2 no-print"><label for="rx-file" class="med-tool" data-i18n="rxPick"></label><button type="button" data-camera="rx" class="med-tool"><svg class="med-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h4l2-3h6l2 3h4a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 21 21H3A1.5 1.5 0 0 1 1.5 19.5v-10A1.5 1.5 0 0 1 3 8Z"/><circle cx="12" cy="14.5" r="3.5"/></svg> <span data-i18n="camera"></span></button><button type="button" id="rx-clear" class="med-tool" data-i18n="rxClear"></button><input type="file" id="rx-file" accept="image/*,.txt,text/plain,.pdf,application/pdf" class="hidden"></div>
+            <div class="mt-4 flex flex-wrap gap-2 no-print"><button type="button" id="rx-pick" class="med-primary" aria-controls="rx-file" data-i18n="rxPick"></button><button type="button" data-camera="rx" class="med-tool"><svg class="med-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h4l2-3h6l2 3h4a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 21 21H3A1.5 1.5 0 0 1 1.5 19.5v-10A1.5 1.5 0 0 1 3 8Z"/><circle cx="12" cy="14.5" r="3.5"/></svg> <span data-i18n="camera"></span></button><button type="button" id="rx-clear" class="med-tool" data-i18n="rxClear"></button><input type="file" id="rx-file" accept="image/*,.txt,text/plain,.pdf,application/pdf" class="hidden"></div>
             <div id="rx-preview" class="mt-4 hidden rounded-xl overflow-hidden border border-ink/15 bg-white/50"><img id="rx-image" class="max-h-72 w-full object-contain" alt=""></div>
-            <p id="rx-status" class="mt-3 text-xs text-stonewarm" role="status" aria-live="polite"></p>
-            <button type="button" id="rx-ocr" class="med-primary mt-4 hidden no-print" data-i18n="rxRead"></button>
+            <div id="rx-status-box" class="mt-3 rounded-xl border border-ink/15 bg-white/60 p-3 no-print">
+              <p id="rx-filename" class="text-xs font-semibold text-ink break-all hidden"></p>
+              <p id="rx-status" class="text-sm text-stonewarm leading-relaxed" role="status" aria-live="polite"></p>
+              <progress id="rx-progress" class="mt-2 w-full h-2 accent-[#4A614D] hidden" max="100" aria-label="Reading progress"></progress>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="rx-ocr" class="med-tool mt-2 hidden" data-i18n="rxRead"></button>
+                <button type="button" id="rx-ocr-stop" class="med-tool mt-2 hidden" data-i18n="rxStopRead"></button>
+              </div>
+            </div>
             <label for="rx-text" class="block mt-5 text-sm font-semibold text-ink" data-i18n="rxReview"></label>
             <textarea id="rx-text" rows="5" class="med-field mt-2" data-i18n-placeholder="rxTextPlaceholder"></textarea>
-            <button type="button" id="rx-find" class="med-tool mt-3 no-print" data-i18n="rxFind"></button>
-            <div id="rx-detected" class="mt-3 text-xs text-stonewarm whitespace-pre-wrap" aria-live="polite"></div><p class="mt-2 text-[11px] text-stonewarm" data-i18n="rxTextNotice"></p>
+            <button type="button" id="rx-find" class="med-primary mt-3 no-print" data-i18n="rxFind"></button>
+            <div id="rx-detected" class="mt-3 rounded-xl border border-ink/15 bg-white/60 p-3 text-sm text-stonewarm" aria-live="polite"></div><p class="mt-2 text-[11px] text-stonewarm" data-i18n="rxTextNotice"></p>
           </div>
           <div class="glass-sheet rounded-2xl p-5 sm:p-6">
             <h2 class="font-editorial text-xl font-semibold text-ink" data-i18n="rxConfirmTitle"></h2><p class="text-xs text-stonewarm mt-2" data-i18n="rxConfirmNote"></p>
@@ -954,7 +961,9 @@
                 <div class="flex flex-wrap items-center gap-2"><label for="rx-catalog-import" class="med-tool" data-i18n="rxImport"></label><input id="rx-catalog-import" type="file" accept=".json,application/json" class="hidden"><button type="button" id="rx-catalog-reset" class="med-tool" data-i18n="rxResetCatalog"></button></div>
                 <p class="mt-2 text-[11px] text-stonewarm" data-i18n="rxImportNote"></p><p id="rx-import-state" role="status" class="mt-1 text-xs text-sage"></p>
               </div>
-              <p class="text-xs text-sage" id="rx-search-state" role="status" aria-live="polite"></p>
+              <p class="text-sm font-semibold text-sage" id="rx-search-state" role="status" aria-live="polite"></p>
+              <div id="rx-search-suggestions" class="hidden rounded-xl border border-ink/15 bg-white/60 p-3 text-sm" aria-live="polite"></div>
+              <div id="rx-records" class="hidden rounded-xl border border-ink/15 bg-white/60 p-2"></div>
               <button type="button" id="rx-search-more" class="med-tool hidden" data-i18n="rxSearchMore"></button>
             </div>
             <form id="rx-form" class="mt-5 space-y-4 no-print">
@@ -2388,7 +2397,7 @@
       function aiText(c,en,bn) { c.messages.push({role:'ai',text:state.lang==='bn'?bn:en,textByLang:bilingual(en,bn)}); }
 
       // Local registration records and quote comparisons are cleared when leaving this view.
-      const rx={file:null,url:null,results:[],status:'',token:0,busy:false,items:[],searchBusy:false,compareBusy:false,searchToken:0,query:'',nextOffset:null,total:null,searchError:'',compareError:'',review:null};
+      const rx={file:null,fileKind:'',url:null,progress:null,cancelRead:null,results:[],status:'',token:0,busy:false,items:[],searchBusy:false,compareBusy:false,searchToken:0,query:'',nextOffset:null,total:null,searchError:'',compareError:'',review:null};
       const bnDigits=s=>String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
       const locale=()=>state.lang==='bn'?'bn-BD':'en-US';
       const num=n=>Number(n).toLocaleString(locale(),{maximumFractionDigits:2});
@@ -2415,15 +2424,33 @@
         $('rx-quote-candidate').value=[r.original,...r.candidates].some(m=>m.ref===old)?old:r.original.ref;
         $('rx-quote-selected').textContent=medicineLabel([r.original,...r.candidates].find(m=>m.ref===$('rx-quote-candidate').value)||r.original);
       }
+      function hintButtons(hits,attribute){
+        return '<div class="flex flex-wrap gap-2 mt-2">'+hits.map((h,i)=>'<button type="button" '+attribute+'="'+i+'" class="med-tool">'+esc(tr('rxLookUp')+': '+h.label)+'</button>').join('')+'</div>';
+      }
+      function showBrand(h){
+        if(!h||!live.medicine)return;
+        $('rx-query').value=h.term;searchLive(false);
+        $('rx-search-state').scrollIntoView({behavior:'auto',block:'nearest'});
+        $('rx-query').focus({preventScroll:true});
+      }
       function renderRx(){
         const old=$('rx-item').value;
         $('rx-item').innerHTML='<option value="">'+esc(tr('rxChoose'))+'</option>'+rx.items.map(m=>'<option value="'+esc(m.ref)+'">'+esc(medicineLabel(m))+'</option>').join('');
         $('rx-item').value=rx.items.some(m=>m.ref===old)?old:'';
         const selected=rx.items.find(m=>m.ref===$('rx-item').value);
         $('rx-selected').innerHTML=selected?medDetails(selected):'';
-        $('rx-status').textContent=rx.status?tr(rx.status):'';
+        renderRxStatus();
         renderDetected();
-        $('rx-search-state').textContent=rx.searchBusy?tr('rxSearchBusy'):rx.searchError?tr(rx.searchError):rx.total===0?tr('rxSearchEmpty'):rx.total!==null?tr('rxSearchCount')+': '+num(rx.total):'';
+        const suggestions=live.medicine&&rx.total===0&&!rx.searchError&&!rx.searchBusy?MedCoCatalog.detect(catalog,rx.query):[];
+        $('rx-search-state').textContent=rx.searchBusy?tr('rxSearchBusy'):rx.searchError?tr(rx.searchError):rx.total===0?(suggestions.length?tr('rxSearchSplit'):tr('rxSearchEmpty')):rx.total!==null?tr('rxSearchCount')+': '+num(rx.total)+(rx.items.length<rx.total?' · '+tr('rxShowing')+' '+num(rx.items.length):''):'';
+        const suggestionBox=$('rx-search-suggestions');
+        suggestionBox.classList.toggle('hidden',!suggestions.length);
+        suggestionBox.innerHTML=suggestions.length?'<p class="font-semibold">'+esc(tr('rxSeparate'))+'</p>'+hintButtons(suggestions,'data-rx-suggest'):'';
+        suggestionBox.querySelectorAll('[data-rx-suggest]').forEach(b=>b.addEventListener('click',()=>showBrand(suggestions[Number(b.dataset.rxSuggest)])));
+        const recordsBox=$('rx-records');
+        recordsBox.classList.toggle('hidden',!rx.items.length||rx.searchBusy);
+        recordsBox.innerHTML=rx.items.length?'<p class="px-1 pb-2 text-xs text-stonewarm">'+esc(tr('rxPickRecord'))+'</p><div class="max-h-64 overflow-y-auto space-y-1">'+rx.items.map((m,i)=>'<button type="button" data-rx-record="'+i+'" aria-pressed="'+String(m.ref===old)+'" class="block w-full text-left rounded-lg border px-3 py-2 text-sm '+(m.ref===old?'border-sage bg-sage/10':'border-ink/10 bg-white/70 hover:border-amberdark')+'"><span class="font-semibold text-ink">'+esc([m.brand,m.strength,m.form].join(' · '))+'</span><span class="block text-xs text-stonewarm mt-1">'+esc([m.generic,m.manufacturer,'DAR: '+m.dar].join(' · '))+'</span></button>').join('')+'</div>':'';
+        recordsBox.querySelectorAll('[data-rx-record]').forEach(b=>b.addEventListener('click',()=>{const m=rx.items[Number(b.dataset.rxRecord)];if(!m)return;$('rx-item').value=m.ref;$('rx-confirm').checked=false;invalidateReview();renderRx();$('rx-item').focus({preventScroll:true});$('rx-item').scrollIntoView({behavior:'auto',block:'nearest'});}));
         $('rx-search-more').classList.toggle('hidden',rx.nextOffset===null);
         $('rx-search-more').disabled=rx.searchBusy||!live.medicine;
         $('rx-compare-state').textContent=rx.compareError?tr(rx.compareError):'';
@@ -2441,13 +2468,18 @@
       }
       function renderDetected(){
         const field=$('rx-text'),out=$('rx-detected'),hits=live.medicine?MedCoCatalog.detect(catalog,field.value):[];
-        out.innerHTML='<p>'+esc(tr('rxSelectText'))+'</p>'+(hits.length?'<p class="mt-2 font-semibold">'+esc(tr('rxFound'))+'</p><div class="flex flex-wrap gap-1 mt-2">'+hits.map((h,i)=>'<button type="button" data-rx-found="'+i+'" class="med-tool">'+esc(h.label)+'</button>').join('')+'</div>':'');
-        out.querySelectorAll('[data-rx-found]').forEach(b=>b.addEventListener('click',()=>{const h=hits[Number(b.dataset.rxFound)];if(h){$('rx-query').value=h.term;searchLive(false);$('rx-query').focus();}}));
+        const message=!field.value.trim()?tr('rxTypeNames'):!live.medicine?tr(live.checked?'rxServiceOffline':'rxSearchBusy'):hits.length?tr('rxFound')+' '+num(hits.length):tr('rxUnknown');
+        out.innerHTML='<p class="font-semibold">'+esc(message)+'</p>'+(hits.length?'<p class="mt-1 text-xs">'+esc(tr('rxSelectText'))+'</p>'+hintButtons(hits,'data-rx-found'): '');
+        out.querySelectorAll('[data-rx-found]').forEach(b=>b.addEventListener('click',()=>showBrand(hits[Number(b.dataset.rxFound)])));
+        return hits;
       }
       function findRx(){
         const field=$('rx-text'),sel=field.value.slice(field.selectionStart||0,field.selectionEnd||0).trim();
-        if(sel&&sel.length<=80&&!/[\r\n]/.test(sel)){$('rx-query').value=sel;searchLive(false);$('rx-query').focus();}
-        else{renderDetected();if(!MedCoCatalog.detect(catalog,field.value).length)toast(tr('rxUnknown'));}
+        if(!live.medicine){renderDetected();return;}
+        if(sel&&sel.length<=80&&!/[\r\n]/.test(sel)){showBrand({term:sel});return;}
+        const hits=renderDetected();
+        if(hits.length<=1&&field.value.trim().length>=2&&field.value.trim().length<=80&&!/[\r\n]/.test(field.value.trim()))showBrand({term:field.value.trim()});
+        else if(hits.length===1)showBrand(hits[0]);
       }
       async function searchLive(more=false){
         if(rx.searchBusy||!live.medicine)return;
@@ -2485,66 +2517,120 @@
       $('rx-search').addEventListener('click',()=>searchLive(false));
       $('rx-search-more').addEventListener('click',()=>searchLive(true));
       $('rx-query').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchLive(false);}});
-      $('rx-query').addEventListener('input',()=>{if($('rx-query').value.trim()!==rx.query){rx.nextOffset=null;rx.items=[];rx.total=null;$('rx-confirm').checked=false;invalidateReview();renderRx();}});
+      $('rx-query').addEventListener('input',()=>{if($('rx-query').value.trim()!==rx.query){rx.nextOffset=null;rx.items=[];rx.total=null;rx.searchError=rx.compareError='';$('rx-confirm').checked=false;invalidateReview();renderRx();}});
       $('rx-quote-form').addEventListener('submit',e=>{e.preventDefault();compareQuotes();});
       $('rx-quote-candidate').addEventListener('change',()=>{$('rx-quote-confirm').checked=false;$('rx-quote-b-price').value='';$('rx-quote-b-units').value='1';renderReview();});
       ['rx-quote-a-price','rx-quote-a-units','rx-quote-b-price','rx-quote-b-units','rx-qty'].forEach(id=>$(id).addEventListener('input',()=>{$('rx-quote-confirm').checked=false;}));
       $('rx-confirm').addEventListener('change',()=>{if(!$('rx-confirm').checked){invalidateReview();renderRx();}});
+      function renderRxStatus(){
+        const status=$('rx-status'),name=$('rx-filename'),bar=$('rx-progress'),retry=$('rx-ocr'),stop=$('rx-ocr-stop');
+        status.textContent=tr(rx.status||'rxIdle');
+        name.textContent=rx.file?.name||'';name.classList.toggle('hidden',!rx.file);
+        $('rx-image').alt=tr('rxPhotoAlt');
+        bar.classList.toggle('hidden',!rx.busy);
+        bar.setAttribute('aria-label',tr('rxProgress'));
+        if(rx.progress===null)bar.removeAttribute('value');else bar.value=rx.progress;
+        retry.classList.toggle('hidden',rx.fileKind!=='image'||rx.busy);
+        retry.disabled=rx.busy;retry.textContent=tr(['rxReadError','rxReadTimeout','rxReadEmpty','rxImageError','rxReadStopped'].includes(rx.status)?'rxRetryRead':'rxRead');
+        stop.classList.toggle('hidden',!rx.busy);
+      }
+      function stopRxRead(){
+        rx.token++;
+        if(rx.cancelRead){const cancel=rx.cancelRead;rx.cancelRead=null;cancel();}
+        rx.busy=false;rx.progress=null;
+      }
       function clearRx(){
-        clearLiveRx();
-        rx.token++;rx.file=null;rx.busy=false;rx.results=[];rx.status='';
+        stopRxRead();clearLiveRx();
+        rx.file=null;rx.fileKind='';rx.results=[];rx.status='';
         if(rx.url)URL.revokeObjectURL(rx.url);rx.url=null;
-        $('rx-image').removeAttribute('src');$('rx-preview').classList.add('hidden');$('rx-ocr').classList.add('hidden');$('rx-ocr').disabled=false;
+        $('rx-image').removeAttribute('src');$('rx-preview').classList.add('hidden');
         $('rx-text').value='';$('rx-file').value='';renderRx();
       }
       async function loadRx(file){
         if(!file)return;
-        if(file.size>10*1024*1024 || !(file.type.startsWith('image/')||file.type==='text/plain'||/\.txt$/i.test(file.name)||file.type==='application/pdf'||/\.pdf$/i.test(file.name))){rx.status='rxFileError';renderRx();return;}
-        clearLiveRx();
-        const token=++rx.token;rx.busy=false;
-        if(rx.url)URL.revokeObjectURL(rx.url);rx.url=null;
-        rx.file=file;rx.detected=null;$('rx-text').value='';$('rx-confirm').checked=false;$('rx-item').value='';$('rx-ocr').disabled=false;
-        if(file.type.startsWith('image/')){
-          rx.url=URL.createObjectURL(file);$('rx-image').src=rx.url;$('rx-preview').classList.remove('hidden');$('rx-ocr').classList.remove('hidden');rx.status='rxLoaded';
-        }else{
-          $('rx-image').removeAttribute('src');$('rx-preview').classList.add('hidden');$('rx-ocr').classList.add('hidden');
+        clearRx();
+        const mime=(file.type||'').toLowerCase(),name=file.name||'';
+        const kind=mime.startsWith('image/')||/\.(?:jpe?g|png|webp|gif|bmp|tiff?|heic|heif)$/i.test(name)?'image':mime==='application/pdf'||/\.pdf$/i.test(name)?'pdf':mime==='text/plain'||/\.txt$/i.test(name)?'text':'';
+        if(!file.size||file.size>10*1024*1024||!kind){rx.status='rxFileError';renderRx();return;}
+        const token=rx.token;
+        rx.file=file;rx.fileKind=kind;
+        if(kind==='image'){
           try{
-            let txt;
-            if(file.type==='application/pdf'||/\.pdf$/i.test(file.name)){
-              rx.status='rxReading';renderRx();
-              const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
-              pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
-              const pdf=await pdfjs.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;
-              try{const lines=[];for(let i=1;i<=Math.min(pdf.numPages,10);i++){const page=await pdf.getPage(i);const content=await page.getTextContent();lines.push(content.items.map(x=>x.str||'').join(' '));}txt=lines.join('\n');}finally{await pdf.destroy();}
-            }else txt=await file.text();
-            if(token!==rx.token)return;$('rx-text').value=txt;rx.status=txt.trim()?'rxTxtLoaded':'rxPdfEmpty';
-          }catch{if(token===rx.token)rx.status='rxReadError';}
+            rx.url=URL.createObjectURL(file);$('rx-image').src=rx.url;$('rx-preview').classList.remove('hidden');rx.status='rxPreparing';
+          }catch{rx.status='rxImageError';renderRx();return;}
+          // Upload and camera capture both enter this same automatic OCR flow.
+          renderRx();return runOcr();
         }
-        renderRx();
+        rx.status='rxReadingFile';rx.busy=true;renderRx();
+        try{
+          let txt;
+          if(kind==='pdf'){
+            const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+            if(token!==rx.token)return;
+            pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+            const pdf=await pdfjs.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;
+            try{const lines=[];for(let i=1;i<=Math.min(pdf.numPages,10)&&token===rx.token;i++){const page=await pdf.getPage(i);const content=await page.getTextContent();lines.push(content.items.map(x=>x.str||'').join(' '));}txt=lines.join('\n');}finally{await pdf.destroy();}
+          }else txt=await file.text();
+          if(token!==rx.token)return;
+          $('rx-text').value=txt;rx.status=txt.trim()?'rxTxtLoaded':'rxPdfEmpty';
+        }catch{if(token===rx.token)rx.status='rxReadError';}
+        finally{if(token===rx.token){rx.busy=false;renderRx();}}
       }
       let ocrScript=null;
       function loadOcr(){
-        if(window.Tesseract)return Promise.resolve();
+        if(window.Tesseract?.createWorker)return Promise.resolve();
         if(!ocrScript)ocrScript=new Promise((resolve,reject)=>{
-          const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';script.onload=resolve;script.onerror=()=>{ocrScript=null;script.remove();reject(new Error('OCR unavailable'));};document.head.appendChild(script);
-        });
+          const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+          let timer;
+          const failed=()=>{clearTimeout(timer);script.onload=script.onerror=null;script.remove();reject(new Error('ocr_load_failed'));};
+          script.onload=()=>{clearTimeout(timer);if(window.Tesseract?.createWorker)resolve();else failed();};
+          script.onerror=failed;timer=setTimeout(failed,45000);document.head.appendChild(script);
+        }).catch(e=>{ocrScript=null;throw e;});
         return ocrScript;
       }
-      async function runOcr(){
-        if(!rx.file||rx.busy)return;
-        const token=rx.token;const file=rx.file;let worker;
-        rx.busy=true;rx.status='rxReading';$('rx-ocr').disabled=true;renderRx();
-        try{
-          await loadOcr(); worker=await Tesseract.createWorker('eng+ben');
-          const result=await worker.recognize(file);
-          if(token!==rx.token)return;
-          $('rx-text').value=result.data.text||'';$('rx-confirm').checked=false;invalidateReview();rx.status='rxReadDone';
-        }catch{if(token===rx.token)rx.status='rxReadError';}
-        finally{if(worker)await worker.terminate().catch(()=>{});if(token===rx.token){rx.busy=false;$('rx-ocr').disabled=false;renderRx();}}
+      function terminateOcr(worker){
+        if(worker){try{Promise.resolve(worker.terminate()).catch(()=>{});}catch{}}
       }
-      $('rx-file').addEventListener('change',e=>{loadRx(e.target.files[0]);e.target.value='';});
+      async function runOcr(){
+        if(rx.fileKind!=='image'||!rx.file||rx.busy)return;
+        const token=++rx.token,file=rx.file;let worker=null,finished=false,timer,rejectRead;
+        const active=()=>!finished&&token===rx.token;
+        const interrupted=new Promise((_,reject)=>{rejectRead=reject;});
+        rx.cancelRead=()=>rejectRead(new Error('ocr_cancelled'));
+        rx.busy=true;rx.progress=null;rx.status='rxPreparing';renderRx();
+        const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('ocr_timeout')),120000);});
+        const work=(async()=>{
+          await loadOcr();
+          if(!active())throw Error('ocr_cancelled');
+          const created=await window.Tesseract.createWorker('eng+ben',1,{
+            logger:m=>{if(active()&&m.status==='recognizing text'){
+              rx.status='rxReading';
+              rx.progress=Number.isFinite(m.progress)?Math.max(0,Math.min(100,Math.round(m.progress*100))):null;
+              renderRxStatus();
+            }},
+            errorHandler:()=>rejectRead(new Error('ocr_worker_error'))
+          });
+          if(!active()){terminateOcr(created);throw Error('ocr_cancelled');}
+          worker=created;rx.status='rxReading';renderRxStatus();
+          return worker.recognize(file);
+        })();
+        try{
+          const result=await Promise.race([work,interrupted,deadline]);
+          if(!active())return;
+          const txt=String(result?.data?.text||'');
+          $('rx-text').value=txt;$('rx-confirm').checked=false;invalidateReview();rx.status=txt.trim()?'rxReadDone':'rxReadEmpty';
+        }catch(e){if(active())rx.status=e?.message==='ocr_timeout'?'rxReadTimeout':'rxReadError';}
+        finally{
+          finished=true;clearTimeout(timer);terminateOcr(worker);
+          if(token===rx.token){rx.cancelRead=null;rx.busy=false;rx.progress=null;renderRx();}
+        }
+      }
+      $('rx-pick').addEventListener('click',()=>$('rx-file').click());
+      $('rx-file').addEventListener('change',e=>{const file=e.target.files?.[0];e.target.value='';return loadRx(file);});
+      $('rx-image').addEventListener('error',()=>{if(rx.fileKind==='image'&&rx.url){stopRxRead();rx.status='rxImageError';renderRx();}});
       $('rx-clear').addEventListener('click',clearRx);$('rx-ocr').addEventListener('click',runOcr);$('rx-find').addEventListener('click',findRx);
-      $('rx-text').addEventListener('input',()=>{$('rx-confirm').checked=false;invalidateReview();renderRx();});
+      $('rx-ocr-stop').addEventListener('click',()=>{if(rx.busy){stopRxRead();rx.status='rxReadStopped';renderRx();}});
+      $('rx-text').addEventListener('input',()=>{if(rx.busy){stopRxRead();rx.status='rxReadStopped';}$('rx-confirm').checked=false;invalidateReview();renderRx();});
       $('rx-item').addEventListener('change',()=>{$('rx-confirm').checked=false;invalidateReview();renderRx();});
       $('rx-form').addEventListener('submit',e=>{e.preventDefault();compareLive();});
       $('rx-print').addEventListener('click',()=>window.print());
@@ -2794,10 +2880,15 @@
         rxHome:'Scan a prescription, look up a registration record, and compare confirmed pharmacy quotes.',
         rxTitle:'Prescription verification & price quotes',rxIntro:'Search thousands of human-use medicine records from a DGDA-derived research JSON. Verify the exact DAR registration number and product label before comparing any pharmacy quotes.',
         rxSafe:'Historical registration data is not proof of current approval, release type, availability, bioequivalence or suitability. The app does not recommend substitutes or generate drug prices. A registered pharmacist or prescriber must confirm products and any change to treatment.',
-        rxUploadNote:'Use a clear photo, PDF or text file (10 MB max). English + Bangla OCR runs locally. Handwriting can be wrong; text PDFs: first 10 pages. Use a screenshot for scanned PDFs.',
-        rxFind:'Find possible brand names / search selection',rxSelectText:'OCR hints are word matches only. Tap a name to search all possible listings. Confirm every medicine and strength from the package.',
-        rxFound:'Possible brand text — not a confirmed product:',rxUnknown:'No exact brand text found. Correct OCR or type the exact label in English.',
-        rxSearchLabel:'Search medicine registry',rxSearchPlaceholder:'e.g. Napa, Paracetamol 500 mg, or DAR number',rxSearchBtn:'Search registry',rxSearchMore:'More records',rxSearchHint:'Search the original English label, generic, strength or DAR. A small set of Bangla aliases is available; other medicine names retain their official source spelling.',
+        rxUploadNote:'Choose a clear photo, PDF or text file (10 MB max). Photo text is read automatically on your device. The reader loads online on first use; no app installation is needed. Handwriting may be wrong. For scanned PDFs, use a screenshot.',
+        rxPick:'Upload prescription',rxIdle:'No file selected. Choose a photo or take one with the camera to begin.',rxPhotoAlt:'Selected prescription photo',rxProgress:'Text reading progress',
+        rxPreparing:'Photo received. Preparing the English and Bangla reader…',rxReading:'Reading your photo…',rxReadingFile:'Reading the file…',rxRead:'Read photo again',rxRetryRead:'Retry photo reading',rxStopRead:'Stop reading',
+        rxReadDone:'Text extracted. Check every name and strength against the original; possible brand matches appear below.',rxReadEmpty:'No readable text was found. Try a clearer photo or type the names below.',rxReadTimeout:'Photo reading took too long. Retry with a stable connection or enter the names manually.',rxReadError:'Could not finish reading the file. Check your connection and try a clearer JPG or PNG photo, or enter the names manually.',rxImageError:'This photo could not be opened. Try a JPG or PNG screenshot instead.',rxReadStopped:'Reading stopped. You can edit the text without it being overwritten.',
+        rxReview:'1. Type or review medicine names',rxTextPlaceholder:'Type or paste medicine names, preferably one per line.',rxFind:'Find medicines',rxTypeNames:'Enter medicine names above. Possible brand matches will appear here automatically.',
+        rxSelectText:'Choose one name to see its registration records. These are text matches only, not confirmed prescription medicines.',
+        rxFound:'Possible brand matches:',rxUnknown:'No exact brand text found yet. Check the spelling or search by the original English label or generic name.',
+        rxLookUp:'Search',rxSearchSplit:'No single record matches the whole search.',rxSeparate:'Possible separate names — search one at a time:',rxShowing:'Showing',rxPickRecord:'Select the exact product from the records below. Verify its strength, form, manufacturer and DAR with the package.',
+        rxSearchLabel:'Search medicine registry',rxSearchPlaceholder:'e.g. Napa, Paracetamol 500 mg, or DAR number',rxSearchBtn:'Search registry',rxSearchMore:'More records',rxSearchHint:'Search one medicine at a time using its brand, generic, strength or DAR. For several names, use the first box. A limited set of Bangla search aliases is supported.',
         rxConfirmTitle:'2. Verify exact registration record',rxConfirmNote:'Select the correct brand, manufacturer, strength, form and DAR against the package. A historic record does not confirm current registration.',
         rxMedicine:'Select exact product / DAR',rxConfirm:'I checked the exact DAR number, brand, ingredient, strength, form and manufacturer against the prescription/package, with a pharmacist if unsure.',
         rxCompare:'Review selected record',rxResults:'3. Pharmacy quote comparisons',rxDataNote:'DGDA-derived research repository file committed 12 Aug 2025; not a live regulator feed. Original source prices did not establish a comparable pack/unit basis, so all automatic price and savings recommendations are disabled.',
@@ -2822,10 +2913,15 @@
         rxHome:'প্রেসক্রিপশন স্ক্যান করুন, নিবন্ধন তালিকায় খুঁজুন এবং নিশ্চিত করা ফার্মেসির দাম তুলনা করুন।',
         rxTitle:'প্রেসক্রিপশন যাচাই ও দামের তুলনা',rxIntro:'DGDA-উৎস থেকে তৈরি গবেষণার JSON-এ মানুষের ব্যবহারের হাজারো ওষুধ খুঁজুন। ফার্মেসির দাম তুলনার আগে সঠিক DAR নিবন্ধন নম্বর ও পণ্যের লেবেল যাচাই করুন।',
         rxSafe:'পুরনো নিবন্ধন তথ্য বর্তমান অনুমোদন, নিঃসরণের ধরন, মজুত, জৈবসমতুল্যতা বা উপযোগিতার প্রমাণ নয়। অ্যাপ বিকল্প ওষুধ সুপারিশ বা দাম তৈরি করে না। নিবন্ধিত ফার্মাসিস্ট বা চিকিৎসক পণ্য ও চিকিৎসার পরিবর্তন নিশ্চিত করবেন।',
-        rxUploadNote:'স্পষ্ট ছবি, PDF বা লেখা (সর্বোচ্চ ১০ এমবি)। ইংরেজি ও বাংলা OCR স্থানীয়ভাবে চলে। হাতের লেখা ভুল হতে পারে; PDF-এর প্রথম ১০ পৃষ্ঠার লেখা পড়া হয়। স্ক্যান করা PDF-এর স্ক্রিনশট দিন।',
-        rxFind:'সম্ভাব্য ব্র্যান্ড খুঁজুন / নির্বাচিত লেখা খুঁজুন',rxSelectText:'OCR-এর ইঙ্গিত শুধু শব্দের মিল। নাম চাপলে সম্ভাব্য তালিকা দেখা যাবে। প্যাকেট দেখে প্রতিটি ওষুধ ও মাত্রা নিশ্চিত করুন।',
-        rxFound:'সম্ভাব্য ব্র্যান্ডের লেখা — নিশ্চিত পণ্য নয়:',rxUnknown:'সঠিক ব্র্যান্ডের লেখা মেলেনি। OCR ঠিক করুন বা ইংরেজিতে সঠিক লেবেল লিখুন।',
-        rxSearchLabel:'ওষুধ নিবন্ধন তালিকায় খুঁজুন',rxSearchPlaceholder:'যেমন Napa, Paracetamol 500 mg অথবা DAR নম্বর',rxSearchBtn:'নিবন্ধন খুঁজুন',rxSearchMore:'আরও তালিকা',rxSearchHint:'মূল ইংরেজি লেবেল, জেনেরিক, মাত্রা বা DAR লিখুন। কিছু বাংলায় নাম খোঁজা যায়; অন্য নাম মূল সূত্রের বানানেই থাকে।',
+        rxUploadNote:'স্পষ্ট ছবি, PDF বা লেখা বেছে নিন (সর্বোচ্চ ১০ এমবি)। ছবির লেখা আপনার ডিভাইসেই স্বয়ংক্রিয়ভাবে পড়া হয়। প্রথমবার পাঠকটি অনলাইনে লোড হয়; কোনো অ্যাপ ইনস্টল করতে হয় না। হাতের লেখা ভুল হতে পারে। স্ক্যান করা PDF-এর স্ক্রিনশট দিন।',
+        rxPick:'প্রেসক্রিপশন আপলোড করুন',rxIdle:'কোনো ফাইল বাছা হয়নি। ছবি বেছে নিন বা ক্যামেরায় ছবি তুলুন।',rxPhotoAlt:'বাছা প্রেসক্রিপশনের ছবি',rxProgress:'লেখা পড়ার অগ্রগতি',
+        rxPreparing:'ছবি পাওয়া গেছে। ইংরেজি ও বাংলা লেখা পড়ার প্রস্তুতি চলছে…',rxReading:'ছবির লেখা পড়া হচ্ছে…',rxReadingFile:'ফাইল পড়া হচ্ছে…',rxRead:'আবার ছবির লেখা পড়ুন',rxRetryRead:'আবার চেষ্টা করুন',rxStopRead:'লেখা পড়া বন্ধ করুন',
+        rxReadDone:'লেখা পাওয়া গেছে। মূল ছবির সাথে প্রতিটি নাম ও মাত্রা মিলিয়ে নিন; সম্ভাব্য ব্র্যান্ড নিচে দেখা যাবে।',rxReadEmpty:'পাঠযোগ্য লেখা পাওয়া যায়নি। আরও স্পষ্ট ছবি দিন বা নাম লিখুন।',rxReadTimeout:'লেখা পড়তে অনেক সময় লাগছে। স্থিতিশীল সংযোগে আবার চেষ্টা করুন বা নিজে নাম লিখুন।',rxReadError:'ফাইল পড়া যায়নি। সংযোগ পরীক্ষা করে স্পষ্ট JPG বা PNG ছবি দিয়ে চেষ্টা করুন বা নাম লিখুন।',rxImageError:'ছবিটি খোলা যায়নি। JPG বা PNG স্ক্রিনশট দিয়ে চেষ্টা করুন।',rxReadStopped:'লেখা পড়া বন্ধ হয়েছে। এখন আপনার লেখা আর স্বয়ংক্রিয়ভাবে বদলাবে না।',
+        rxReview:'১. ওষুধের নাম লিখুন বা যাচাই করুন',rxTextPlaceholder:'ওষুধের নাম লিখুন বা পেস্ট করুন, সম্ভব হলে প্রতি লাইনে একটি।',rxFind:'ওষুধ খুঁজুন',rxTypeNames:'উপরে ওষুধের নাম লিখুন। সম্ভাব্য ব্র্যান্ডের মিল এখানে নিজে থেকেই দেখা যাবে।',
+        rxSelectText:'নিবন্ধন তালিকা দেখতে একটি নাম বেছে নিন। এগুলো শুধু লেখার মিল, প্রেসক্রিপশনের নিশ্চিত ওষুধ নয়।',
+        rxFound:'সম্ভাব্য ব্র্যান্ডের মিল:',rxUnknown:'এখনও সঠিক ব্র্যান্ডের মিল নেই। বানান যাচাই করুন অথবা মূল ইংরেজি লেবেল বা জেনেরিক নাম দিয়ে খুঁজুন।',
+        rxLookUp:'খুঁজুন',rxSearchSplit:'পুরো অনুসন্ধানের সাথে কোনো একটি তালিকা মেলেনি।',rxSeparate:'সম্ভাব্য আলাদা নাম — একটি করে খুঁজুন:',rxShowing:'দেখানো হচ্ছে',rxPickRecord:'নিচের তালিকা থেকে সঠিক পণ্য বেছে নিন। প্যাকেট দেখে মাত্রা, ধরন, প্রস্তুতকারক ও DAR যাচাই করুন।',
+        rxSearchLabel:'ওষুধ নিবন্ধন তালিকায় খুঁজুন',rxSearchPlaceholder:'যেমন Napa, Paracetamol 500 mg অথবা DAR নম্বর',rxSearchBtn:'নিবন্ধন খুঁজুন',rxSearchMore:'আরও তালিকা',rxSearchHint:'ব্র্যান্ড, জেনেরিক, মাত্রা বা DAR দিয়ে একটি করে ওষুধ খুঁজুন। একাধিক নামের জন্য প্রথম ঘরটি ব্যবহার করুন। সীমিত কিছু বাংলা নাম দিয়েও খোঁজা যায়।',
         rxConfirmTitle:'২. সঠিক নিবন্ধন তালিকা যাচাই',rxConfirmNote:'প্যাকেটের সাথে ব্র্যান্ড, প্রস্তুতকারক, মাত্রা, ধরন ও DAR মিলিয়ে নিন। পুরনো তালিকা বর্তমান নিবন্ধনের প্রমাণ নয়।',
         rxMedicine:'সঠিক পণ্য / DAR বাছুন',rxConfirm:'প্রেসক্রিপশন বা প্যাকেটের সাথে DAR নম্বর, ব্র্যান্ড, উপাদান, মাত্রা, ধরন ও প্রস্তুতকারক মিলিয়েছি; সন্দেহ হলে ফার্মাসিস্টকে জিজ্ঞেস করেছি।',
         rxCompare:'নির্বাচিত তালিকা দেখুন',rxResults:'৩. ফার্মেসির দামের তুলনা',rxDataNote:'DGDA-উৎস থেকে তৈরি গবেষণার ফাইল ১২ আগস্ট ২০২৫-এ কমিট করা; লাইভ সরকারি তথ্য নয়। মূল দামের প্যাক বা এককের ভিত্তি নিশ্চিত নয়, তাই স্বয়ংক্রিয় দাম ও সাশ্রয়ের সুপারিশ বন্ধ।',
