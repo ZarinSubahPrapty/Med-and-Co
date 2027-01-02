@@ -1,10 +1,10 @@
-# Med&Co V8.1 — Free Supabase setup, step by step
+# Med&Co — Supabase setup, step by step
 
-You do not need a paid AI key, Oshudh key or paid server. The app remains a zero-build Vercel site. Cross-device accounts require a **configured Supabase project**. This ZIP has no connected project; the settings file is intentionally blank. Before setup, create local preview accounts for testing, or use guest mode. Never use real medical records for this prototype.
+Core guest features do not require a paid AI key or medicine API. Cross-device accounts require a **configured Supabase project**. The optional Gemini navigation key is configured separately on Vercel. If your current site is already connected, do not recreate the project or overwrite its public configuration; skip directly to the verification steps. Never use real medical records for this prototype.
 
 ## 0. Preview the corrected login page first
 
-Extract the whole ZIP (including images/, scripts/, vendor/ and data/). Open index.html for a quick visual preview, or run `python -m http.server 8000` from that folder and open http://localhost:8000 for full medicine catalogue and account testing. An HTTPS Vercel preview also works.
+In a checkout/download of the full repository (including images/, scripts/, vendor/ and data/), open index.html for a quick visual preview, or run `python -m http.server 8000` from that folder and open http://localhost:8000 for full medicine catalogue and account testing. An HTTPS Vercel preview also works.
 
 The login screen displays Sign in and Create account, animated original photos, a pause/resume control, Bangla and English options, and guest access. The old paragraph has been removed. Images, fonts, Tailwind runtime, Supabase SDK and the login code are included locally.
 
@@ -14,7 +14,7 @@ While both config fields are empty, accounts use a password-encrypted browser-on
 
 1. Sign into https://supabase.com/dashboard and choose New project.
 2. Choose a Free organization/plan, give the project a name (e.g. MedCo), generate a strong database password, and choose an available region. Store that password privately; never add it to GitHub or this app.
-3. Wait for the project to finish provisioning. The current Free plan includes 500 MB database storage and 50,000 monthly active users, subject to plan limits and project pausing after low activity. Check https://supabase.com/pricing.
+3. Wait for the project to finish provisioning. Check the current plan limits, email restrictions and idle policy at https://supabase.com/pricing before relying on the service.
 
 ## 2. Install the database schema **before** adding public keys
 
@@ -28,8 +28,8 @@ While both config fields are empty, accounts use a password-encrypted browser-on
 1. Go to Authentication → Sign In / Providers → Email (dashboard labels may vary). Enable email/password sign-in and new user signups. Set minimum password length to 12 characters if available.
 2. **For fictional-data testing at no charge:** temporarily turn off Confirm email. Users can register with an email address and sign in immediately. This does not verify email ownership and is not suitable for public production use. Use test accounts only and do not treat the email as authenticated identity beyond the login credentials.
 3. **For public accounts:** keep Confirm email enabled and configure a permitted custom SMTP provider in Authentication → Emails / SMTP settings. You may choose an eligible free email sending tier, but verify its limits, acceptable use and sender/domain requirements. Supabase's built-in test mail service is limited to project team addresses and 2 emails/hour; confirmation and password-reset messages to arbitrary users won't work unless custom delivery is configured. If you're not ready for this, stick to fictional test accounts. Do not falsely tell users email verification or reset is available before testing it.
-4. Under Authentication → URL Configuration, set Site URL to your actual deployed Vercel origin (for example https://YOUR-PROJECT.vercel.app/).
-5. Add exact redirect URLs for the deployed root and reset page: https://YOUR-PROJECT.vercel.app/ and https://YOUR-PROJECT.vercel.app/?medco_reset=1 . If you test locally, add http://localhost:8000/ and http://localhost:8000/?medco_reset=1 . Use your own URL rather than these placeholders. Avoid broad production redirect wildcards.
+4. Under Authentication → URL Configuration, set Site URL to your actual deployed Vercel origin (for example https://medandco.vercel.app/).
+5. Add exact redirect URLs for the deployed root and reset page: https://medandco.vercel.app/ and https://medandco.vercel.app/?medco_reset=1 . If you test locally, add http://localhost:8000/ and http://localhost:8000/?medco_reset=1 . Use your own URL rather than these placeholders. Avoid broad production redirect wildcards.
 
 ## 4. Connect the site
 
@@ -47,7 +47,7 @@ While both config fields are empty, accounts use a password-encrypted browser-on
 
 1. Open your repository: https://github.com/ZarinSubahPrapty/Med-and-Co
 2. Prefer a new preview branch first. Upload index.html, scripts/, vendor/, images/, data/, tests/, tools/, supabase/, package.json, vercel.json and README/SETUP files to repository root (not inside a nested medco-cloud directory). Delete the old scripts/accounts.js and tests/accounts.test.mjs if replacing v7. The three original photos are included from your GitHub repository. Two mislabeled AVIF files were converted to JPEG for compatibility, with the same filenames; existing original photos can also be retained.
-3. Vercel → project → Settings: Framework Preset Other, Root Directory repository root, no build command, no mandatory environment variables. Commit changes, wait for deployment. Ensure actual HTTPS deployment URL is on the Supabase redirect list.
+3. Vercel → project → Settings: Framework Preset Other, Root Directory repository root, no build command; retain api/guide.mjs as a serverless function. The only optional AI secret is GEMINI_API_KEY (see [README](README.md#configure-deployment)). Commit changes, wait for deployment. Ensure actual HTTPS deployment URL is on the Supabase redirect list.
 4. If you are not yet ready to connect Supabase, leave both configuration fields blank; guest and local preview accounts work. No cross-device sync until configuration.
 
 ## 6. Test cross-device access and isolation (critical)
