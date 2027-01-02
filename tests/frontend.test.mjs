@@ -4,8 +4,17 @@ import fs from 'node:fs'; import vm from 'node:vm'; import assert from 'node:ass
 class E{
 constructor(obj={tag:'div',attributes:{}}){this.attrs=obj.attributes;this.id=this.attrs.id;this.tagName=obj.tag.toUpperCase();this.value=this.attrs.value||'';this.checked=false;this.textContent='';this.innerHTML='';this.style={};this.files=[];this.disabled=false;this.dataset={};Object.keys(this.attrs).filter(k=>k.startsWith('data-')).forEach(k=>this.dataset[k.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=this.attrs[k]);const c=new Set((this.attrs.class||'').split(/\s+/));this.classList={add:(...l)=>l.forEach(x=>c.add(x)),remove:(...l)=>l.forEach(x=>c.delete(x)),contains:x=>c.has(x),toggle:(x,flag)=>{if(flag===undefined)flag=!c.has(x);flag?c.add(x):c.delete(x);return flag}};this.events={};}
 setAttribute(k,v){this.attrs[k]=v} getAttribute(k){return this.attrs[k]??null} removeAttribute(k){delete this.attrs[k]}
-addEventListener(k,f){this.events[k]=f} querySelectorAll(){return[]} querySelector(s){if(s==='span')return this.span||(this.span=new E());return new E()}
-focus(){} scrollIntoView(){}
+addEventListener(k,f){this.events[k]=f} querySelectorAll(s){
+ if(!['[data-rx-found]','[data-rx-suggest]','[data-rx-record]'].includes(s))return [];
+ const attr=s.slice(1,-1), key=attr.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase());
+ return Array.from(this.innerHTML.matchAll(new RegExp(attr+'="([0-9]+)"','g')),m=>{
+   const prior=this.dynamicButtons?.get(attr+':'+m[1]);if(prior)return prior;
+   const e=new E({tag:'button',attributes:{[attr]:m[1]}});e.dataset[key]=m[1];
+   (this.dynamicButtons??=new Map()).set(attr+':'+m[1],e);return e;
+ });
+} querySelector(s){if(s==='span')return this.span||(this.span=new E());return new E()}
+set innerHTML(v){this._html=v;this.dynamicButtons=new Map()} get innerHTML(){return this._html||''}
+focus(){} scrollIntoView(){} click(){this.events.click?.()}
 }
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'');
@@ -34,11 +43,13 @@ const fetchMock=async(url,opts={})=>{
  if(fail)return new Response(JSON.stringify({error:'unavailable'}),{status:503});
  return new Response(JSON.stringify({plan:[...payload.topics].reverse(),engine:'gemini'}));
 };
-const Tesseract={createWorker:async lang=>{assert.equal(lang,'eng+ben');return{recognize:async()=>({data:{text:'Fexo 120 mg\nনাপা ৫০০'}}),terminate:async()=>{}}}};
+let ocrRecognize=async()=>({data:{text:'Fexo 120 mg\nনাপা ৫০০'}}),ocrRuns=0,ocrTerminates=0;
+const Tesseract={createWorker:async (lang,oem,opts)=>{assert.equal(lang,'eng+ben');assert.equal(oem,1);return{recognize:async()=>{ocrRuns++;opts.logger({status:'recognizing text',progress:.42});return ocrRecognize();},terminate:async()=>{ocrTerminates++;}}}};
 win.Tesseract=Tesseract;win.fetch=fetchMock;
 const mockDB=mockSupabase(),sessionMap=new Map(),location=new URL('https://medco.test/');
-const context={MEDCO_SUPABASE:{url:'https://fixture.supabase.co',publishableKey:'sb_publishable_fixture'},supabase:mockDB,sessionStorage:{getItem:k=>sessionMap.get(k)??null,setItem:(k,v)=>sessionMap.set(k,v),removeItem:k=>sessionMap.delete(k)},location,history:{replaceState(a,b,v){location.href=v;}},URLSearchParams,queueMicrotask,document:doc,window:win,localStorage:{getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)},console,setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},navigator:{},URL,File:global.File,Blob:global.Blob,AbortController,AbortSignal,fetch:fetchMock,Tesseract,crypto:webcrypto,TextDecoder,TextEncoder,Uint8Array};
-const source=Array.from(html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)).at(-1)[1].replace('checkCatalog();\n    })();','globalThis.TEST={state,live,rx,enterApp,signOut,submitAuth,bootstrapAuth,refreshCloudCases,changeAuthMode,persist,navigate,submitCase,handoffFromHome,askGuide,setLang,searchLive,compareLive,renderRx,clearRx,checkCatalog,refreshLive,activeCase,createCase,tr,toggleGeminiGuide,loadRx,runOcr,importCatalog,compareQuotes}; checkCatalog();\n    })();');
+let ocrDeadline;
+const context={MEDCO_SUPABASE:{url:'https://fixture.supabase.co',publishableKey:'sb_publishable_fixture'},supabase:mockDB,sessionStorage:{getItem:k=>sessionMap.get(k)??null,setItem:(k,v)=>sessionMap.set(k,v),removeItem:k=>sessionMap.delete(k)},location,history:{replaceState(a,b,v){location.href=v;}},URLSearchParams,queueMicrotask,document:doc,window:win,localStorage:{getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)},console,setTimeout:(fn,ms)=>{if(ms===120000)ocrDeadline=fn;return 0},clearTimeout(){},setInterval:()=>0,clearInterval(){},navigator:{},URL,File:global.File,Blob:global.Blob,AbortController,AbortSignal,fetch:fetchMock,Tesseract,crypto:webcrypto,TextDecoder,TextEncoder,Uint8Array};
+const source=Array.from(html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)).at(-1)[1].replace('checkCatalog();\n    })();','globalThis.TEST={state,live,rx,enterApp,signOut,submitAuth,bootstrapAuth,refreshCloudCases,changeAuthMode,persist,navigate,submitCase,handoffFromHome,askGuide,setLang,searchLive,compareLive,renderRx,clearRx,checkCatalog,refreshLive,activeCase,createCase,tr,toggleGeminiGuide,loadRx,runOcr,acceptCamera,importCatalog,compareQuotes}; checkCatalog();\n    })();');
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(new URL('../scripts/catalog.js',import.meta.url),'utf8'),context);
 vm.runInContext(fs.readFileSync(new URL('../scripts/cloud-accounts.js',import.meta.url),'utf8'),context);
@@ -85,7 +96,7 @@ check(!html.slice(html.indexOf('id="view-home"'),html.indexOf('id="view-cases"')
 check(html.includes('#app-shell header nav { display: flex !important; }'),'desktop menu override');
 T.navigate('prescriptions');await T.loadRx(new File(['Fexo 120 mg\nNapa 500 mg'],'sample.txt',{type:'text/plain'}));
 check($('rx-text').value.includes('Fexo')&&$('rx-detected').innerHTML.toLowerCase().includes('fexo'),'text extraction and word-based brand hints');
-await T.loadRx(new File(['fixture image bytes'],'sample.jpg',{type:'image/jpeg'}));await T.runOcr();
+await T.loadRx(new File(['fixture image bytes'],'sample.jpg',{type:'image/jpeg'}));
 check($('rx-text').value.includes('নাপা')&&$('rx-detected').innerHTML.toLowerCase().includes('fexo'),'mocked bilingual OCR used locally');
 $('rx-query').value='186-0030-006';await T.searchLive();
 check(T.rx.items.length===1&&T.rx.items[0].dar==='186-0030-006','exact DAR lookup');
@@ -106,6 +117,69 @@ T.navigate('home');check(T.rx.results.length===0&&$('rx-text').value===''&&!T.rx
 check(!JSON.stringify([...map]).includes('Fexo 120 mg'),'prescription info not persisted');
 check(requests.every(r=>['./data/medicines.json','./data/health-knowledge.json','/api/guide'].includes(r.url)),'only local registry and safe same-origin guide endpoint');
 console.log('All simulated frontend checks passed.');
+});
+
+test('prescription search: multiple typed brands, separate lookup buttons, visible exact records and bilingual feedback',async()=>{
+ T.setLang('en');T.navigate('prescriptions');await T.checkCatalog();
+ $('rx-text').value='Napa Momento';$('rx-text').events.input();
+ check($('rx-detected').innerHTML.includes('Search: napa')&&$('rx-detected').innerHTML.includes('Search: momento'),'multi-name entry immediately shows separate search actions');
+ $('rx-find').events.click();
+ check($('rx-detected').querySelectorAll('[data-rx-found]').length===2,'Find medicines retains separate choices');
+ $('rx-detected').querySelectorAll('[data-rx-found]')[0].events.click();
+ check(T.rx.total===33&&$('rx-records').innerHTML.includes('Napa')&&$('rx-records').querySelectorAll('[data-rx-record]').length===25,'Napa records visible with pagination');
+ $('rx-records').querySelectorAll('[data-rx-record]')[0].events.click();
+ check($('rx-item').value===T.rx.items[0].ref&&$('rx-selected').innerHTML.includes('DAR:')&&!$('rx-confirm').checked&&!T.rx.review,'visible record selects exact DAR without auto-confirming');
+ $('rx-query').value='Napa Momento';$('rx-query').events.input();await T.searchLive();
+ check(T.rx.total===0&&$('rx-search-state').textContent.includes('No single record')&&!$('rx-search-suggestions').classList.contains('hidden'),'combined right-side search explains no exact match');
+ check($('rx-search-suggestions').innerHTML.includes('Search: napa')&&$('rx-search-suggestions').innerHTML.includes('Search: momento'),'combined search recovers with both separate search choices');
+ T.setLang('bn');check($('rx-search-suggestions').innerHTML.includes('খুঁজুন: momento'),'Bangla search recovery is localized');
+ $('rx-search-suggestions').querySelectorAll('[data-rx-suggest]')[1].events.click();
+ check(T.rx.total===2&&$('rx-records').querySelectorAll('[data-rx-record]').length===2&&$('rx-records').innerHTML.includes('Momento'),'Momento results visible, not auto-selected');
+ check(!$('rx-confirm').checked&&!T.rx.review&&T.rx.results.length===0,'no automatic approval, price or substitution');
+ T.setLang('en');$('rx-query').value='gibberishbrandzz';$('rx-query').events.input();await T.searchLive();
+ check($('rx-search-suggestions').classList.contains('hidden')&&$('rx-search-state').textContent.includes('No matching record'),'unknown brand still has accurate no-match feedback');
+ T.navigate('home');check($('rx-records').classList.contains('hidden')&&$('rx-search-suggestions').classList.contains('hidden'),'search results cleared on leaving the prescription page');
+});
+
+test('photo upload: automatic OCR, feedback, retry and cancellation preserve review text',async()=>{
+ T.setLang('en');T.navigate('prescriptions');await T.checkCatalog();
+ const photo=new File(['fixture photo bytes'],'test-photo.png',{type:'image/png'});
+ let picked=0;$('rx-file').addEventListener('click',()=>{picked++;});$('rx-pick').events.click();
+ check(picked===1,'visible upload button opens file input');
+ const before=ocrRuns;let finish;
+ ocrRecognize=()=>new Promise(resolve=>{finish=resolve;});
+ $('rx-file').files=[photo];const upload=$('rx-file').events.change({target:$('rx-file')});
+ await new Promise(r=>setImmediate(r));
+ check(T.rx.busy&&ocrRuns===before+1&&!$('rx-preview').classList.contains('hidden'),'upload starts OCR and shows preview without extra click');
+ check($('rx-filename').textContent==='test-photo.png'&&$('rx-status').textContent.includes('Reading your photo')&&$('rx-progress').value===42&&!$('rx-progress').classList.contains('hidden'),'file name, reading state and progress visible');
+ finish({data:{text:'Napa\nMomento'}});await upload;
+ check(!T.rx.busy&&$('rx-text').value==='Napa\nMomento'&&$('rx-status').textContent.includes('Text extracted')&&$('rx-detected').innerHTML.includes('Search: momento'),'automatic extraction makes both individual search actions visible');
+ check(!$('rx-confirm').checked&&!T.rx.review&&T.rx.results.length===0,'OCR never confirms a medicine or generates an automatic price');
+ ocrRecognize=async()=>{throw Error('simulated OCR failure');};await $('rx-ocr').events.click();
+ check($('rx-status').textContent.includes('Could not finish')&&$('rx-ocr').textContent==='Retry photo reading'&&!$('rx-ocr').disabled,'OCR error provides working retry');
+ ocrRecognize=async()=>({data:{text:'   '}});await $('rx-ocr').events.click();
+ check($('rx-status').textContent.includes('No readable text'),'blank OCR reports failure instead of success');
+ ocrRecognize=()=>new Promise(resolve=>{finish=resolve;});const timed=$('rx-ocr').events.click();
+ await new Promise(r=>setImmediate(r));ocrDeadline();await timed;
+ finish({data:{text:'late timeout result'}});await new Promise(r=>setImmediate(r));
+ check($('rx-status').textContent.includes('took too long')&&!T.rx.busy&&$('rx-ocr').textContent==='Retry photo reading','timeout releases reader and late results are ignored');
+ ocrRecognize=()=>new Promise(resolve=>{finish=resolve;});const pending=$('rx-ocr').events.click();
+ await new Promise(r=>setImmediate(r));
+ $('rx-text').value='Manual review';$('rx-text').events.input();await pending;
+ finish({data:{text:'late OCR result'}});await new Promise(r=>setImmediate(r));
+ check($('rx-text').value==='Manual review'&&!T.rx.busy&&$('rx-status').textContent.includes('Reading stopped'),'typing cancels OCR and blocks late overwrite');
+ ocrRecognize=()=>new Promise(resolve=>{finish=resolve;});const abandoned=T.loadRx(photo);
+ await new Promise(r=>setImmediate(r));const prior=ocrTerminates;T.navigate('home');await abandoned;
+ finish({data:{text:'private late result'}});await new Promise(r=>setImmediate(r));
+ check(ocrTerminates>prior&&$('rx-text').value===''&&!T.rx.file&&$('rx-preview').classList.contains('hidden'),'navigation cancels worker and clears photo and text');
+ T.navigate('prescriptions');
+ await T.loadRx(new File(['unsupported'],'unknown.exe',{type:'application/octet-stream'}));
+ check($('rx-status').textContent.includes('Choose a readable image')&&!T.rx.file,'invalid file gives explicit feedback');
+ T.setLang('bn');check($('rx-status').textContent===T.tr('rxFileError')&&/[\u0980-\u09ff]/.test($('rx-status').textContent),'Bangla file feedback available');
+ T.setLang('en');ocrRecognize=async()=>({data:{text:'Napa\nMomento'}});T.acceptCamera(photo,'rx');
+ await new Promise(r=>setImmediate(r));
+ check(T.rx.file===photo&&$('rx-text').value==='Napa\nMomento','camera capture enters the same automatic OCR flow');
+ ocrRecognize=async()=>({data:{text:'Fexo 120 mg\nনাপা ৫০০'}});T.navigate('home');
 });
 
 test('cloud accounts: confirmation, account separation and history across sign-ins',async()=>{
