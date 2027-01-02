@@ -85,6 +85,9 @@
     }
 
     .hidden { display: none !important; }
+    @media (min-width: 768px) {
+      #app-shell header nav { display: flex !important; }
+    }
 
     /* ---------------- LOGIN SCREEN (EXACT DARK SPLIT) ---------------- */
     #login-view {
@@ -623,7 +626,6 @@
           <div class="flex items-start gap-3"><div class="w-9 h-9 rounded-lg border border-sage/35 bg-sage/10 flex items-center justify-center text-sage text-lg shrink-0" aria-hidden="true">৳</div><div><h2 class="font-semibold text-ink" data-i18n="rxTitle"></h2><p class="mt-1 text-sm text-stonewarm" data-i18n="rxHome"></p></div></div>
           <button type="button" data-nav="prescriptions" class="med-primary" data-i18n="rxOpen"></button>
         </div>
-        <div class="rounded-xl border border-ink/15 bg-white/55 p-3 no-print mt-5 max-w-[820px]"><div data-ai-status class="text-xs font-semibold text-sage" role="status"></div><label class="mt-2 flex items-center gap-2 text-sm font-semibold text-ink"><input type="checkbox" data-ai-consent class="accent-[#B85D30]" disabled><span data-i18n="aiOpt"></span></label><p class="mt-1.5 text-[11px] text-stonewarm leading-relaxed" data-i18n="aiPrivacy"></p></div>
         <!-- Open Borderless 3-Column Featured Sample Cases -->
         <div class="mt-16 pt-10 border-t hr-ink">
           <div class="flex flex-wrap items-end justify-between gap-3 mb-8">
@@ -675,7 +677,6 @@
               <button type="button" id="btn-print-case" class="hidden px-3 py-1.5 rounded-lg border border-ink/20 text-xs font-medium text-ink hover:bg-ink/5 transition-colors no-print" data-i18n="btnPrintBrief">Print brief</button>
             </div>
 
-            <div class="rounded-xl border border-ink/15 bg-white/55 p-3 no-print mt-4"><div data-ai-status class="text-xs font-semibold text-sage" role="status"></div><label class="mt-2 flex items-center gap-2 text-sm font-semibold text-ink"><input type="checkbox" data-ai-consent class="accent-[#B85D30]" disabled><span data-i18n="aiOpt"></span></label><p class="mt-1.5 text-[11px] text-stonewarm leading-relaxed" data-i18n="aiPrivacy"></p></div>
             <p id="case-ai-wait" class="text-xs text-sage pt-2 no-print" role="status" aria-live="polite"></p>
             <p class="text-xs text-oxblood mt-2" data-i18n="emergencyBanner"></p>
             <!-- Thread -->
@@ -857,6 +858,11 @@
               <p class="md:col-span-8 text-sm sm:text-[15px] text-stonewarm leading-relaxed" data-i18n="meth4D"></p>
             </div>
           </div>
+          <div class="mt-10 pt-8 border-t hr-ink">
+            <h2 class="font-editorial text-2xl font-semibold text-ink" data-i18n="healthLibraryTitle"></h2>
+            <p class="text-sm text-stonewarm mt-2" data-i18n="healthLibraryIntro"></p>
+            <div id="health-library" class="mt-5 grid sm:grid-cols-2 gap-3"></div>
+          </div>
         </div>
       </section>
 
@@ -875,7 +881,7 @@
             <button type="button" data-guide-q="login" class="px-3 py-1.5 rounded-full glass-action-box text-xs font-medium text-ink" data-i18n="gqLogin">Is login required?</button>
           </div>
 
-          <div class="rounded-xl border border-ink/15 bg-white/55 p-3 no-print mt-5"><div data-ai-status class="text-xs font-semibold text-sage" role="status"></div><label class="mt-2 flex items-center gap-2 text-sm font-semibold text-ink"><input type="checkbox" data-ai-consent class="accent-[#B85D30]" disabled><span data-i18n="aiOpt"></span></label><p class="mt-1.5 text-[11px] text-stonewarm leading-relaxed" data-i18n="aiPrivacy"></p></div>
+          <div class="mt-4 no-print"><label class="flex items-center gap-2 text-xs font-medium text-ink"><input type="checkbox" data-ai-consent class="accent-[#B85D30]"><span data-i18n="aiOpt"></span></label><p class="mt-1 text-[11px] text-stonewarm leading-relaxed" data-i18n="aiPrivacy"></p><p data-ai-status class="text-[11px] text-sage mt-1" role="status"></p></div>
           <p id="guide-ai-wait" class="mt-2 text-xs text-sage" role="status" aria-live="polite"></p>
           <div id="guide-page-thread" class="py-7 space-y-4 min-h-[220px] max-h-[400px] overflow-y-auto"></div>
 
@@ -974,7 +980,7 @@
       <span class="font-editorial font-semibold text-base text-ink" data-i18n="navGuide">Guide Agent</span>
       <button type="button" id="btn-close-guide-drawer" class="text-stonewarm hover:text-ink text-sm">✕</button>
     </div>
-    <div class="mx-3 mt-2"><div class="rounded-xl border border-ink/15 bg-white/55 p-3 no-print "><div data-ai-status class="text-xs font-semibold text-sage" role="status"></div><label class="mt-2 flex items-center gap-2 text-sm font-semibold text-ink"><input type="checkbox" data-ai-consent class="accent-[#B85D30]" disabled><span data-i18n="aiOpt"></span></label><p class="mt-1.5 text-[11px] text-stonewarm leading-relaxed" data-i18n="aiPrivacy"></p></div></div><p id="drawer-ai-wait" class="px-4 pt-2 text-xs text-sage" role="status" aria-live="polite"></p>
+    <div class="mx-4 mt-2 no-print"><label class="flex items-center gap-2 text-xs font-medium text-ink"><input type="checkbox" data-ai-consent class="accent-[#B85D30]"><span data-i18n="aiOpt"></span></label><p class="mt-1 text-[11px] text-stonewarm leading-relaxed" data-i18n="aiPrivacy"></p><p data-ai-status class="text-[11px] text-sage mt-1" role="status"></p></div><p id="drawer-ai-wait" class="px-4 pt-2 text-xs text-sage" role="status" aria-live="polite"></p>
     <div id="guide-drawer-thread" class="px-4 py-3 space-y-3 max-h-[240px] overflow-y-auto text-xs"></div>
     <form id="guide-drawer-form" class="px-4 pb-3 pt-2 border-t hr-ink flex items-center gap-2">
       <input id="guide-drawer-input" autocomplete="off" type="text" class="flex-1 min-w-0 bg-white/60 border border-ink/20 rounded-full px-3 py-1.5 text-xs text-ink focus:outline-none" data-i18n-placeholder="guidePlaceholder" placeholder="Ask how to use Med&Co..." />
@@ -996,11 +1002,11 @@
        APPLICATION SCRIPT
        ================================================================ -->
   <script src="./scripts/catalog.js"></script>
+  <script src="./scripts/health-guide.js"></script>
   <script src="./scripts/cloud-config.js"></script>
   <script src="./vendor/supabase-2.121.0.js"></script>
   <script src="./scripts/preview-accounts.js"></script>
   <script src="./scripts/cloud-accounts.js"></script>
-  <script src="./scripts/device-ai.js"></script>
   <script>
     (function () {
       'use strict';
@@ -1728,7 +1734,9 @@
         renderCaseList();
         renderActiveCase();
         renderSampleList();
+        if(!$('sample-detail-view').classList.contains('hidden')&&$('sample-detail-view').dataset.activeSample)openSampleDetail($('sample-detail-view').dataset.activeSample);
         renderGuide();
+        renderHealthLibrary();
         renderRx(); refreshMicLabels(); refreshLive(); renderAuth();
       }
 
@@ -1910,7 +1918,7 @@
           return `
             <div class="flex flex-col items-start">
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${pillCls}">${esc(d.tag)}</span>
-              <h3 class="font-editorial text-xl font-semibold text-ink mt-3 leading-snug">${esc(d.title)}</h3>
+              <h3 class="font-editorial text-xl font-semibold text-ink mt-3 leading-snug">${esc(sampleTitle(s))}</h3>
               <p class="text-xs text-stonewarm mt-1.5">${esc(I18N[state.lang].illustrativeNote)}</p>
               <button type="button" data-run-sample="${s.id}" class="mt-4 px-4 py-1.5 rounded-full bg-ink text-ivory hover:bg-amberdark text-xs font-semibold transition-colors">
                 ${esc(I18N[state.lang].runSample)}
@@ -1949,21 +1957,25 @@
       }
 
       function detectTopic(text) {
-        const t = (text || '').toLowerCase();
-        if (/chest pain|can't breathe|trouble breathing|unconscious|stroke|slurred|severe bleeding|stiff neck|বুকে ব্যথা|শ্বাসকষ্ট|অজ্ঞান|রক্তপাত/.test(t)) return 'emergency';
-        if (/burn|urin|uti|প্রস্রাব|জ্বালাপোড়া/.test(t)) return 'suspected-uti';
-        if (/fever|জ্বর/.test(t)) return 'viral-fever';
-        if (/acid|gas|gerd|heartburn|reflux|অ্যাসিড|বুকজ্বালা|গ্যাস/.test(t)) return 'acidity-gerd';
-        if (/headache|migraine|মাথাব্যথা/.test(t)) return 'tension-headache';
-        if (/cough|sore throat|cold|কাশি|গলাব্যথা/.test(t)) return 'dry-cough';
-        if (/diarrhea|loose|ডায়রিয়া|পাতলা পায়খানা/.test(t)) return 'acute-diarrhea';
-        if (/back|কোমর/.test(t)) return 'lower-back';
-        if (/sneez|allerg|itch|হাঁচি|অ্যালার্জি/.test(t)) return 'allergic-sneezing';
-        if (/sleep|insomnia|stress|ঘুম|অনিদ্রা/.test(t)) return 'insomnia-stress';
-        if (/ankle|sprain|twist|মচকে|গোড়ালি/.test(t)) return 'ankle-sprain';
-        return 'general';
+        return MedCoHealth.flags(text)==='emergency'?'emergency':(MedCoHealth.route(text)[0]||'general');
       }
 
+      function healthSourceLinks(ids){
+        const list=[...new Set(Array.isArray(ids)?ids:[])].map(id=>MedCoHealth.reference(id)).filter(Boolean);
+        if(!list.length)return '';
+        return '<div class="pt-4 border-t hr-ink"><h4 class="text-xs font-semibold uppercase tracking-[0.12em] mb-2">'+esc(tr('healthSources'))+'</h4><ul class="space-y-1">'+list.map(r=>'<li><a class="text-amberdark hover:text-ink underline underline-offset-2 text-xs" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.organization+' · '+r.title)+'</a></li>').join('')+'</ul>'+(MedCoHealth.checked()?'<p class="text-[11px] text-stonewarm mt-2">'+esc(tr('healthChecked')+' '+MedCoHealth.checked())+'</p>':'')+'</div>';
+      }
+      function sampleTitle(s){return MedCoHealth.topics().find(([id])=>id===s.id)?.[1].label[state.lang]||s[state.lang].title;}
+      function renderHealthLibrary(){
+        const el=$('health-library');if(!el)return;
+        if(!MedCoHealth.ready()){el.innerHTML='<p class="text-sm text-stonewarm">'+esc(tr('healthLibraryUnavailable'))+'</p>';return;}
+        el.innerHTML=MedCoHealth.topics().filter(([id])=>id!=='general').map(([id,t])=>'<article class="glass-action-box rounded-xl p-4"><h3 class="font-editorial text-lg font-semibold text-ink">'+esc(t.label[state.lang])+'</h3><p class="text-xs text-stonewarm mt-2">'+esc(t.overview[state.lang])+'</p>'+healthSourceLinks(t.sources)+'</article>').join('');
+      }
+      function sampleEducation(s){
+        const f=MedCoHealth.fresh();f.topics=[s.id];f.level=MedCoHealth.ready()?'review':'incomplete';
+        const b=MedCoHealth.brief(f,state.lang);
+        return {...b,verdict:tr('healthSampleOnly'),verdictType:'doctor',lifestyle:tr('healthSampleCare')+(MedCoHealth.ready()?' '+b.lifestyle:''),summary:''};
+      }
       function renderBriefBlock(brief) {
         const L = I18N[state.lang].brief;
         const badgeCls = brief.verdictType === 'nomed'
@@ -1973,24 +1985,26 @@
             : 'bg-amberdark/15 text-amberdark border-amberdark/30';
         return `
           <div class="space-y-5 text-sm leading-relaxed">
-            <div class="inline-block px-3 py-1 rounded-full border text-xs font-semibold ${badgeCls}">${esc(brief.verdict)}</div>${brief.summary ? '<div class="pt-4 border-t hr-ink"><h4 class="text-xs font-semibold mb-1">'+esc(tr('aiSummary'))+'</h4><p>'+esc(brief.summary)+'</p></div>' : ''}
+            <div class="inline-block px-3 py-1 rounded-full border text-xs font-semibold ${badgeCls}">${esc(brief.verdict)}</div>${brief.topicNames ? '<p class="font-medium text-xs text-stonewarm">'+esc(tr('healthTopic')+' '+brief.topicNames)+'</p>' : ''}${brief.education ? '<p class="whitespace-pre-line text-ink/90">'+esc(brief.education)+'</p>' : ''}${brief.summary ? '<div class="pt-4 border-t hr-ink"><h4 class="text-xs font-semibold mb-1">'+esc(tr('aiSummary'))+'</h4><p>'+esc(brief.summary)+'</p></div>' : ''}
             <div class="pt-4 border-t hr-ink">
               <h4 class="text-xs uppercase tracking-[0.14em] text-ink font-semibold mb-1.5">${esc(brief.ai?tr('aiMedsTitle'):L.meds)}</h4>
               <p class="text-ink/90">${esc(brief.meds)}</p>
             </div>
             <div class="pt-4 border-t hr-ink">
               <h4 class="text-xs uppercase tracking-[0.14em] text-ink font-semibold mb-1.5">${esc(L.lifestyle)}</h4>
-              <p class="text-ink/90">${esc(brief.lifestyle)}</p>
+              <p class="text-ink/90 whitespace-pre-line">${esc(brief.lifestyle)}</p>
             </div>
             <div class="pt-4 border-t hr-ink">
-              <h4 class="text-xs uppercase tracking-[0.14em] text-ink font-semibold mb-1.5">${esc(brief.ai?tr('aiDoctorTitle'):L.consensus)}</h4>
+              <h4 class="text-xs uppercase tracking-[0.14em] text-ink font-semibold mb-1.5">${esc(brief.version===7?tr('healthDoctor'):brief.ai?tr('aiDoctorTitle'):L.consensus)}</h4>
               <p class="text-ink/90">${esc(brief.consensus)}</p>
             </div>
             <div class="pt-4 border-t hr-ink">
               <h4 class="text-xs uppercase tracking-[0.14em] text-oxblood font-semibold mb-1.5">${esc(L.redFlags)}</h4>
               <p class="text-ink/90">${esc(brief.redFlags)}</p>
+              ${Array.isArray(brief.warnings)?brief.warnings.filter(w=>w&&typeof w.label==='string'&&typeof w.text==='string').slice(0,30).map(w=>'<p class="mt-3 text-xs"><strong>'+esc(w.label)+'</strong><br>'+esc(w.text)+'</p>').join(''):''}
             </div>
-            <p class="text-[11px] text-stonewarm italic pt-2">${esc(brief.ai?tr('aiBriefNote'):L.note)}</p>
+            ${healthSourceLinks(brief.sources)}
+            <p class="text-[11px] text-stonewarm italic pt-2">${esc(brief.limitations|| (brief.ai?tr('aiBriefNote'):L.note))}</p>
           </div>
         `;
       }
@@ -2073,13 +2087,13 @@
               </div>
             `;
           }
-          if (m.brief && m.brief.version!==6) {
-            return '<div class="rounded-lg bg-white/60 border border-amberdark/30 p-3 text-sm">'+esc(state.lang==='bn'?'আগের সংস্করণের নির্দেশনা বর্তমান যাচাই করা পরামর্শ নয়; নিরাপত্তার জন্য এখানে দেখানো হচ্ছে না। নতুন কেস শুরু করুন।':'This older brief is not validated and is hidden for safety. Start a new case; your stored history has not been deleted.')+'</div>';
+          if (m.brief && m.brief.version!==7) {
+            return '<div class="rounded-lg bg-white/60 border border-amberdark/30 p-3 text-sm">'+esc(state.lang==='bn'?'আগের নির্দেশনায় বর্তমান সূত্রভিত্তিক নিরাপত্তা প্রশ্ন ছিল না, তাই দেখানো হচ্ছে না। আপনার কেসের বার্তা ও ইতিহাস মুছে ফেলা হয়নি। নতুন কেস শুরু করুন।':'This older brief predates the source-linked safety questions and is hidden from current guidance. Your case messages and saved history are not deleted. Start a new case for updated educational information.')+'</div>';
           }
           if (m.brief) {
-            return `<div><p class="text-[11px] uppercase tracking-[0.14em] text-amberdark font-semibold mb-2">Med&amp;Co · ${state.lang === 'bn' ? 'ক্লিনিক্যাল নির্দেশনা' : 'Clinical Guidance Brief'} · ${esc(m.engine==='device'?tr('aiMessage'):m.engine==='openai'?tr('aiPrevious'):tr('localMessage'))}</p>${m.textByLang ? '<p class="text-sm mb-3">'+esc(m.textByLang[state.lang])+'</p>' : ''}${renderBriefBlock(m.briefByLang?.[state.lang] || m.brief)}</div>`;
+            return `<div><p class="text-[11px] uppercase tracking-[0.14em] text-amberdark font-semibold mb-2">Med&amp;Co · ${state.lang === 'bn' ? 'সূত্রভিত্তিক শিক্ষামূলক সারাংশ' : 'Source-linked educational brief'} · ${esc(['device','openai'].includes(m.engine)?tr('aiPrevious'):tr('localMessage'))}</p>${m.textByLang ? '<p class="text-sm mb-3">'+esc(m.textByLang[state.lang])+'</p>' : ''}${renderBriefBlock(m.briefByLang?.[state.lang] || m.brief)}</div>`;
           }
-          return `<div><p class="text-[11px] uppercase tracking-[0.14em] text-stonewarm font-semibold mb-1">Med&amp;Co · ${esc(m.engine==='device'?tr('aiMessage'):m.engine==='openai'?tr('aiPrevious'):tr('localMessage'))}</p><p class="text-sm text-ink leading-relaxed whitespace-pre-wrap">${esc(m.textByLang?.[state.lang] || m.text)}</p>${m.route==='prescriptions'?'<button type="button" class="med-tool mt-2 no-print" data-case-rx>'+esc(tr('navRx'))+'</button>':''}</div>`;
+          return `<div><p class="text-[11px] uppercase tracking-[0.14em] text-stonewarm font-semibold mb-1">Med&amp;Co · ${esc(['device','openai'].includes(m.engine)?tr('aiPrevious'):tr('localMessage'))}</p><p class="text-sm text-ink leading-relaxed whitespace-pre-wrap">${esc(m.textByLang?.[state.lang] || m.text)}</p>${m.route==='prescriptions'?'<button type="button" class="med-tool mt-2 no-print" data-case-rx>'+esc(tr('navRx'))+'</button>':''}${healthSourceLinks(m.sources)}</div>`;
         }).join('');
         thread.querySelectorAll('[data-case-rx]').forEach(b=>b.addEventListener('click',()=>navigate('prescriptions')));
         thread.scrollTop = thread.scrollHeight;
@@ -2105,7 +2119,7 @@
         const q = state.sampleSearch.toLowerCase();
         const filtered = SAMPLE_CASES.filter(s => {
           const matchCat = state.sampleFilter === 'all' || s.cat === state.sampleFilter;
-          const matchQ = !q || s[state.lang].title.toLowerCase().includes(q) || s[state.lang].init.toLowerCase().includes(q);
+          const matchQ = !q || sampleTitle(s).toLowerCase().includes(q) || s[state.lang].title.toLowerCase().includes(q) || s[state.lang].init.toLowerCase().includes(q);
           return matchCat && matchQ;
         });
         list.innerHTML = filtered.map((s, idx) => {
@@ -2116,7 +2130,7 @@
               <div class="flex items-start gap-4">
                 <span class="font-editorial text-xl text-stonewarm/60 w-7 shrink-0">${String(idx + 1).padStart(2, '0')}</span>
                 <div>
-                  <h3 class="font-editorial text-lg font-semibold text-ink">${esc(d.title)}</h3>
+                  <h3 class="font-editorial text-lg font-semibold text-ink">${esc(sampleTitle(s))}</h3>
                   <p class="text-xs text-stonewarm mt-0.5 line-clamp-1">${esc(d.init)}</p>
                 </div>
               </div>
@@ -2131,11 +2145,12 @@
         const s = SAMPLE_CASES.find(x => x.id === id);
         if (!s) return;
         const d = s[state.lang];
+        $('sample-detail-view').dataset.activeSample=id;
         document.getElementById('sample-index-view').classList.add('hidden');
         document.getElementById('sample-detail-view').classList.remove('hidden');
         document.getElementById('sample-detail-content').innerHTML = `
           <div class="pb-5 border-b hr-ink flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">${esc(d.title)}</h2>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">${esc(sampleTitle(s))}</h2>
             <span class="text-xs font-semibold text-amberdark uppercase tracking-wide">${esc(d.tag)}</span>
           </div>
           <div class="py-6 space-y-6">
@@ -2145,7 +2160,7 @@
               <ul class="list-disc list-inside space-y-1">${d.qs.map(q => `<li>${esc(q)}</li>`).join('')}</ul>
             </div>
             <div class="flex justify-end"><div class="max-w-[85%] px-4 py-3 rounded-2xl bg-ink text-ivory text-sm">${esc(d.ans)}</div></div>
-            <div><p class="text-[11px] uppercase tracking-[0.14em] text-amberdark font-semibold mb-2">Med&amp;Co · ${state.lang === 'bn' ? 'ক্লিনিক্যাল নির্দেশনা' : 'Clinical Guidance Brief'}</p>${renderBriefBlock(d.brief)}</div>
+            <div><p class="text-[11px] uppercase tracking-[0.14em] text-amberdark font-semibold mb-2">Med&amp;Co · ${state.lang === 'bn' ? 'সূত্রভিত্তিক শিক্ষামূলক সারাংশ' : 'Source-linked educational brief'}</p>${renderBriefBlock(sampleEducation(s))}</div>
           </div>
         `;
       }
@@ -2541,7 +2556,7 @@
         canvas.toBlob(blob=>{if(blob&&camTarget===t&&token===camToken)acceptCamera(new File([blob],'camera-'+Date.now()+'.jpg',{type:'image/jpeg'}),t);},'image/jpeg',.9);
       });
       document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCamera();stopMic();}});
-      window.addEventListener('pagehide',e=>{closeCamera();stopMic();MedCoAI.dispose();if(e.persisted&&state.user)lockAccount('authReopen');});
+      window.addEventListener('pagehide',e=>{closeCamera();stopMic();guideAbort?.abort();if(e.persisted&&state.user)lockAccount('authReopen');});
       window.addEventListener('pageshow',e=>{if(e.persisted)bootstrapAuth();});
       function attachCase(obj){state.pendingFile=obj;$('composer-att-name').textContent=obj.name;const th=$('composer-att-thumb');if(obj.dataUrl){th.src=obj.dataUrl;th.classList.remove('hidden');}else{th.removeAttribute('src');th.classList.add('hidden');}$('composer-att-bar').classList.remove('hidden');}
       function readAttachment(file,cb){
@@ -2550,100 +2565,99 @@
         const reader=new FileReader();reader.onload=()=>{if(epoch===accountEpoch&&state.user&&!locking)cb({name:file.name,dataUrl:reader.result});};reader.onerror=()=>{if(epoch===accountEpoch)toast(tr('fileError'));};reader.readAsDataURL(file);
       }
 
-      // Guided symptom intake: each reply advances only one question. No personalized drug prescribing.
-      const FLOW_QUESTIONS = {
-        symptom:bilingual('What is your main symptom? Describe what you feel and where. I cannot clinically interpret attached reports or images here.','আপনার প্রধান উপসর্গ কী? কী অনুভব করছেন ও কোথায় হচ্ছে লিখুন। এখানে সংযুক্ত রিপোর্ট বা ছবি চিকিৎসাগতভাবে ব্যাখ্যা করা সম্ভব নয়।'),
-        duration:bilingual('How long have you had this problem? Did it begin suddenly or gradually?','কতদিন ধরে এই সমস্যা? হঠাৎ শুরু হয়েছে, নাকি ধীরে ধীরে?'),
-        severity:bilingual('How severe is it (mild, moderate, or severe)? Is there chest pain, difficulty breathing, fainting, or severe bleeding right now?','সমস্যা কতটা তীব্র (হালকা, মাঝারি, তীব্র)? এখন কি বুকে ব্যথা, শ্বাসকষ্ট, অজ্ঞান হওয়া বা তীব্র রক্তপাত হচ্ছে?'),
-        context:bilingual('What is your age group? Do you have any ongoing conditions, pregnancy, medicine allergies, or medicines you take?','আপনার বয়সের শ্রেণি কী? কোনো দীর্ঘমেয়াদি রোগ, গর্ভাবস্থা, ওষুধে অ্যালার্জি বা নিয়মিত ওষুধ আছে কি?'),
-        general:bilingual('Are there any other symptoms or recent changes that you want the clinician to know about?','অন্য কোনো উপসর্গ বা সাম্প্রতিক পরিবর্তন আছে যা চিকিৎসককে জানাতে চান?'),
-        'viral-fever':bilingual('Have you measured your temperature? Any rash, vomiting, or unusual weakness?','তাপমাত্রা মেপেছেন? কোনো র‍্যাশ, বমি বা অস্বাভাবিক দুর্বলতা আছে?'),
-        'acidity-gerd':bilingual('When do you notice the discomfort: after meals, lying down, or at another time? Any trouble swallowing?','অস্বস্তি কখন হয়: খাবারের পর, শুয়ে থাকলে, নাকি অন্য সময়? গিলতে সমস্যা আছে কি?'),
-        'tension-headache':bilingual('Where is the headache and is it sudden or unusual for you? Any vision changes, weakness or injury?','মাথার কোথায় ব্যথা এবং এটি কি হঠাৎ বা অস্বাভাবিক? দৃষ্টি পরিবর্তন, দুর্বলতা বা আঘাত আছে?'),
-        'dry-cough':bilingual('Is your cough dry or with mucus? Any fever, wheezing, or breathing difficulty?','কাশি শুকনো নাকি কফসহ? জ্বর, শোঁ শোঁ শব্দ বা শ্বাস নিতে সমস্যা আছে?'),
-        'acute-diarrhea':bilingual('How often are you passing loose stool? Can you drink fluids and pass urine normally? Any blood in stool?','কতবার পাতলা পায়খানা হচ্ছে? পানি পান ও প্রস্রাব স্বাভাবিক আছে? পায়খানায় রক্ত আছে কি?'),
-        'lower-back':bilingual('Did this start after an injury or lifting? Any leg weakness, numbness, or bladder/bowel changes?','আঘাত বা ভার ওঠানোর পর শুরু হয়েছে? পায়ে দুর্বলতা, অসাড়তা বা প্রস্রাব-পায়খানায় পরিবর্তন আছে?'),
-        'allergic-sneezing':bilingual('Do you notice a trigger such as dust or pollen? Any swelling of your lips or tongue?','ধুলা বা পরাগের মতো কোনো কারণ লক্ষ্য করেছেন? ঠোঁট বা জিহ্বা ফুলেছে কি?'),
-        'insomnia-stress':bilingual('Which is hardest: falling asleep, staying asleep, or waking too early? Any recent stress?','কোনটি বেশি কঠিন: ঘুম আসা, ঘুম ধরে রাখা, না তাড়াতাড়ি জেগে যাওয়া? সাম্প্রতিক মানসিক চাপ আছে কি?'),
-        'ankle-sprain':bilingual('Was there an injury? Can you bear weight, and is there obvious swelling or deformity?','আঘাত লেগেছিল কি? পায়ে ভর দিতে পারেন? ফোলা বা অস্বাভাবিক আকৃতি আছে?'),
-        'suspected-uti':bilingual('Is there burning, frequent urination, fever, or back/flank pain?','প্রস্রাবে জ্বালা, বারবার প্রস্রাব, জ্বর বা পিঠের পাশে ব্যথা আছে কি?')
-      };
-      const FLOW_STEPS=['symptom','duration','severity','context','topic'];
-      function urgentText(t){
-        const normalized=String(t||'').toLowerCase().replace(/(?:no|not experiencing|without)\s+(?:any\s+)?(?:chest pain|difficulty (?:in )?breathing|breathing trouble|shortness of breath|severe bleeding|fainting)/g,'').replace(/(?:বুকে ব্যথা|শ্বাসকষ্ট|তীব্র রক্তপাত|অজ্ঞান হওয়া)\s*(?:নেই|হচ্ছে না)/g,'');
-        return /chest pain|can(?:not|'t|’t) breathe|can(?:not|'t|’t) get (?:enough )?air|unable to breathe|difficulty (?:in )?breathing|trouble breathing|breathing trouble|shortness of breath|not breathing|unconscious|fainting|stroke|slurred speech|severe bleeding|stiff neck|sudden worst headache|swollen tongue|overdose|want to (?:die|kill myself)|suicid(?:al|e)|আত্মহত্যা|বাঁচতে চাই না|বুকে ব্যথা|বুকের ব্যথা|শ্বাসকষ্ট|শ্বাস নিতে কষ্ট|শ্বাস নিতে পারছি না|দম বন্ধ|অজ্ঞান|তীব্র রক্তপাত|হঠাৎ তীব্র মাথাব্যথা|জিহ্বা ফুল/.test(normalized);
-      }
+      // Source-linked guided symptom intake. Structured safety answers drive the
+      // conversation. A topic match is never a diagnosis or a negative screen.
+      const healthReady=MedCoHealth.load();
+      function urgentText(t){return MedCoHealth.flags(t)==='emergency';}
       function flowQuestion(c){
-        let key=FLOW_STEPS[c.flow.step];if(key==='topic')key=c.topicId||'general';const q=FLOW_QUESTIONS[key]||FLOW_QUESTIONS.general;
-        const n=c.flow.step+1;
-        aiText(c,'Question '+n+' of 5 · '+q.en,'প্রশ্ন '+n.toLocaleString('bn-BD')+' / ৫ · '+q.bn);
+        const q=MedCoHealth.next(c.flow);
+        if(!q)return;
+        const safety=q.kind!=='text';
+        const name=q.id?MedCoHealth.topics().find(([id])=>id===q.id)?.[1].label:null;
+        const en=(safety?'Safety check':'Next question')+(name?' · '+name.en:'')+'\n'+q.q.en+(safety?'\nChoose Yes, No, or Not sure (for symptom change, choose the matching option).':'');
+        const bn=(safety?'নিরাপত্তা যাচাই':'পরের প্রশ্ন')+(name?' · '+name.bn:'')+'\n'+q.q.bn+(safety?'\nহ্যাঁ, না, বা নিশ্চিত নই বেছে নিন (উপসর্গের পরিবর্তনের ক্ষেত্রে মিল থাকা বিকল্পটি বেছে নিন)।':'');
+        aiText(c,en,bn);
       }
       function questionChips(c){
-        const bn=state.lang==='bn',step=c.flow?.step;
-        if(step===1)return bn?['আজ থেকে','২–৩ দিন','এক সপ্তাহের বেশি','নিশ্চিত নই']:['Today','2–3 days','Over a week','Not sure'];
-        if(step===2)return bn?['হালকা, জরুরি লক্ষণ নেই','মাঝারি, জরুরি লক্ষণ নেই','তীব্র','নিশ্চিত নই']:['Mild, no urgent symptoms','Moderate, no urgent symptoms','Severe','Not sure'];
-        if(step===3)return bn?['জানাতে চাই না']:['I prefer not to say'];
-        if(step===4)return bn?['অন্য কোনো লক্ষণ নেই','নিশ্চিত নই']:['No other symptoms','Not sure'];
-        return [];
+        return c.flow?.version===7?MedCoHealth.choices(MedCoHealth.next(c.flow),state.lang):[];
       }
-      function newFlow(c,step){c.flow={step,answers:{}};c.status='gathering';}
-      const TOPIC_CARE = {
-        'viral-fever':bilingual('Track temperature and fluid intake; note rash or worsening weakness.','তাপমাত্রা ও তরল গ্রহণ নোট করুন; র‍্যাশ বা বাড়তে থাকা দুর্বলতা খেয়াল করুন।'),
-        'acidity-gerd':bilingual('Record when discomfort happens relative to meals and lying down; avoid foods that consistently worsen your symptoms.','খাবার ও শোয়ার সঙ্গে অস্বস্তির সময়ের সম্পর্ক নোট করুন; যে খাবারে উপসর্গ বাড়ে তা এড়িয়ে চলুন।'),
-        'tension-headache':bilingual('Note headache timing, location, triggers, vision changes and any recent injury. Rest in a comfortable setting.','মাথাব্যথার সময়, স্থান, কারণ, দৃষ্টির পরিবর্তন বা সাম্প্রতিক আঘাত নোট করুন। আরামদায়ক পরিবেশে বিশ্রাম নিন।'),
-        'dry-cough':bilingual('Track cough duration, fever, mucus, and breathing changes. Avoid smoke and other irritants.','কাশির সময়কাল, জ্বর, কফ ও শ্বাসের পরিবর্তন নোট করুন। ধোঁয়া ও অন্যান্য উত্তেজক পদার্থ এড়িয়ে চলুন।'),
-        'acute-diarrhea':bilingual('Track stool frequency, ability to drink, urine output and any blood in stool. Inability to drink or signs of dehydration need prompt medical attention.','পায়খানার সংখ্যা, তরল পান, প্রস্রাব এবং রক্ত আছে কি না নোট করুন। পান করতে না পারলে বা পানিশূন্যতার লক্ষণ হলে দ্রুত চিকিৎসা নিন।'),
-        'lower-back':bilingual('Note any injury, movements that worsen pain and changes in leg strength, sensation or bladder/bowel control. Do not force painful exercise.','আঘাত, যে নড়াচড়ায় ব্যথা বাড়ে এবং পায়ের শক্তি, অনুভূতি বা প্রস্রাব-পায়খানা নিয়ন্ত্রণের পরিবর্তন নোট করুন। ব্যথাদায়ক ব্যায়াম জোর করে করবেন না।'),
-        'allergic-sneezing':bilingual('Track possible triggers and avoid known irritants. New lip or tongue swelling or breathing trouble can be urgent.','সম্ভাব্য কারণ নোট করুন এবং পরিচিত উত্তেজক পদার্থ এড়ান। ঠোঁট বা জিহ্বা ফুলে যাওয়া কিংবা শ্বাসকষ্ট জরুরি হতে পারে।'),
-        'insomnia-stress':bilingual('Keep a sleep diary; aim for a regular bedtime and a quiet wind-down routine. Discuss persistent sleep problems with a clinician.','ঘুমের ডায়েরি রাখুন; নিয়মিত ঘুমের সময় ও শান্ত প্রস্তুতি অনুসরণ করুন। দীর্ঘস্থায়ী ঘুমের সমস্যায় চিকিৎসকের সাথে কথা বলুন।'),
-        'ankle-sprain':bilingual('Avoid activity that increases pain. Note swelling, ability to bear weight and any numbness or deformity.','ব্যথা বাড়ায় এমন কাজ এড়ান। ফোলা, পায়ে ভর দিতে পারা, অসাড়তা বা অস্বাভাবিক আকৃতি নোট করুন।'),
-        'suspected-uti':bilingual('Record urinary symptoms, fever and flank pain. Arrange a clinician assessment rather than starting leftover antibiotics.','প্রস্রাবের উপসর্গ, জ্বর এবং পিঠের পাশে ব্যথা নোট করুন। পুরনো অ্যান্টিবায়োটিক নিজে শুরু না করে চিকিৎসকের পরীক্ষা নিন।')
-      };
-      function safeBrief(c,lang,partial){
-        if(c.topicId==='emergency')return lang==='bn'
-          ? {verdict:'জরুরি চিকিৎসা নিন',verdictType:'emergency',meds:'অপেক্ষা বা নিজে ওষুধ সেবন করবেন না। এখনই জরুরি চিকিৎসা নিন।',lifestyle:'কাছের কাউকে সাহায্যের জন্য জানান।',consensus:'চ্যাটের মাধ্যমে জরুরি অবস্থা মূল্যায়ন করা যায় না।',redFlags:'বাংলাদেশে জরুরি সেবা ৯৯৯-এ কল করুন বা নিকটস্থ জরুরি বিভাগে যান।'}
-          : {verdict:'Seek emergency care now',verdictType:'emergency',meds:'Do not wait for an app response or self-medicate. Seek emergency care immediately.',lifestyle:'Alert someone nearby for help.',consensus:'An emergency cannot be assessed safely in this chat.',redFlags:'Call 999 in Bangladesh or your local emergency number, or go to an emergency department.'};
-        const specialists={'suspected-uti':['primary-care clinician (or urology if referred)','প্রাথমিক চিকিৎসক (প্রয়োজনে ইউরোলজি)'],'lower-back':['primary-care clinician (or physiotherapy if referred)','প্রাথমিক চিকিৎসক (প্রয়োজনে ফিজিওথেরাপি)'],'ankle-sprain':['primary-care clinician (or orthopedics if referred)','প্রাথমিক চিকিৎসক (প্রয়োজনে অর্থোপেডিকস)'],'insomnia-stress':['primary-care clinician (or mental-health specialist if referred)','প্রাথমিক চিকিৎসক (প্রয়োজনে মানসিক স্বাস্থ্য বিশেষজ্ঞ)']};
-        const d=specialists[c.topicId]||['primary-care clinician','প্রাথমিক চিকিৎসক'];
-        const severe=/(severe|very painful|তীব্র|অসহ্য)/i.test(c.flow?.answers?.severity||'');
-        const care=TOPIC_CARE[c.topicId]?.[lang]||'';
-        const review=c.aiClassified||severe||c.topicId==='suspected-uti'||c.topicId==='general'||partial||/not sure|নিশ্চিত নই/i.test(c.flow?.answers?.severity||'');
-        return lang==='bn'?
-          {verdict:review?'চিকিৎসকের মূল্যায়ন প্রয়োজন':'প্রাথমিক যত্ন ও লক্ষণ পর্যবেক্ষণ',verdictType:review?'doctor':'nomed',meds:'এই শিক্ষামূলক অ্যাপ আপনার জন্য নির্দিষ্ট ওষুধ বা ডোজ যাচাই করতে পারে না। চিকিৎসক বা ফার্মাসিস্টের পরামর্শ নিন। প্রেসক্রিপশন থাকলে সাশ্রয় বিভাগ ব্যবহার করুন।',lifestyle:'যতটা সহ্য হয় বিশ্রাম ও পর্যাপ্ত তরল গ্রহণ করুন; উপসর্গের সময়, পরিবর্তন ও তীব্রতা নোট করুন। '+care+' '+(partial?'কিছু তথ্য অনুপস্থিত, তাই নির্দেশনা অসম্পূর্ণ।':''),consensus:'এটি রোগ নির্ণয় নয়। '+d[1]+'-এর কাছে উপসর্গের সময়কাল, চলমান ওষুধ, অ্যালার্জি ও রিপোর্ট নিয়ে যান।',redFlags:'বুকে ব্যথা, শ্বাসকষ্ট, অজ্ঞান হওয়া, তীব্র রক্তপাত বা জীবনঝুঁকির লক্ষণ হলে ৯৯৯-এ কল করুন। তীব্র, নতুন বা অবনতিশীল উপসর্গে দ্রুত চিকিৎসা নিন।'}:
-          {verdict:review?'Clinical evaluation advised':'First-step care and symptom tracking',verdictType:review?'doctor':'nomed',meds:'This educational app cannot verify a personalized medicine or dose. Consult a doctor or pharmacist. If you already have a prescription, use Prescription savings to compare pharmacist-confirmed quotes.',lifestyle:'Rest as tolerated, stay adequately hydrated if you can, and note symptom duration, changes and severity. '+care+' '+(partial?'Some answers are missing; this is a preliminary brief.':''),consensus:'This is not a diagnosis. Bring your symptom timeline, medicines, allergies and reports to a '+d[0]+'.',redFlags:'For chest pain, breathing difficulty, fainting, severe bleeding or other life-threatening signs, call 999 in Bangladesh. Seek prompt medical attention for severe, new or worsening symptoms.'};
+      function finishFlow(c,partial=false){
+        if(partial)MedCoHealth.preliminary(c.flow);
+        c.status='ready';const pair=bilingual(MedCoHealth.brief(c.flow,'en'),MedCoHealth.brief(c.flow,'bn'));
+        c.messages.push({role:'ai',brief:pair[state.lang],briefByLang:pair});
       }
-      function finishFlow(c,partial){c.status='ready';const pair=bilingual(safeBrief(c,'en',partial),safeBrief(c,'bn',partial));c.messages.push({role:'ai',brief:{...pair[state.lang],version:6},briefByLang:{en:{...pair.en,version:6},bn:{...pair.bn,version:6}}});}
-      function runLocalCase(forceBrief=false,silent=false,aiTopic=null){
+      function setTop(c){c.topicId=c.flow?.level==='emergency'?'emergency':(c.flow?.topics?.[0]||'general');}
+      function beginFlow(c,draft,file){
+        c.flow=MedCoHealth.start(draft.slice(0,1400));c.status='gathering';setTop(c);
+        if(file)aiText(c,'Attachment received. The app cannot interpret medical documents in My Case. For prescription text lookup use Prescription savings.','সংযুক্তি পাওয়া গেছে। আমার কেসে চিকিৎসাগত রিপোর্ট ব্যাখ্যা করা হয় না। প্রেসক্রিপশনের লেখা খুঁজতে সাশ্রয় বিভাগ ব্যবহার করুন।');
+        if(c.flow.level)finishFlow(c);else{
+          const names=c.flow.topics.filter(id=>id!=='general').map(id=>MedCoHealth.topics().find(([k])=>k===id)?.[1].label).filter(Boolean);
+          if(names.length)aiText(c,'I found a possible information topic: '+names.map(x=>x.en).join(', ')+'. This is not a diagnosis; first let’s check for warning signs.','সম্ভাব্য তথ্যের বিষয়: '+names.map(x=>x.bn).join(', ')+'। এটি রোগ নির্ণয় নয়; আগে বিপদসংকেত যাচাই করি।');
+          else if(draft)aiText(c,'I could not confidently match your concern to a specific topic. I will ask general safety questions before suggesting a clinician.','আপনার সমস্যাটি নির্ভরযোগ্যভাবে নির্দিষ্ট কোনো বিষয়ের সাথে মেলাতে পারিনি। চিকিৎসকের পরামর্শের আগে সাধারণ নিরাপত্তা প্রশ্ন করব।');
+          flowQuestion(c);
+        }
+      }
+      function replyToBrief(c,draft){
+        const t=draft.toLowerCase();
+        const sources=MedCoHealth.brief(c.flow,'en').sources;
+        const respond=(en,bn,route)=>{aiText(c,en,bn);const last=c.messages.at(-1);last.sources=sources;if(route)last.route=route;};
+        const en=MedCoHealth.brief(c.flow,'en'),bn=MedCoHealth.brief(c.flow,'bn');
+        if(c.flow.level==='emergency'||c.flow.level==='urgent'||c.flow.level==='incomplete'){
+          respond(en.redFlags+' '+en.consensus,bn.redFlags+' '+bn.consensus);return;
+        }
+        if(/price|cost|cheaper|taka|generic|alternative|দাম|সাশ্রয়|সাশ্রয়|সস্তা|বিকল্প/.test(t)){
+          respond('Open Prescription savings to verify an existing prescription against the register and compare pharmacist-confirmed quotes. Do not change your medicine yourself.','বিদ্যমান প্রেসক্রিপশন তালিকায় যাচাই ও ফার্মাসিস্ট-যাচাই করা দাম তুলনা করতে প্রেসক্রিপশনে সাশ্রয় খুলুন। নিজে ওষুধ বদলাবেন না।','prescriptions');
+        }else if(/food|eat|drink|hydration|exercise|rest|self.care|খাবার|পানি|তরল|ব্যায়াম|ব্যায়াম|বিশ্রাম/.test(t)){
+          respond('General educational information, not individualized treatment: '+en.lifestyle,'সাধারণ শিক্ষামূলক তথ্য, ব্যক্তিগত চিকিৎসা নয়: '+bn.lifestyle);
+        }else if(/doctor|specialist|appointment|prepar|চিকিৎসক|ডাক্তার|বিশেষজ্ঞ|প্রস্তুতি/.test(t)){
+          respond(en.consensus,bn.consensus);
+        }else if(/source|evidence|reference|guideline|সূত্র|উৎস|গাইডলাইন/.test(t)){
+          respond('Here are the public sources for this topic and safety screen. They do not constitute a clinical diagnosis.','এই বিষয় ও নিরাপত্তা যাচাইয়ের সরকারি/প্রতিষ্ঠানের উন্মুক্ত সূত্র নিচে আছে। এগুলো রোগ নির্ণয় নয়।');
+        }else if(/medicine|drug|dose|tablet|antibiotic|ওষুধ|ডোজ|ট্যাবলেট|অ্যান্টিবায়োটিক/.test(t)){
+          respond(en.meds,bn.meds);
+        }else{
+          respond('I can explain the sources, general self-care information, how to prepare for a clinician, or prescription quote comparison. For a new symptom, start a new case; do not rely on an earlier brief if symptoms changed.','সূত্র, সাধারণ স্ব-যত্ন তথ্য, চিকিৎসকের জন্য প্রস্তুতি বা প্রেসক্রিপশনের দাম তুলনা ব্যাখ্যা করতে পারি। নতুন উপসর্গের জন্য নতুন কেস শুরু করুন; উপসর্গ বদলালে আগের নির্দেশনার ওপর নির্ভর করবেন না।');
+        }
+      }
+      function runLocalCase(forceBrief=false){
         const input=$('case-composer-input'),draft=input.value.trim(),file=state.pendingFile;
         if(!draft&&!file&&!forceBrief)return;
         const c=activeCase()||createCase(false),wasNew=!c.messages.length;
         const message=forceBrief?(draft?draft+' · '+tr('btnGenerateNow'):tr('btnGenerateNow')):draft||(state.lang==='bn'?'ডকুমেন্ট যুক্ত করা হয়েছে।':'Attached document.');
         c.messages.push({role:'user',text:message,att:file});input.value='';state.pendingFile=null;$('composer-att-bar').classList.add('hidden');
-        if(aiTopic)c.aiClassified=true;
+        const oldTopics=c.flow?.version===7?c.flow.topics:(c.topicId&&c.topicId!=='emergency'?[c.topicId]:[]);
+        const flags=MedCoHealth.flags(draft,oldTopics);
         if(wasNew)c.title=(draft||message).slice(0,48);
-        const previous=c.messages.at(-2); const yes=/^(yes|হ্যাঁ|জি)[.! ]*$/i.test(draft); const urgent=aiTopic==='emergency'||urgentText(draft)||(yes&&(c.flow?.step===2||previous?.role==='ai'&&urgentText(previous.textByLang?.[state.lang]||previous.text||'')));
-        if(urgent||c.topicId==='emergency'){c.topicId='emergency';finishFlow(c,false);}
-        else if(forceBrief){finishFlow(c,true);}
-        else if(wasNew||(!c.flow&&c.status!=='ready')){
-          c.topicId=draft?(aiTopic&&aiTopic!=='general'?aiTopic:detectTopic(draft)):'general';if(c.topicId==='emergency')c.topicId='general';
-          newFlow(c,draft?1:0);if(draft)c.flow.answers.symptom=draft;
-          if(file)aiText(c,'I received your attachment. I cannot interpret medical documents in this case chat. For prescription prices use Prescription savings.','আপনার ফাইল যুক্ত হয়েছে। এই চ্যাটে চিকিৎসাগত ডকুমেন্ট ব্যাখ্যা করা সম্ভব নয়। প্রেসক্রিপশনের দামের জন্য সাশ্রয় বিভাগ ব্যবহার করুন।');
-          flowQuestion(c);
+        if(flags||c.topicId==='emergency'){
+          if(!c.flow||c.flow.version!==7)c.flow=MedCoHealth.start(draft.slice(0,1400));
+          c.flow.topics=[...new Set([...c.flow.topics.filter(id=>id!=='general'),...MedCoHealth.route(draft)])];if(!c.flow.topics.length)c.flow.topics=['general'];
+          c.flow.level=flags==='emergency'||c.topicId==='emergency'?'emergency':'urgent';c.flow.reason='text-flag';setTop(c);finishFlow(c);
+        }else if(forceBrief){
+          if(c.flow?.version!==7)c.flow=MedCoHealth.start(draft.slice(0,1400));
+          // A skipped safety question cannot produce a completed screen.
+          MedCoHealth.preliminary(c.flow);setTop(c);finishFlow(c);
+        }else if(wasNew||!c.flow&&c.status!=='ready'){
+          beginFlow(c,draft,file);
+        }else if(c.flow?.version!==7){
+          // Keep all existing messages, but do not treat legacy answers as the
+          // new structured warning-sign checklist.
+          const original=c.messages.find(m=>m.role==='user'&&m.text)?.text||draft;
+          aiText(c,'This saved case used earlier questions. I will restart the safety screen using the previous description.','সংরক্ষিত কেসে আগের প্রশ্ন ছিল। আগের বিবরণ ব্যবহার করে নিরাপত্তা যাচাই আবার শুরু করব।');
+          beginFlow(c,original,file);
         }else if(c.status==='ready'){
-          if(/price|cost|cheaper|taka|দাম|সাশ্রয়|সস্তা/.test(draft.toLowerCase()))aiText(c,'Open Prescription savings in the menu, confirm the exact medicine, and enter pharmacist-checked prices. Do not change treatment yourself.','মেনু থেকে প্রেসক্রিপশনে সাশ্রয় খুলুন, সঠিক ওষুধ নিশ্চিত করে ফার্মাসিস্ট-যাচাই করা দাম তুলনা করুন। নিজে চিকিৎসা বদলাবেন না।');
-          else if(/food|eat|drink|খাবার|পানি/.test(draft.toLowerCase()))aiText(c,'Keep a note of foods or fluids that affect your symptoms and share it with your clinician. Diet advice depends on your condition and medicines.','খাদ্য বা পানীয়ে উপসর্গের পরিবর্তন নোট করে চিকিৎসককে জানান। খাদ্য নির্দেশনা রোগ ও ওষুধের ওপর নির্ভর করে।');
-          else aiText(c,'I cannot safely answer personalized follow-up medical questions here. If anything has changed, start a new case or contact your clinician.','এখানে ব্যক্তিগত চিকিৎসাগত প্রশ্নের নিরাপদ উত্তর দেওয়া সম্ভব নয়। পরিবর্তন হলে নতুন কেস শুরু করুন বা চিকিৎসকের সাথে যোগাযোগ করুন।');
+          if(/(?:worsening|getting worse|much worse|new severe)|বাড়ছে|বাড়ছে|অবনতি|নতুন তীব্র/.test(draft.toLowerCase())){
+            c.flow.level='urgent';c.flow.reason='changed';setTop(c);finishFlow(c);
+          }else replyToBrief(c,draft);
         }else if(c.status==='gathering'){
-          if(!draft){aiText(c,'Please type or speak the answer to the current question.','বর্তমান প্রশ্নের উত্তর লিখুন বা বলুন।');flowQuestion(c);}
-          else{
-            if(c.topicId==='general'&&aiTopic&&aiTopic!=='general')c.topicId=aiTopic;
-            const key=FLOW_STEPS[c.flow.step];c.flow.answers[key]=draft;
-            if(key==='symptom'){c.topicId=aiTopic&&aiTopic!=='general'?aiTopic:detectTopic(draft);if(c.topicId==='emergency')c.topicId='general';c.title=draft.slice(0,48);}
-            c.flow.step++;
-            if(c.flow.step>=FLOW_STEPS.length)finishFlow(c,false);else flowQuestion(c);
-          }
+          const result=MedCoHealth.advance(c.flow,draft);
+          setTop(c);
+          if(result.finished)finishFlow(c);
+          else if(!result.accepted){
+            aiText(c,'I could not confirm your answer. Please choose one of the displayed options or clearly answer the current question. If you are unsure about a safety sign, choose Not sure.','আপনার উত্তর নিশ্চিত করা যায়নি। দেখানো বিকল্প থেকে একটি বেছে নিন বা বর্তমান প্রশ্নের স্পষ্ট উত্তর দিন। নিরাপত্তা লক্ষণ নিয়ে সন্দেহ হলে নিশ্চিত নই বেছে নিন।');
+            flowQuestion(c);
+          }else flowQuestion(c);
         }
-        if(!silent){persist();renderCaseList();renderActiveCase();}
+        persist();renderCaseList();renderActiveCase();
       }
 
       // Guide Agent: intent recognition, contextual next steps, and explicit navigation.
@@ -2663,15 +2677,15 @@
         if(/camera|photo|picture|upload|report|file|document|ছবি|ক্যামেরা|রিপোর্ট|আপলোড|ফাইল/.test(t)){guideContext='case';return guideReply('1. Open My Case.\n2. Tap Camera or Attach file and select a clear document image.\n3. Describe your concern before sending. The case chat cannot interpret the image medically; prescription text recognition is in Prescription savings.','১. আমার কেস খুলুন।\n২. ক্যামেরা বা ফাইল যুক্ত করুন চাপুন, স্পষ্ট ছবি বেছে নিন।\n৩. পাঠানোর আগে সমস্যাটি লিখুন। এই চ্যাট ছবি চিকিৎসাগতভাবে ব্যাখ্যা করে না; প্রেসক্রিপশনের লেখা পড়ার সুবিধা সাশ্রয় বিভাগে আছে।','my-case','Open My Case →','আমার কেস খুলুন →');}
         if(/sample|নমুনা/.test(t))return guideReply('Open Cases → Sample Case. Choose an example to see its questions and educational brief.','কেসসমূহ → নমুনা কেস খুলুন। প্রশ্ন ও শিক্ষামূলক নির্দেশনা দেখতে একটি নমুনা বাছুন।','sample-case','Browse samples →','নমুনা দেখুন →');
         if(/bangla|language|english|বাংলা|ভাষা|ইংরেজি/.test(t)){const r=guideReply('Use EN | বাংলা in the header to change the language at any time.','যেকোনো সময় হেডারের EN | বাংলা দিয়ে ভাষা বদলান।','language','Switch language','ভাষা বদলান');return r;}
-        if(/methodology|privacy|safety|গোপনীয়তা|নিরাপত্তা|পদ্ধতি/.test(t))return guideReply('Open About → Clinical Methodology & Safety to read how guidance, local AI, and price snapshots work.','আমাদের সম্পর্কে → ক্লিনিক্যাল পদ্ধতি ও নিরাপত্তা খুলে নির্দেশনা, স্থানীয় AI ও মূল্যতালিকা সম্পর্কে পড়ুন।','methodology','View methodology →','পদ্ধতি দেখুন →');
+        if(/methodology|privacy|safety|গোপনীয়তা|নিরাপত্তা|পদ্ধতি/.test(t))return guideReply('Open About → Clinical Methodology & Safety to read how educational guidance, Gemini app navigation and price comparisons work.','আমাদের সম্পর্কে → ক্লিনিক্যাল পদ্ধতি ও নিরাপত্তা খুলে শিক্ষামূলক নির্দেশনা, Gemini অ্যাপ গাইড ও দাম তুলনা সম্পর্কে পড়ুন।','methodology','View methodology →','পদ্ধতি দেখুন →');
         if(/impact|প্রভাব/.test(t))return guideReply('Open About → Impact to see illustrative figures.','আমাদের সম্পর্কে → প্রভাব-এ উদাহরণমূলক পরিসংখ্যান দেখুন।','impact','View Impact →','প্রভাব দেখুন →');
         if(/login|guest|লগইন|অতিথি/.test(t))return guideReply('Sign-in is optional. Once Supabase is connected, account case history syncs across devices; guest sessions do not save history.','লগইন ঐচ্ছিক। Supabase যুক্ত হলে অ্যাকাউন্টের কেস অন্য ডিভাইসেও দেখা যায়; অতিথির কেস সংরক্ষিত হয় না।','home','Go to Home →','হোমে যান →');
-        if(/start|begin|how to use|শুরু|ব্যবহার|help|সহায়তা/.test(t)){guideContext='case';return guideReply('1. Open a new case.\n2. Describe your main symptom by typing or speaking.\n3. Answer questions one at a time.\n4. Review and print your educational brief.','১. নতুন কেস খুলুন।\n২. প্রধান উপসর্গ লিখুন বা বলুন।\n৩. একবারে একটি প্রশ্নের উত্তর দিন।\n৪. শিক্ষামূলক নির্দেশনা পড়ুন ও প্রিন্ট করুন।','my-case','Start a case →','কেস শুরু করুন →');}
+        if(/start|begin|how to use|my case|new case|শুরু|ব্যবহার|আমার কেস|help|সহায়তা/.test(t)){guideContext='case';return guideReply('1. Open a new case.\n2. Describe your main symptom by typing or speaking.\n3. Answer questions one at a time.\n4. Review and print your educational brief.','১. নতুন কেস খুলুন।\n২. প্রধান উপসর্গ লিখুন বা বলুন।\n৩. একবারে একটি প্রশ্নের উত্তর দিন।\n৪. শিক্ষামূলক নির্দেশনা পড়ুন ও প্রিন্ট করুন।','my-case','Start a case →','কেস শুরু করুন →');}
         if(detectTopic(q)!=='general'||/pain|hurt|sick|feel|symptom|dizz|nause|vomit|problem|ব্যথা|অসুস্থ|মাথা|বমি|সমস্যা|উপসর্গ/.test(t)){guideContext='case';return guideReply('I understand you want help with a health concern. Let’s open a new case with your message, then answer the focused questions one at a time. I cannot diagnose you.','বুঝতে পারছি আপনার স্বাস্থ্য সমস্যা নিয়ে সহায়তা দরকার। আপনার বার্তাসহ নতুন কেস খুলে একবারে একটি প্রশ্নের উত্তর দিন। আমি রোগ নির্ণয় করতে পারি না।','my-case','Start with my message →','আমার বার্তা দিয়ে শুরু করি →',q);}
         return guideReply('I can guide you in three ways: start a symptom case, compare prescription costs, or learn to use voice/camera. Which would you like?','আমি তিনভাবে সহায়তা করতে পারি: উপসর্গের কেস শুরু, প্রেসক্রিপশনের দাম তুলনা অথবা ভয়েস/ক্যামেরা ব্যবহার। কোনটি চান?','home','Explore Home →','হোম দেখুন →');
       }
       function renderGuide(){
-        const html=state.guideMessages.map((m,i)=>m.role==='user'?'<div class="flex justify-end"><div class="px-3.5 py-2 rounded-2xl bg-ink text-ivory max-w-[85%] text-xs">'+esc(m.text)+'</div></div>':'<div class="flex flex-col items-start gap-1.5"><div class="px-3.5 py-2 rounded-2xl bg-white/60 border border-ink/15 text-ink max-w-[92%] text-xs leading-relaxed">'+(m.engine==='device'?'<div class="text-[10px] text-sage font-semibold mb-1">'+esc(tr('aiMessage'))+'</div>':'')+esc(m.textByLang?.[state.lang]||m.text)+'</div>'+(m.action?'<button type="button" data-guide-action="'+i+'" class="text-xs font-semibold text-amberdark hover:underline pl-1">'+esc(m.action.labelByLang?.[state.lang]||m.action.label)+'</button>':'')+'</div>').join('');
+        const html=state.guideMessages.map((m,i)=>m.role==='user'?'<div class="flex justify-end"><div class="px-3.5 py-2 rounded-2xl bg-ink text-ivory max-w-[85%] text-xs">'+esc(m.text)+'</div></div>':'<div class="flex flex-col items-start gap-1.5"><div class="px-3.5 py-2 rounded-2xl bg-white/60 border border-ink/15 text-ink max-w-[92%] text-xs leading-relaxed whitespace-pre-line">'+(m.engine==='gemini'?'<div class="text-[10px] text-sage font-semibold mb-1">'+esc(tr('geminiMessage'))+'</div>':'')+esc(m.textByLang?.[state.lang]||m.text)+'</div>'+(m.action?'<button type="button" data-guide-action="'+i+'" class="text-xs font-semibold text-amberdark hover:underline pl-1">'+esc(m.action.labelByLang?.[state.lang]||m.action.label)+'</button>':'')+'</div>').join('');
         ['guide-page-thread','guide-drawer-thread'].forEach(id=>{
           const el=$(id);el.innerHTML=html;el.scrollTop=el.scrollHeight;
           el.querySelectorAll('[data-guide-action]').forEach(b=>b.addEventListener('click',()=>{
@@ -2687,13 +2701,9 @@
 
       // ---------- KEY-FREE CLIENT ----------
       Object.assign(I18N.en,{
-        homeDesc:'Describe symptoms by speaking or typing, attach a report, and answer focused questions. Enable optional on-device AI or use guided mode. Compare dated medicine price listings.',
-        guideSub:'Get step-by-step help with Med&Co. Optional on-device AI recognizes your intent; the guided replies are educational and available without a model.',
+        homeDesc:'Describe symptoms by speaking or typing, attach a report, and answer focused questions. Search the DGDA-derived medicine registry and compare pharmacist-confirmed quotes.',
+        guideSub:'Get step-by-step help using Med&Co. Gemini can organize app navigation steps; the guided symptom intake is separate.',
         guideWelcome:'Hello! Describe your concern or ask about voice, camera, prescription savings, sample cases, or language.',
-        aiOpt:'Enable free on-device AI (optional)',aiPrivacy:'No API key. The first use downloads a roughly 300 MB model plus runtime files; a compatible WebGPU browser is required. The model classifies chat intent on this device; no medical advice is generated. Voice may use a browser speech service. Avoid personal identifiers.',
-        aiReady:'Device supports optional AI · enable to download',aiOn:'On-device AI enabled · no API key',aiOffline:'Guided mode · this device may not support WebGPU',aiFailed:'AI unavailable · untick and enable again to retry',aiLoading:'Downloading local AI model',aiWorking:'Understanding your message on this device…',aiFallback:'Model unavailable or unsure; guided assistance shown.',aiMessage:'On-device AI-assisted intake',aiPrevious:'AI-assisted · older version',localMessage:'Guided mode',
-        aiReadPrivacy:'AI classification and prescription search run in your browser. AI and OCR download third-party model/runtime files before use. The demo sign-in is not secure authentication, and local case history is visible on shared devices. Clear saved cases when finished. The speech service may process audio externally.',
-        aiMeth:'On-device AI selects a broad symptom or navigation category; fixed bilingual questions and educational responses are used. It can misunderstand, is not a live review of guidelines, and cannot diagnose or prescribe.',
         rxIntro:'Upload or photograph a prescription, review its text and search a small, expandable Bangladesh medicine price catalogue, without API keys.',
         rxTitle:'Compare prescription medicine prices',rxSafe:'Lower listed prices are only discussion options, not proven substitutes. Release type is not independently confirmed. Ask a pharmacist or prescriber to verify the ingredient, salt, strength, form, route, release type, bioequivalence and suitability. Never change treatment yourself.',
         rxUploadNote:'Photo, PDF or text (10 MB max). English + Bangla OCR runs locally after model download; handwriting can be wrong. Text PDFs: first 10 pages. For scanned PDFs, use a screenshot.',
@@ -2710,18 +2720,14 @@
         rxImport:'Import catalogue JSON',rxResetCatalog:'Restore bundled catalogue',rxImportNote:'Optional: use a file with permission and source/date details. Imported records replace the bundled set for this session only.',rxImportBad:'Invalid catalogue. See the README and JSON schema; the previous catalogue was kept.',rxImported:'Imported catalogue',rxBundled:'Bundled catalogue',rxChecked:'Source checked',
         rxFormTablet:'Tablet',rxFormCapsule:'Capsule',rxFormSyrup:'Syrup',rxFormInjection:'Injection',rxFormOther:'Other form',rxReleaseStandard:'Standard release (source-labelled)',rxReleaseUnknown:'Release not confirmed',rxReleaseOther:'Other/modified release',
         meth2D:'Sample brief prices are illustrative. Prescription comparisons use a small, dated Bangladesh reference catalogue. It can be updated or replaced with a permitted dataset; it is not live. Confirm all prices and products with a pharmacist.',
-        meth3D:'Optional AI classification, prescription OCR and catalogue lookup run locally after downloads. Voice may use an external speech service. Case history stays in local storage; demo sign-in is not secure authentication.',
-        meth1D:'Sample briefs are curated examples. On-device AI assists intent recognition only; fixed educational intake and next steps are not live guideline retrieval or medical diagnosis.',
+        meth3D:'Prescription OCR and catalogue lookup take place in the browser. Voice may use an external speech service.',
+        meth1D:'Sample briefs and guided intake are educational, not live guideline retrieval or medical diagnosis.',
         aiClear:'Clear saved cases from this browser',aiClearConfirm:'Delete all local cases from this browser? This cannot be undone.'
       });
       Object.assign(I18N.bn,{
-        homeDesc:'বলে বা লিখে উপসর্গ জানান, রিপোর্ট যুক্ত করুন ও প্রশ্নের উত্তর দিন। চাইলে ডিভাইসের AI চালু করুন অথবা স্থানীয় গাইড ব্যবহার করুন। তারিখসহ ওষুধের তালিকার দাম তুলনা করুন।',
-        guideSub:'Med&Co ব্যবহারে ধাপে ধাপে সহায়তা নিন। ঐচ্ছিক স্থানীয় AI আপনার উদ্দেশ্য বুঝতে সাহায্য করে; মডেল ছাড়াও শিক্ষামূলক গাইড চলে।',
+        homeDesc:'বলে বা লিখে উপসর্গ জানান, রিপোর্ট যুক্ত করুন ও প্রশ্নের উত্তর দিন। DGDA-উৎস থেকে তৈরি তালিকায় ওষুধ খুঁজুন ও ফার্মাসিস্ট-যাচাই করা দাম তুলনা করুন।',
+        guideSub:'Med&Co ব্যবহারে ধাপে ধাপে সহায়তা নিন। Gemini অ্যাপের নেভিগেশন ধাপ সাজায়; উপসর্গের গাইড আলাদা।',
         guideWelcome:'হ্যালো! সমস্যা জানান অথবা ভয়েস, ক্যামেরা, প্রেসক্রিপশনে সাশ্রয়, নমুনা কেস বা ভাষা নিয়ে প্রশ্ন করুন।',
-        aiOpt:'বিনামূল্যে ডিভাইসের AI চালু করুন (ঐচ্ছিক)',aiPrivacy:'API কী লাগে না। প্রথমবার প্রায় ৩০০ এমবি মডেল ও অতিরিক্ত রানটাইম ফাইল ডাউনলোড হয়; WebGPU-সমর্থিত ব্রাউজার দরকার। AI ডিভাইসেই চ্যাটের উদ্দেশ্য শ্রেণিবদ্ধ করে; চিকিৎসা পরামর্শ তৈরি করে না। ভয়েসে ব্রাউজারের সেবা লাগতে পারে। ব্যক্তিগত পরিচয় লিখবেন না।',
-        aiReady:'ডিভাইসে ঐচ্ছিক AI সম্ভব · ডাউনলোডের জন্য চালু করুন',aiOn:'ডিভাইসের AI চালু · API কী নেই',aiOffline:'স্থানীয় গাইড · এই ডিভাইসে WebGPU নাও থাকতে পারে',aiFailed:'AI পাওয়া যায়নি · টিক তুলে আবার চালু করুন',aiLoading:'স্থানীয় AI মডেল ডাউনলোড হচ্ছে',aiWorking:'ডিভাইসেই আপনার বার্তা বোঝার চেষ্টা হচ্ছে…',aiFallback:'মডেল পাওয়া যায়নি বা অনিশ্চিত; স্থানীয় গাইড দেখানো হচ্ছে।',aiMessage:'ডিভাইসের AI-সহায়তায় প্রশ্ন',aiPrevious:'আগের সংস্করণের AI সহায়তা',localMessage:'স্থানীয় গাইড',
-        aiReadPrivacy:'AI শ্রেণিবিন্যাস ও প্রেসক্রিপশন অনুসন্ধান ব্রাউজারেই হয়। AI ও OCR ব্যবহারের আগে তৃতীয় পক্ষের মডেল ও রানটাইম ডাউনলোড হয়। ডেমো লগইন নিরাপদ অথেনটিকেশন নয়; শেয়ার করা ডিভাইসে স্থানীয় কেস দেখা যেতে পারে। কাজ শেষে কেস মুছুন। ভয়েস সেবা বাইরে অডিও প্রক্রিয়া করতে পারে।',
-        aiMeth:'ডিভাইসের AI উপসর্গ বা নেভিগেশনের সাধারণ বিভাগ বেছে নেয়; নির্দিষ্ট দ্বিভাষিক প্রশ্ন ও শিক্ষামূলক উত্তর ব্যবহৃত হয়। এটি ভুল বুঝতে পারে, লাইভ গাইডলাইন যাচাই করে না, রোগ নির্ণয় বা প্রেসক্রিপশন দিতে পারে না।',
         rxIntro:'প্রেসক্রিপশন আপলোড করুন বা ছবি তুলুন, লেখা যাচাই করে বাংলাদেশের সীমিত ও সম্প্রসারণযোগ্য ওষুধ মূল্যতালিকায় খুঁজুন—API কী ছাড়াই।',
         rxTitle:'প্রেসক্রিপশনের ওষুধের দাম তুলনা',rxSafe:'কম দাম শুধু আলোচনার জন্য, প্রমাণিত বিকল্প নয়। নিঃসরণের ধরন স্বাধীনভাবে যাচাই করা হয়নি। ফার্মাসিস্ট বা চিকিৎসককে উপাদান, লবণ, মাত্রা, ধরন, সেবনের পথ, নিঃসরণ, জৈবসমতুল্যতা ও উপযোগিতা যাচাই করতে বলুন। নিজে চিকিৎসা বদলাবেন না।',
         rxUploadNote:'ছবি, PDF বা লেখা (সর্বোচ্চ ১০ এমবি)। মডেল ডাউনলোডের পর ইংরেজি ও বাংলা OCR স্থানীয়ভাবে চলে; হাতের লেখা ভুল হতে পারে। PDF-এর প্রথম ১০ পৃষ্ঠার লেখা পড়া হয়। স্ক্যান করা PDF-এর স্ক্রিনশট দিন।',
@@ -2739,11 +2745,11 @@
         rxFormTablet:'ট্যাবলেট',rxFormCapsule:'ক্যাপসুল',rxFormSyrup:'সিরাপ',rxFormInjection:'ইনজেকশন',rxFormOther:'অন্য ধরন',rxReleaseStandard:'সাধারণ নিঃসরণ (সূত্রে উল্লেখিত)',rxReleaseUnknown:'নিঃসরণ যাচাই হয়নি',rxReleaseOther:'অন্য/পরিবর্তিত নিঃসরণ',
         meth2D:'নমুনা নির্দেশনার দাম উদাহরণমাত্র। প্রেসক্রিপশন তুলনায় বাংলাদেশের ছোট তারিখযুক্ত রেফারেন্স তালিকা ব্যবহৃত হয়। অনুমতিপ্রাপ্ত ডেটাসেট দিয়ে হালনাগাদ করা যাবে; লাইভ নয়। ফার্মাসিস্ট দিয়ে দাম ও পণ্য যাচাই করুন।',
         meth3D:'ডাউনলোডের পর ঐচ্ছিক AI শ্রেণিবিন্যাস, প্রেসক্রিপশন OCR ও তালিকা অনুসন্ধান স্থানীয়ভাবে চলে। ভয়েসে বাইরের সেবা লাগতে পারে। কেসের ইতিহাস স্থানীয় স্টোরেজে থাকে; ডেমো লগইন নিরাপদ নয়।',
-        meth1D:'নমুনা নির্দেশনা আগে থেকে তৈরি উদাহরণ। ডিভাইসের AI শুধু উদ্দেশ্য বুঝতে সহায়তা করে; নির্দিষ্ট শিক্ষামূলক প্রশ্ন ও পরবর্তী ধাপ লাইভ গাইডলাইন অনুসন্ধান বা রোগ নির্ণয় নয়।',
+        meth1D:'নমুনা ও নির্দিষ্ট প্রশ্ন শিক্ষামূলক; লাইভ গাইডলাইন বা রোগ নির্ণয় নয়।',
         aiClear:'এই ব্রাউজারের সংরক্ষিত কেস মুছুন',aiClearConfirm:'এই ব্রাউজারের সব স্থানীয় কেস মুছে ফেলবেন? এটি ফেরানো যাবে না।'
       });
       Object.assign(I18N.en,{
-        homeDesc:'Describe symptoms by speaking or typing, attach a report, and answer focused questions. Enable optional on-device AI or use guided mode. Search the DGDA-derived medicine registry and compare pharmacist-confirmed quotes.',
+        homeDesc:'Describe symptoms by speaking or typing, attach a report, and answer focused questions. Search the DGDA-derived medicine registry and compare pharmacist-confirmed quotes.',
         rxHome:'Scan a prescription, look up a registration record, and compare confirmed pharmacy quotes.',
         rxTitle:'Prescription verification & price quotes',rxIntro:'Search thousands of human-use medicine records from a DGDA-derived research JSON. Verify the exact DAR registration number and product label before comparing any pharmacy quotes.',
         rxSafe:'Historical registration data is not proof of current approval, release type, availability, bioequivalence or suitability. The app does not recommend substitutes or generate drug prices. A registered pharmacist or prescriber must confirm products and any change to treatment.',
@@ -2771,7 +2777,7 @@
         meth2D:'The local DGDA-derived registry is a historic source snapshot and is screened for ambiguous identities; it is not an independently verified live feed. Automatic price comparisons are disabled because package units are unknown. Compare pharmacist-confirmed quotes only. Sample guidance is illustrative and not independently clinically validated.',
       });
       Object.assign(I18N.bn,{
-        homeDesc:'বলে বা লিখে উপসর্গ জানান, রিপোর্ট যুক্ত করুন ও প্রশ্নের উত্তর দিন। চাইলে স্থানীয় AI চালু করুন। DGDA-উৎস থেকে তৈরি তালিকায় ওষুধ খুঁজুন ও ফার্মাসিস্ট-যাচাই করা দামের তুলনা করুন।',
+        homeDesc:'বলে বা লিখে উপসর্গ জানান, রিপোর্ট যুক্ত করুন ও প্রশ্নের উত্তর দিন। DGDA-উৎস থেকে তৈরি তালিকায় ওষুধ খুঁজুন ও ফার্মাসিস্ট-যাচাই করা দাম তুলনা করুন।',
         rxHome:'প্রেসক্রিপশন স্ক্যান করুন, নিবন্ধন তালিকায় খুঁজুন এবং নিশ্চিত করা ফার্মেসির দাম তুলনা করুন।',
         rxTitle:'প্রেসক্রিপশন যাচাই ও দামের তুলনা',rxIntro:'DGDA-উৎস থেকে তৈরি গবেষণার JSON-এ মানুষের ব্যবহারের হাজারো ওষুধ খুঁজুন। ফার্মেসির দাম তুলনার আগে সঠিক DAR নিবন্ধন নম্বর ও পণ্যের লেবেল যাচাই করুন।',
         rxSafe:'পুরনো নিবন্ধন তথ্য বর্তমান অনুমোদন, নিঃসরণের ধরন, মজুত, জৈবসমতুল্যতা বা উপযোগিতার প্রমাণ নয়। অ্যাপ বিকল্প ওষুধ সুপারিশ বা দাম তৈরি করে না। নিবন্ধিত ফার্মাসিস্ট বা চিকিৎসক পণ্য ও চিকিৎসার পরিবর্তন নিশ্চিত করবেন।',
@@ -2798,18 +2804,19 @@
         rxNeedSelect:'সঠিক নিবন্ধন তালিকা আগে বাছুন ও যাচাই করুন।',rxError:'নিবন্ধন তালিকা পাওয়া যায়নি বা ভুল। আবার চেষ্টা করুন বা সঠিক তালিকা আমদানি করুন।',rxTextNotice:'প্রেসক্রিপশনের ছবি, OCR-এর লেখা, অনুসন্ধান ও দাম এই ব্রাউজারের সেশনেই থাকে। ওষুধের তথ্য AI-তৈরি দাম নয়।',
         meth2D:'স্থানীয় DGDA-উৎসের নিবন্ধন তালিকা পুরনো গবেষণার তথ্য; অস্পষ্ট পরিচয় বাদ দেওয়া হয়েছে, তবে লাইভ স্বাধীন যাচাই নয়। প্যাকের একক অজানা বলে স্বয়ংক্রিয় দাম তুলনা বন্ধ। ফার্মাসিস্ট-যাচাই করা দাম তুলনা করুন। নমুনার নির্দেশনা শিক্ষামূলক উদাহরণ; স্বাধীন ক্লিনিক্যাল যাচাই নয়।',
       });
-      const live={checked:false,ai:false,medicine:false,consent:false,caseBusy:false,guideBusy:false,epoch:0,loading:false,progress:0,failed:false};
+      const live={checked:false,ai:false,medicine:false,consent:false,caseBusy:false,guideBusy:false,epoch:0,failed:false};
+      let guideAbort=null, guidePending=[], guidePendingEngine='local';
       let catalog=[],catalogImported=false,catalogEpoch=0,importStatus='';
       function refreshLive(){
-        const status=live.loading?tr('aiLoading')+' · '+num(Math.round(live.progress*100))+'%':live.ai&&live.consent?tr('aiOn'):live.failed?tr('aiFailed'):MedCoAI.supported()?tr('aiReady'):tr('aiOffline');
+        const status=live.consent?(live.guideBusy?'':live.failed?tr('aiFailed'):live.ai?tr('aiOn'):tr('aiReady')):'';
         document.querySelectorAll('[data-ai-status]').forEach(e=>e.textContent=status);
-        document.querySelectorAll('[data-ai-consent]').forEach(e=>{e.checked=live.consent;e.disabled=!MedCoAI.supported()||live.caseBusy||live.guideBusy;});
+        document.querySelectorAll('[data-ai-consent]').forEach(e=>{e.checked=live.consent;e.disabled=live.guideBusy;});
         const rxStatus=live.medicine?tr('rxServiceReady')+' · '+num(catalog.length)+' · '+tr(catalogImported?'rxImported':'rxBundled'):live.checked?tr('rxServiceOffline'):tr('rxSearchBusy');
         document.querySelectorAll('[data-rx-live-status]').forEach(e=>e.textContent=rxStatus);
         $('rx-import-state').textContent=importStatus?tr(importStatus):'';
         $('case-ai-wait').textContent=live.caseBusy?tr('aiWorking'):'';
-        $('guide-ai-wait').textContent=live.guideBusy?tr('aiWorking'):'';
-        $('drawer-ai-wait').textContent=live.guideBusy?tr('aiWorking'):'';
+        $('guide-ai-wait').textContent=live.guideBusy?tr('geminiWorking'):'';
+        $('drawer-ai-wait').textContent=live.guideBusy?tr('geminiWorking'):'';
         document.querySelectorAll('#case-composer-form button,#case-composer-form input[type=file],#btn-generate-now').forEach(e=>e.disabled=live.caseBusy);
         document.querySelectorAll('#guide-page-form button[type=submit],#guide-drawer-form button[type=submit],[data-guide-q]').forEach(e=>e.disabled=live.guideBusy);
         renderRx();
@@ -2844,75 +2851,93 @@
       }
       $('rx-catalog-import').addEventListener('change',e=>{importCatalog(e.target.files[0]);e.target.value='';});
       $('rx-catalog-reset').addEventListener('click',checkCatalog);
-      async function toggleDeviceAI(enabled){
-        const epoch=++live.epoch;
-        if(!enabled){MedCoAI.dispose();live.consent=live.ai=live.loading=live.failed=false;refreshLive();return;}
-        if(!MedCoAI.supported())return;
-        live.consent=true;live.loading=true;live.failed=false;live.progress=0;refreshLive();
-        try{
-          await MedCoAI.load(p=>{if(epoch===live.epoch){live.progress=p;refreshLive();}});
-          if(epoch===live.epoch)live.ai=true;
-        }catch{if(epoch===live.epoch){live.ai=false;live.failed=true;}}
-        finally{if(epoch===live.epoch){live.loading=false;refreshLive();}}
+      function toggleGeminiGuide(enabled){
+        if(live.guideBusy)return;
+        live.consent=Boolean(enabled);live.ai=false;live.failed=false;guidePending=[];refreshLive();
       }
-      document.querySelectorAll('[data-ai-consent]').forEach(e=>e.addEventListener('change',()=>toggleDeviceAI(e.checked)));
+      document.querySelectorAll('[data-ai-consent]').forEach(e=>e.addEventListener('change',()=>toggleGeminiGuide(e.checked)));
       function resetLive(){
-        live.epoch++;MedCoAI.dispose();
-        live.consent=live.loading=live.ai=live.failed=live.caseBusy=live.guideBusy=false;
+        live.epoch++;guideAbort?.abort();guideAbort=null;guidePending=[];
+        live.consent=live.ai=live.failed=live.caseBusy=live.guideBusy=false;
         $('case-composer-input').disabled=false;state.guideMessages=[];guideContext='start';catalogEpoch++;
         if(catalogImported||!live.medicine)checkCatalog();
         refreshLive();
       }
-      // Model can suggest an intent only. It never writes medical answers or prices.
-      function contextFor(messages,draft){
-        return [...messages.filter(m=>!m.welcome&&m.role==='user').slice(-3).map(m=>({role:'user',text:String(m.text||'').slice(0,650)})),{role:'user',text:draft.slice(0,650)}];
-      }
-      function markDevice(c,start){c.messages.slice(start).forEach(m=>{if(m.role==='ai')m.engine='device';});}
-      function deviceFailure(){if(!MedCoAI.ready()){live.ai=false;live.failed=true;}toast(tr('aiFallback'));}
       async function submitCase(forceBrief=false){
         if(live.caseBusy||!state.user||locking)return;
-        const draft=$('case-composer-input').value.trim(),file=state.pendingFile,existing=activeCase();
-        if(!draft&&!file&&!forceBrief)return;
-        // Emergencies and explicit emergency answers must never wait for the model.
-        const yes=/^(yes|হ্যাঁ|জি)[.! ]*$/i.test(draft);
-        if(!live.ai||!live.consent||live.guideBusy||!draft||forceBrief||urgentText(draft)||existing?.topicId==='emergency'||(yes&&(existing?.flow?.step===2||urgentText(existing?.messages?.at(-1)?.textByLang?.[state.lang]||existing?.messages?.at(-1)?.text||'')))){
-          runLocalCase(forceBrief);return;
+        const draft=$('case-composer-input').value.trim(),prior=activeCase(),epoch=accountEpoch;
+        if(!draft&&!state.pendingFile&&!forceBrief)return;
+        if(!MedCoHealth.ready()&&!MedCoHealth.flags(draft,prior?.flow?.topics||[])){
+          live.caseBusy=true;refreshLive();$('case-composer-input').disabled=true;
+          try{await healthReady;}finally{if(epoch===accountEpoch){live.caseBusy=false;$('case-composer-input').disabled=false;refreshLive();}}
+          if(epoch!==accountEpoch||!state.user||locking||activeCase()?.id!==prior?.id)return;
         }
-        const c=existing||createCase(false),epoch=live.epoch,start=c.messages.length;
-        // Capture the input before awaiting the model; use local intake if uncertain.
-        stopMic();live.caseBusy=true;$('case-composer-input').disabled=true;renderActiveCase();refreshLive();
-        let topic=null;
-        try{topic=await MedCoAI.classify('case',contextFor(c.messages,draft));}
-        catch{if(epoch===live.epoch)deviceFailure();}
-        finally{
-          if(epoch===live.epoch){
-            live.caseBusy=false;$('case-composer-input').disabled=false;
-            if(state.activeCaseId===c.id&&state.cases.some(x=>x.id===c.id)){
-              $('case-composer-input').value=draft;state.pendingFile=file;
-              runLocalCase(false,true,topic);
-              if(topic)markDevice(c,start);persist();
-            }
-            renderCaseList();renderActiveCase();refreshLive();
-          }else $('case-composer-input').disabled=false;
-        }
+        runLocalCase(forceBrief);
       }
-      function guideFromIntent(intent,draft){
-        if(intent==='emergency')return getGuideReply('chest pain');
-        if(intent==='case'){guideContext='case';return guideReply('I can help you start a symptom case. We will ask focused questions one at a time; this is not a diagnosis.','উপসর্গের কেস শুরু করতে সাহায্য করতে পারি। একবারে একটি প্রশ্ন করা হবে; এটি রোগ নির্ণয় নয়।','my-case','Start with my message →','আমার বার্তা দিয়ে শুরু করি →',draft);}
-        const keys={prescriptions:'prescription',voice:'voice',camera:'camera',samples:'sample',language:'language',impact:'impact',login:'guest',methodology:'methodology',start:'how to use',next:'next',home:'guest'};
-        return keys[intent]?getGuideReply(keys[intent]):getGuideReply(draft);
+      const GUIDE_TASKS=Object.freeze({
+        start:'how to use',prescriptions:'prescription',voice:'voice',camera:'camera',
+        samples:'sample',language:'language',methodology:'methodology',impact:'impact',login:'guest'
+      });
+      const nextGuideStep=/^(next|then|done|what next|পরের ধাপ|এরপর|হয়েছে|হয়েছে)[?!. ]*$/i;
+      function publicGuideTopics(text){
+        // This function runs ONLY in the browser. A fixed, public feature ID
+        // is the only possible output; user text is never copied into requests.
+        const t=text.toLowerCase();
+        if(urgentText(t)||detectTopic(t)!=='general'||nextGuideStep.test(t.trim()))return [];
+        // Require recognizable UI vocabulary rather than send arbitrary chat.
+        const patterns=[
+          ['prescriptions',/prescription|price|cost|saving|প্রেসক্রিপশন|দাম|সাশ্রয়|সাশ্রয়/],
+          ['voice',/mic|voice|speak|speech|মাইক|ভয়েস|ভয়েস/],
+          ['camera',/camera|photo|picture|upload|document|attach|ছবি|ক্যামেরা|আপলোড|ফাইল/],
+          ['samples',/sample|নমুনা/],['language',/bangla|language|english|বাংলা|ভাষা|ইংরেজি/],
+          ['methodology',/methodology|privacy|safety|গোপনীয়তা|নিরাপত্তা|পদ্ধতি/],
+          ['impact',/impact|প্রভাব/],['login',/log.?in|sign.?in|guest|create account|লগইন|অতিথি|অ্যাকাউন্ট/],
+          ['start',/start|begin|how to use|my case|new case|শুরু|ব্যবহার|আমার কেস/]
+        ];
+        return patterns.filter(([id,re])=>re.test(t)).map(([id])=>id).slice(0,4);
+      }
+      function guidePlanReply(id){return getGuideReply(GUIDE_TASKS[id]);}
+      function appendGuidePlan(plan,engine='local'){
+        const first=plan[0];guidePending=plan.slice(1);guidePendingEngine=engine;
+        const reply=guidePlanReply(first);
+        if(guidePending.length){
+          const suffix=bilingual('When you are ready, type “next” for the next part of the walkthrough.','প্রস্তুত হলে পরের ধাপ জানতে “পরের ধাপ” লিখুন।');
+          reply.textByLang=bilingual(reply.textByLang.en+'\n\n'+suffix.en,reply.textByLang.bn+'\n\n'+suffix.bn);
+          reply.text=reply.textByLang[state.lang];
+        }
+        state.guideMessages.push({role:'ai',...reply,engine});
+      }
+      function localGuidePlan(topics){
+        const order=['language','login','start','voice','camera','prescriptions','samples','methodology','impact'];
+        return [...topics].sort((a,b)=>order.indexOf(a)-order.indexOf(b));
       }
       async function askGuide(text){
         const t=text.trim();if(!t||live.guideBusy||!state.user||locking)return;
-        if(!live.ai||!live.consent||live.caseBusy||urgentText(t)||/^(next|then|done|what next|পরের ধাপ|এরপর|হয়েছে|হয়েছে)[?!. ]*$/i.test(t)){askGuideLocal(t);return;}
-        const epoch=live.epoch,context=contextFor(state.guideMessages,t);
-        state.guideMessages.push({role:'user',text:t});
-        live.guideBusy=true;renderGuide();refreshLive();
+        if(urgentText(t)){guidePending=[];askGuideLocal(t);return;}
+        if(nextGuideStep.test(t)&&guidePending.length){
+          state.guideMessages.push({role:'user',text:t});
+          appendGuidePlan(guidePending,guidePendingEngine);renderGuide();return;
+        }
+        guidePending=[];
+        const local=getGuideReply(t),topics=publicGuideTopics(t);
+        if(!live.consent||!topics.length||local.action?.seed){
+          state.guideMessages.push({role:'user',text:t});
+          if(topics.length>1&&!local.action?.seed)appendGuidePlan(localGuidePlan(topics));else state.guideMessages.push({role:'ai',...local});
+          renderGuide();return;
+        }
+        // No raw user text, language, health topic, case context, auth token or
+        // identifier is sent. Only generic application menu IDs.
+        const epoch=live.epoch, controller=new AbortController();guideAbort=controller;
+        state.guideMessages.push({role:'user',text:t});live.guideBusy=true;live.failed=false;renderGuide();refreshLive();
+        const timeout=setTimeout(()=>controller.abort(),15000);
         try{
-          const intent=await MedCoAI.classify('guide',context);
-          if(epoch===live.epoch)state.guideMessages.push({role:'ai',...guideFromIntent(intent,t),engine:'device'});
-        }catch{if(epoch===live.epoch){state.guideMessages.push({role:'ai',...getGuideReply(t),engine:'local'});deviceFailure();}}
-        finally{if(epoch===live.epoch){live.guideBusy=false;renderGuide();refreshLive();}}
+          const response=await fetch('/api/guide',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({topics}),signal:controller.signal});
+          if(!response.ok)throw Error('guide_unavailable');
+          const result=await response.json();
+          if(result.engine!=='gemini'||!Array.isArray(result.plan)||result.plan.length!==topics.length||new Set(result.plan).size!==topics.length||!result.plan.every(id=>topics.includes(id)))throw Error('guide_invalid');
+          if(epoch===live.epoch){live.ai=true;appendGuidePlan(result.plan,'gemini');}
+        }catch{if(epoch===live.epoch){live.ai=false;live.failed=true;if(topics.length>1)appendGuidePlan(localGuidePlan(topics));else state.guideMessages.push({role:'ai',...local});}}
+        finally{clearTimeout(timeout);if(guideAbort===controller)guideAbort=null;if(epoch===live.epoch){live.guideBusy=false;renderGuide();refreshLive();}}
       }
       $('clear-all-cases').addEventListener('click',()=>{
         if(live.caseBusy||!window.confirm(tr('aiClearConfirm')))return;
@@ -3013,7 +3038,54 @@
         previewOtherTab:'অন্য ট্যাবে প্রিভিউ অ্যাকাউন্ট বদলেছে। আবার সাইন ইন করুন।',
         previewSaveWarning:'প্রিভিউ ইতিহাস সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন বা সাইন ইন করুন।'
       });
+      Object.assign(I18N.en,{
+        homeDesc:'Describe symptoms by speaking or typing, attach a report, and answer focused questions. Search the DGDA-derived medicine registry and compare pharmacist-confirmed quotes.',
+        guideSub:'Get step-by-step help using Med&Co. Ask about app features, or use My Case for guided symptom intake.',
+        guideWelcome:'Hello! Ask how to start a case, use voice or camera, compare prescription quotes, find samples, or change language.',
+        aiOpt:'I am 18+ — use Gemini app guide',
+        aiPrivacy:'For adult testers in Bangladesh. Gemini gets public app-menu labels only — never chat text, health details, account information or photos.',
+        aiReady:'Ready to plan your app walkthrough.',aiOn:'Gemini navigation available',aiFailed:'Gemini unavailable. Standard guide shown.',
+        geminiWorking:'Preparing your walkthrough…',geminiMessage:'Gemini-assisted walkthrough',localMessage:'Guided mode',aiPrevious:'AI-assisted · older version',
+        aiReadPrivacy:'Signed-in case text syncs to Supabase. Prescription OCR and photos stay in the session. Gemini receives only public menu labels, never patient data or chats. Speech may use a browser speech service.',
+        aiMeth:'Gemini organizes public app-navigation topics only. Medical intake uses fixed, educational questions and safety checks; it is not a diagnosis, prescription or clinical validation.',
+        meth1D:'Gemini organizes app navigation only. Sample cases and fixed educational intake have not been independently clinically validated.',
+        meth3D:'Supabase Auth and database policies restrict saved case text to the account owner; the project operator can administer the database. Photos, filenames, prescription results and guide chat are not synced. Gemini receives public navigation labels only. Guests do not save history. Sign out on shared devices. Use fictional data only.'
+      });
+      Object.assign(I18N.bn,{
+        homeDesc:'বলে বা লিখে উপসর্গ জানান, রিপোর্ট যুক্ত করুন ও প্রশ্নের উত্তর দিন। DGDA-উৎস থেকে তৈরি তালিকায় ওষুধ খুঁজুন ও ফার্মাসিস্ট-যাচাই করা দাম তুলনা করুন।',
+        guideSub:'Med&Co ব্যবহারে ধাপে ধাপে সহায়তা নিন। অ্যাপের সুবিধা সম্পর্কে জানতে চান, অথবা উপসর্গ জানাতে আমার কেস খুলুন।',
+        guideWelcome:'হ্যালো! কেস শুরু, ভয়েস বা ক্যামেরা ব্যবহার, প্রেসক্রিপশনের দাম তুলনা, নমুনা দেখা অথবা ভাষা বদল সম্পর্কে প্রশ্ন করুন।',
+        aiOpt:'আমার বয়স ১৮+ — Gemini অ্যাপ গাইড ব্যবহার করুন',
+        aiPrivacy:'বাংলাদেশের প্রাপ্তবয়স্ক পরীক্ষকদের জন্য। Gemini-তে কেবল অ্যাপের মেনুর নাম যায়; চ্যাট, স্বাস্থ্যতথ্য, অ্যাকাউন্টের তথ্য বা ছবি যায় না।',
+        aiReady:'অ্যাপ ব্যবহারের ধাপ সাজাতে প্রস্তুত।',aiOn:'Gemini নেভিগেশন চালু',aiFailed:'Gemini পাওয়া যাচ্ছে না। সাধারণ গাইড দেখানো হচ্ছে।',
+        geminiWorking:'ব্যবহারের ধাপ সাজানো হচ্ছে…',geminiMessage:'Gemini-সহায়তায় অ্যাপ গাইড',localMessage:'নির্দিষ্ট গাইড',aiPrevious:'AI-সহায়তা · পুরোনো সংস্করণ',
+        aiReadPrivacy:'সাইন ইন করা কেসের লেখা Supabase-এ সিঙ্ক হয়। প্রেসক্রিপশনের OCR ও ছবি সেশনে থাকে। Gemini-তে শুধু অ্যাপের মেনুর নাম যায়, রোগীর তথ্য বা চ্যাট যায় না। ভয়েসে ব্রাউজারের সেবা ব্যবহৃত হতে পারে।',
+        aiMeth:'Gemini শুধু অ্যাপের নেভিগেশন ধাপ সাজায়। উপসর্গ জানাতে নির্দিষ্ট শিক্ষামূলক প্রশ্ন ও নিরাপত্তা যাচাই ব্যবহৃত হয়; এটি রোগ নির্ণয়, প্রেসক্রিপশন বা ক্লিনিক্যাল যাচাই নয়।',
+        meth1D:'Gemini শুধু অ্যাপের নেভিগেশন সাজায়। নমুনা কেস ও নির্দিষ্ট শিক্ষামূলক প্রশ্ন স্বাধীন ক্লিনিক্যাল যাচাই করা হয়নি।',
+        meth3D:'Supabase Auth ও ডেটাবেসের নীতি কেসের লেখা অ্যাকাউন্টের মালিকের মধ্যে সীমিত রাখে; প্রকল্প প্রশাসক ডেটাবেস পরিচালনা করতে পারেন। ছবি, ফাইলের নাম, প্রেসক্রিপশনের ফল ও গাইড চ্যাট সিঙ্ক হয় না। Gemini-তে শুধু মেনুর নাম যায়। অতিথির ইতিহাস সংরক্ষিত হয় না। শেয়ার করা ডিভাইসে সাইন আউট করুন। শুধু কাল্পনিক তথ্য দিন।'
+      });
+      Object.assign(I18N.en,{
+        homeDesc:'Describe your symptoms by typing or speaking. Answer focused safety questions and receive a source-linked educational brief. Search medicine registration records and compare pharmacist-confirmed quotes.',
+        healthLibraryTitle:'Health information sources',healthLibraryIntro:'Public information from NHS, WHO, CDC, NICE and official Bangladesh references. These summaries are source-linked drafts, not clinically validated guidance.',
+        healthLibraryUnavailable:'The reference library is loading or unavailable. Try refreshing the page; do not rely on a missing source for care.',
+        healthSources:'Public sources',healthChecked:'Source links checked:',healthTopic:'Information topic:',healthDoctor:'Clinician and consultation preparation',
+        healthSampleOnly:'Fictional example — no safety assessment',healthSampleCare:'This is an illustrative topic, not a conclusion from the fictional answers.',
+        btnGenerateNow:'Get incomplete brief',aiWorking:'Loading health information…',
+        meth1T:'Source-linked educational intake',meth1D:'Adaptive questions screen for reported warning signs and collect information for a clinician. The linked educational summaries use official sources; no clinical or translation validation has yet been performed. Gemini organizes public menu navigation only.',
+        emergencyBanner:'Emergency or unsure about a serious warning sign? Call 999 in Bangladesh or seek emergency care. Do not wait for the chatbot.'
+      });
+      Object.assign(I18N.bn,{
+        homeDesc:'লিখে বা বলে উপসর্গ জানান। নির্দিষ্ট নিরাপত্তা প্রশ্নের উত্তর দিয়ে সূত্রভিত্তিক শিক্ষামূলক সারাংশ পান। ওষুধের নিবন্ধন খুঁজুন ও ফার্মাসিস্ট-যাচাই করা দাম তুলনা করুন।',
+        healthLibraryTitle:'স্বাস্থ্যতথ্যের সূত্র',healthLibraryIntro:'NHS, WHO, CDC, NICE ও বাংলাদেশের সরকারি তথ্য। সূত্রভিত্তিক খসড়া সারাংশ; ক্লিনিক্যাল যাচাই করা নির্দেশনা নয়।',
+        healthLibraryUnavailable:'তথ্যভান্ডার লোড হচ্ছে বা পাওয়া যাচ্ছে না। পেজ রিফ্রেশ করুন; অনুপস্থিত সূত্রের ওপর চিকিৎসার জন্য নির্ভর করবেন না।',
+        healthSources:'উন্মুক্ত সূত্র',healthChecked:'সূত্রের লিংক যাচাই:',healthTopic:'তথ্যের বিষয়:',healthDoctor:'চিকিৎসক ও পরামর্শের প্রস্তুতি',
+        healthSampleOnly:'কাল্পনিক উদাহরণ — নিরাপত্তা মূল্যায়ন নয়',healthSampleCare:'এটি উদাহরণমূলক বিষয়, কাল্পনিক উত্তর থেকে চিকিৎসাগত সিদ্ধান্ত নয়।',
+        btnGenerateNow:'অসম্পূর্ণ সারাংশ নিন',aiWorking:'স্বাস্থ্যতথ্য লোড হচ্ছে…',
+        meth1T:'সূত্রভিত্তিক শিক্ষামূলক প্রশ্ন',meth1D:'উত্তর অনুযায়ী বিপদসংকেত সম্পর্কে প্রশ্ন ও চিকিৎসকের জন্য তথ্য সংগ্রহ হয়। সারাংশ সরকারি/প্রতিষ্ঠানের উন্মুক্ত সূত্র থেকে তৈরি; ক্লিনিক্যাল ও অনুবাদ যাচাই এখনও হয়নি। Gemini কেবল মেনুর নেভিগেশন সাজায়।',
+        emergencyBanner:'জরুরি অবস্থা বা গুরুতর বিপদসংকেত নিয়ে সন্দেহ? বাংলাদেশে ৯৯৯-এ কল করুন বা জরুরি চিকিৎসা নিন। চ্যাটের জন্য অপেক্ষা করবেন না।'
+      });
       // Init
+      healthReady.then(()=>{renderHealthLibrary();renderFeaturedSamples();renderSampleList();if(!$('sample-detail-view').classList.contains('hidden')&&$('sample-detail-view').dataset.activeSample)openSampleDetail($('sample-detail-view').dataset.activeSample);if(state.user)renderActiveCase();});
       applyLang();
       bootstrapAuth();
       checkCatalog();
