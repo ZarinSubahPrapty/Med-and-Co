@@ -1,0 +1,68 @@
+name: Collect DGDA price references
+
+on:
+  workflow_dispatch:
+    inputs:
+      permission:
+        description: 'Confirm DGDA permits this access and reuse (required)'
+        required: true
+        type: choice
+        options: ['Not confirmed', 'Confirmed']
+        default: 'Not confirmed'
+      batch_size:
+        description: 'Maximum price detail pages this run (1–1000)'
+        required: true
+        type: number
+        default: 100
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dgda-price-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.event.repository.private == false && inputs.permission == 'Confirmed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Confirm batch settings
+        env:
+          BATCH_SIZE: ${{ inputs.batch_size }}
+        run: |
+          python3 -c 'import os; n=int(os.environ["BATCH_SIZE"]); assert 1 <= n <= 1000'
+
+      - name: Collect a sequential batch
+        id: collector
+        continue-on-error: true
+        env:
+          BATCH_SIZE: ${{ inputs.batch_size }}
+        run: python3 tools/collect_dgda_prices.py --confirm-permitted --max-prices "$BATCH_SIZE"
+
+      - name: Validate collected data
+        run: |
+          python3 tests/test_collect_dgda_prices.py
+          node --test tests/dgda-prices.test.mjs
+
+      - name: Commit validated progress
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/dgda-prices.json
+          if test -f data/dgda-link-index.json; then git add data/dgda-link-index.json; fi
+          if git diff --cached --quiet; then echo 'No new observations'; exit 0; fi
+          git commit -m 'Update DGDA reference price observations'
+          git push
+
+      - name: Report collection interruption
+        if: steps.collector.outcome == 'failure'
+        run: |
+          echo 'Collection stopped. Validated progress was saved. Inspect the error; do not rerun after a denial until authorized.'
+          exit 1
